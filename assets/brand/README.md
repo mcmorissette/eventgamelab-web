@@ -12,4 +12,4 @@
 - `favicon-192.png` : icône d’application et Apple Touch.
 - `favicon-512.png` : icône carrée haute résolution.
 
-Les fichiers PNG utilisent un fond transparent. La favicon active reprend la fiole-manette complète, sans le texte de la marque, avec un recadrage serré pour rester lisible dans un petit onglet.
+Les fichiers PNG utilisent un fond transparent. Les éléments auparavant crème/beige sont maintenant blancs, tandis que le bleu, le rouge, le noir et la transparence sont conservés. La favicon active reprend la fiole-manette complète, sans le texte de la marque, avec un recadrage serré pour rester lisible dans un petit onglet.
