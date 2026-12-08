@@ -47,7 +47,8 @@ a { color: inherit; }
 .language-switch[aria-pressed="true"] { color: var(--red); }
 .language-switch:hover { color: var(--black); }
 .language-switch:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
-.header-cta { display: inline-flex; align-items: center; gap: 1rem; padding: .75rem 1rem; background: var(--red); color: white; }
+.header-cta { display: inline-flex; align-items: center; gap: 1rem; padding: .75rem 1rem; background: var(--red); color: white; transition: background .2s ease; }
+.header-cta:hover { background: #173fa6; }
 
 .hero { min-height: min(900px, 100svh); position: relative; isolation: isolate; display: flex; align-items: center; padding: 8rem clamp(1.2rem, 7vw, 7rem) 4rem; overflow: hidden; background: var(--paper); color: var(--black); }
 .hero > img { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: none; }
