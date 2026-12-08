@@ -471,15 +471,12 @@ a:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
 .experience-strip b { font-family: var(--display); font-size: clamp(1rem, 1.3vw, 1.35rem); line-height: 1; text-transform: uppercase; letter-spacing: -.01em; }
 
 @media (min-width: 651px) {
-  .site-header { padding-top: .85rem; padding-bottom: .85rem; }
-  .brand .brand-logo { height: 2.7rem; }
-  .hero { min-height: 560px; height: calc(100svh - 132px); padding-top: 6.5rem; padding-bottom: 2rem; }
-  .hero-copy { width: min(1150px, 62vw); }
-  .eyebrow { margin-bottom: 1.1rem; }
-  h1 { font-size: clamp(3.4rem, 5.6vw, 7rem); line-height: .92; }
-  .hero-copy > p:not(.eyebrow) { margin-top: 1.3rem; font-size: clamp(1rem, 1.2vw, 1.2rem); }
-  .hero-actions { margin-top: 1.6rem; }
-  .hero-foot { display: none; }
+  .hero { min-height: 620px; height: 100svh; padding-top: 7.5rem; padding-bottom: 4rem; }
+  .hero-copy { width: min(780px, 54vw); }
+  .eyebrow { margin-bottom: 1.4rem; }
+  h1 { font-size: min(8.6vw, 11.2vh, 9.4rem); line-height: .9; }
+  .hero-copy > p:not(.eyebrow) { margin-top: 1.5rem; font-size: clamp(1rem, 1.3vw, 1.2rem); }
+  .hero-actions { margin-top: 1.8rem; }
   h2 { font-size: clamp(2.6rem, 4.2vw, 4.8rem); }
   .mini-game { padding-top: 4rem; padding-bottom: 4rem; }
   .mini-game-console { width: min(100%, 380px); }
