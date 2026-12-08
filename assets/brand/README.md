@@ -4,7 +4,9 @@
 - `logo-event-game-lab-dark.png` : logo clair pour les fonds foncés.
 - `logo-event-game-lab-icon.png` : symbole carré sans texte.
 - `logo-event-game-lab-monochrome.png` : version noire monochrome.
-- `favicon-32.png` : favicon de navigateur.
+- `favicon-controller.svg` : favicon principale, avec la manette seule.
+- `favicon.ico` : favicon de compatibilité.
+- `favicon-32.png` : favicon PNG de navigateur.
 - `favicon-192.png` : icône d’application et Apple Touch.
 - `favicon-512.png` : icône carrée haute résolution.
 
