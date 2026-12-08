@@ -63,7 +63,8 @@ h1 em, h2 em { color: var(--red); font-style: normal; }
 .hero-actions { display: flex; align-items: center; gap: 1.8rem; margin-top: 2rem; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 2rem; min-height: 52px; padding: .85rem 1.35rem; background: var(--red); color: white; border: 1px solid var(--red); text-decoration: none; text-transform: uppercase; letter-spacing: .13em; font-size: .66rem; font-weight: 900; transition: background .2s ease, transform .2s ease; }
 .button:hover { background: #173fa6; transform: translateY(-2px); }
-.text-link { display: inline-flex; align-items: center; gap: .8rem; color: var(--black); text-transform: uppercase; letter-spacing: .12em; font-size: .65rem; font-weight: 900; text-underline-offset: 6px; }
+.text-link { display: inline-flex; align-items: center; gap: .8rem; color: var(--black); text-transform: uppercase; letter-spacing: .12em; font-size: .65rem; font-weight: 900; text-underline-offset: 6px; transition: color .2s ease; }
+.text-link:hover, .text-link:focus-visible { color: var(--red); }
 .hero-foot { position: absolute; left: clamp(1.2rem, 7vw, 7rem); bottom: 2rem; margin: 0; text-transform: uppercase; letter-spacing: .14em; font-size: .58rem; color: var(--muted); }
 
 @media (min-width: 651px) {
