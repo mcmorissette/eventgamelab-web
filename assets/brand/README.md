@@ -1,0 +1,11 @@
+# Identité Event Game Lab
+
+- `logo-event-game-lab-horizontal.png` : logo principal pour les fonds clairs.
+- `logo-event-game-lab-dark.png` : logo clair pour les fonds foncés.
+- `logo-event-game-lab-icon.png` : symbole carré sans texte.
+- `logo-event-game-lab-monochrome.png` : version noire monochrome.
+- `favicon-32.png` : favicon de navigateur.
+- `favicon-192.png` : icône d’application et Apple Touch.
+- `favicon-512.png` : icône carrée haute résolution.
+
+Les fichiers PNG utilisent un fond transparent.

@@ -33,8 +33,9 @@ a { color: inherit; }
   backdrop-filter: blur(18px) saturate(135%);
   box-shadow: 0 14px 35px rgba(9,9,9,.08);
 }
-.brand, .footer-brand { text-decoration: none; font-weight: 950; letter-spacing: -.04em; font-size: 1.65rem; }
-.brand span, .footer-brand span { color: var(--red); margin-left: .2rem; font-size: .42em; }
+.brand, .footer-brand { display: inline-flex; align-items: center; text-decoration: none; }
+.brand-logo { display: block; width: auto; height: 3.5rem; }
+.footer-brand .brand-logo { height: 4.25rem; }
 .site-header nav { display: flex; justify-content: center; gap: clamp(1.2rem, 3vw, 3.2rem); }
 .site-header nav a, .header-cta, footer nav a { text-decoration: none; text-transform: uppercase; letter-spacing: .13em; font-size: .63rem; font-weight: 800; }
 .site-header nav a:hover, footer nav a:hover { color: var(--red); }
@@ -398,6 +399,8 @@ a:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
 
 @media (max-width: 650px) {
   .site-header { padding: 1.2rem; }
+  .brand .brand-logo { height: 2.85rem; }
+  .footer-brand .brand-logo { height: 3.6rem; }
   .header-cta { display: none; }
   .header-actions { gap: 0; }
   .hero { min-height: 790px; align-items: flex-start; padding: 8rem 1.2rem 3rem; }
