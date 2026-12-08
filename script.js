@@ -1,0 +1,772 @@
+const translations = {
+  fr: {
+    meta: { title: "Event Game Lab — Jeux interactifs pour événements", description: "Jeux et expériences interactives personnalisables ou sur mesure pour événements et activations de marque." },
+    accessibility: { skip: "Aller au contenu", home: "Event Game Lab — accueil", mainNav: "Navigation principale", footerNav: "Navigation du pied de page", language: "Choix de la langue" },
+    nav: { services: "Nos expériences", games: "Nos jeux", projects: "Réalisations", deliverables: "Livrables", process: "Notre approche", about: "À propos", contact: "Contact", project: "Parler du projet" },
+    hero: {
+      imageAlt: "Contrôles de jeu rouges dans un décor graphique noir et ivoire",
+      eyebrow: "Jeux et expériences interactives pour événements",
+      title: "Des jeux conçus<br>autour de <em>votre marque.</em>",
+      description: "Jeux, quiz et expériences interactives personnalisables ou sur mesure, adaptés à votre identité, votre message et votre contexte événementiel.",
+      primaryCta: "Parler du projet",
+      secondaryCta: "Découvrir nos services",
+      footer: "Conception · Personnalisation · Développement · Livraison",
+    },
+    demo: {
+      kicker: "Démo interactive",
+      title: "À vous de jouer.<br><em>Arrêtez la jauge.</em>",
+      intro: "Appuyez sur le bouton « Votre logo » pour démarrer la jauge, puis appuyez de nouveau au bon moment.",
+      note: "Une démonstration simple du type d’expérience que nous pouvons adapter à votre marque.",
+      name: "Le moment parfait",
+      imageAlt: "Borne de jeu rétro néon Le Moment parfait avec jauge verticale multicolore",
+      scoreLabel: "Précision",
+      instruction: "Appuyez sur le bouton Votre logo pour démarrer, arrêter et rejouer.",
+      gaugeLabel: "Jauge de précision. Arrêtez le curseur dans la zone bleue.",
+      status: { ready: "Prêt à jouer?", running: "Arrêtez la jauge!", perfect: "Moment parfait!", great: "Excellent!", good: "Bien joué!", retry: "Presque! Réessayez." },
+      actions: { start: "Démarrer la jauge", stop: "Arrêter la jauge", replay: "Rejouer" },
+      cta: "Créer une expérience comme celle-ci",
+    },
+    services: {
+      kicker: "Deux façons de démarrer",
+      title: "Une base existante.<br><em>Ou une création sur mesure.</em>",
+      intro: "Nous vous orientons vers l’approche la mieux adaptée à votre projet et à votre échéancier.",
+      images: { duel: "Aperçu du jeu Duel de rapidité", products: "Aperçu du jeu Tour de produits" },
+      custom: { label: "Création originale", title: "Jeux sur mesure", description: "Une mécanique, un univers visuel et une expérience développés spécifiquement autour de votre marque ou de votre produit." },
+      branded: { label: "Formule personnalisable", title: "Jeux personnalisables", description: "Un concept de jeu conçu, adapté à vos contenus, vos produits, vos objectifs et votre message." },
+      brandNoteTitle: "Une expérience adaptée à votre projet.",
+      brandNoteDescription: "Jeu personnalisable ou création sur mesure, chaque expérience est pensée autour de vos contenus et de vos objectifs.",
+    },
+    experiences: {
+      kicker: "Ce que nous pouvons créer",
+      title: "Quel type d’expérience<br><em>voulez-vous faire vivre?</em>",
+      intro: "Du défi rapide au contenu informatif, nous choisissons la forme d’interaction qui sert le mieux votre public et votre message.",
+      arcade: { title: "Jeux d’adresse et de réflexe", description: "Des expériences rapides fondées sur le timing, la précision, le score et la compétition." },
+      quiz: { title: "Quiz et défis de connaissances", description: "Des questions, des choix de réponses et des classements pour informer tout en faisant participer." },
+      product: { title: "Découverte de produits", description: "Des mécaniques qui invitent à explorer vos produits, leurs caractéristiques et leurs avantages." },
+      content: { title: "Contenus interactifs", description: "Documents, vidéos, catalogues ou présentations transformés en parcours tactile clair et engageant." },
+    },
+    deliverables: {
+      imageAlt: "Aperçu du jeu Le Grand Quiz",
+      kicker: "Ce que nous livrons",
+      title: "Prêt à brancher.<br>Prêt à jouer.",
+      description: "Nous développons l’expérience, l’installons sur un mini-PC et vous l’expédions entièrement configuré. À la réception, branchez-le à un téléviseur ou à un écran compatible pour commencer.",
+      items: { laptop: "Mini-PC configuré et expédié", ready: "Jeu préinstallé et prêt à lancer", screen: "Connexion simple à votre téléviseur ou à votre écran", controls: "Configuration tactile, boutons ou joystick selon le projet", recommendations: "Recommandations techniques incluses" },
+      scope: "La borne, l’écran et l’installation sur place sont gérés par votre équipe ou votre partenaire événementiel.",
+    },
+    process: {
+      kicker: "Comment ça fonctionne",
+      title: "Une démarche claire.<br><em>Un jeu pensé pour votre marque.</em>",
+      steps: {
+        understand: { title: "Comprendre votre projet", description: "Événement, public, message, objectifs et contraintes." },
+        choose: { title: "Choisir la bonne formule", description: "Jeu personnalisable ou création entièrement sur mesure." },
+        create: { title: "Concevoir et produire", description: "Mécanique, direction visuelle, développement, intégration et tests." },
+      },
+    },
+    about: {
+      kicker: "Qui nous sommes",
+      title: "Un studio indépendant.<br><em>Un accompagnement direct.</em>",
+      imageAlt: "Jeu interactif présentant les caractéristiques d’une chaussure de course",
+      descriptionOne: "Event Game Lab est spécialisé dans la conception d’expériences interactives pour les événements et les activations de marque.",
+      descriptionTwo: "Nous travaillons directement avec vos équipes et partenaires pour faire avancer chaque projet du concept à la production.",
+    },
+    contact: {
+      kicker: "Votre prochain projet",
+      title: "Créons le bon jeu<br>pour votre marque.",
+      intro: "Décrivez-nous votre événement et l’expérience recherchée. Nous vous répondrons avec une première orientation.",
+    },
+    form: {
+      projectTitle: "Votre projet", select: "Sélectionner",
+      projectType: { label: "Type de projet", branded: "Jeu à votre image", custom: "Jeu entièrement sur mesure", unsure: "À déterminer ensemble" },
+      eventType: { label: "Type d’événement", tradeShow: "Salon professionnel", productLaunch: "Lancement de produit", corporate: "Événement corporatif", activation: "Activation de marque", festival: "Festival ou événement public", other: "Autre" },
+      experienceType: { label: "Type d’expérience", arcade: "Jeu d’adresse ou de réflexe", quiz: "Quiz ou défi de connaissances", product: "Découverte de produits", content: "Contenu interactif", unsure: "À déterminer ensemble" },
+      screenFormat: { label: "Format d’écran", landscape: "Horizontal", portrait: "Vertical", unsure: "À déterminer" },
+      startDate: "Date de début", endDate: "Date de fin", multiDay: "Si plusieurs jours",
+      controls: { label: "Contrôles envisagés", touch: "Écran tactile", buttons: "Boutons", joystick: "Joystick", unsure: "À déterminer" },
+      details: { label: "Parlez-nous du jeu ou de l’expérience souhaitée", placeholder: "Objectif, public, message, idée de jeu ou contraintes particulières…" },
+      next: "Suivant", projectError: "Veuillez remplir les champs obligatoires avant de continuer.", close: "Fermer",
+      contactTitle: "Vos coordonnées", contactHeading: "À qui devons-nous répondre?", fullName: "Nom complet", company: "Entreprise", email: "Courriel", phone: "Téléphone", optional: "Facultatif",
+      mailNote: "Le bouton ouvrira votre application de courriel avec la demande préremplie. Vous pourrez la vérifier avant l’envoi.",
+      back: "Retour", prepareEmail: "Préparer le courriel", contactError: "Veuillez indiquer votre nom et une adresse courriel valide.",
+    },
+    footer: { tagline: "Jeux et expériences interactives<br>pour événements et marques.", copyright: "© 2026 Event Game Lab. Tous droits réservés." },
+    games: {
+      meta: { title: "Event Game Lab — Nos jeux", description: "Découvrez les jeux interactifs personnalisables d’Event Game Lab." },
+      hero: { kicker: "Nos jeux", title: "Quelle expérience<br><em>voulez-vous créer?</em>", intro: "Des jeux interactifs pour engager, informer et marquer les esprits." },
+      catalog: { kicker: "Catalogue de jeux", title: "Choisissez votre<br><em>point de départ.</em>", text: "Chaque jeu peut être adapté à votre identité, vos contenus et votre événement." },
+      filters: { label: "Filtrer les jeux", all: "Tous", arcade: "Arcade", quiz: "Quiz", products: "Produits", content: "Présentations" },
+      actions: { view: "Voir le jeu", choose: "Choisir ce jeu", close: "Fermer" },
+      selectedPrefix: "Je suis intéressé(e) par le jeu",
+    },
+    projects: {
+      meta: { title: "Event Game Lab — Projets", description: "Découvrez des jeux interactifs créés pour des événements et des activations de marque." },
+      labels: { client: "Client", context: "Contexte" },
+      hero: { kicker: "Projets sélectionnés", title: "Des expériences<br><em>faites pour être vécues.</em>", intro: "Deux projets où la mécanique de jeu, l’identité visuelle et le contexte événementiel travaillent ensemble pour attirer, engager et faire participer.", count: "02 projets interactifs" },
+      list: { kicker: "Réalisations", title: "Deux projets.<br><em>Deux expériences.</em>" },
+      actions: { view: "Voir le projet", back: "Tous les projets", overview: "Aperçu du projet", experience: "L’expérience", highlights: "Points forts du projet", next: "Projet suivant" },
+      casino: {
+        metaTitle: "Event Game Lab — Calculatrice de l’amour",
+        metaDescription: "Découvrez la Calculatrice de l’amour, un jeu interactif créé pour le Casino de Montréal.",
+        category: "Jeu sur mesure · Deux joueurs",
+        title: "Calculatrice de l’amour",
+        client: "Casino de Montréal",
+        context: "Événement de la Saint-Valentin",
+        preview: "Un jeu de compatibilité conçu pour provoquer une interaction instantanée entre deux participants.",
+        openLabel: "Voir le projet Calculatrice de l’amour",
+        summary: "Une expérience de matchmaking conçue pour créer une interaction immédiate entre deux participants. Chacun appuie sur son bouton lumineux; le jeu calcule ensuite leur taux de compatibilité et révèle le résultat en direct à l’écran.",
+        detailTitle: "Une interaction simple.<br><em>Un résultat instantané.</em>",
+        detailText: "Pensé pour être compris en quelques secondes, le jeu transforme une rencontre en moment ludique. L’animation, le rythme et la révélation du score ont été conçus pour fonctionner naturellement dans un environnement événementiel animé.",
+        factOne: "Développé sur mesure dans Unity",
+        factTwo: "Calcul du score de compatibilité en temps réel",
+        factThree: "Interface animée pensée pour un grand écran",
+        factFour: "Expérience rapide adaptée à un fort achalandage",
+        imageAlt: "Jeu de compatibilité présenté lors d’un événement de la Saint-Valentin au Casino de Montréal",
+        screenAlt: "Écran rouge du jeu Calculatrice de l’amour",
+      },
+      tva: {
+        metaTitle: "Event Game Lab — TVA Sports à l’Omnium Banque Nationale",
+        metaDescription: "Découvrez le jeu interactif TVA Sports créé pour l’Omnium Banque Nationale.",
+        category: "Jeu interactif · Classement en direct",
+        title: "TVA Sports à l’Omnium Banque Nationale",
+        client: "TVA Sports",
+        context: "Omnium Banque Nationale · Montréal",
+        preview: "Un jeu d’adresse compétitif avec deux postes et un classement actualisé en direct.",
+        openLabel: "Voir le projet TVA Sports à l’Omnium Banque Nationale",
+        summary: "Un jeu d’adresse compétitif intégré à un dispositif visuel de grande ampleur. Deux zones de jeu permettaient aux participants de jouer simultanément, tandis qu’un classement en temps réel encourageait la compétition et les parties répétées.",
+        detailTitle: "Deux joueurs.<br><em>Une compétition en direct.</em>",
+        detailText: "L’expérience réunissait deux postes de jeu dans une activation visible de loin. Les participants pouvaient se mesurer simultanément, puis suivre leur position au classement pour prolonger l’engagement et encourager de nouvelles parties.",
+        factOne: "Deux postes de jeu simultanés",
+        factTwo: "Classement des meilleurs joueurs en direct",
+        factThree: "Univers graphique adapté à TVA Sports",
+        factFour: "Jeu synchronisé au contenu événementiel",
+        imageAlt: "Activation TVA Sports avec jeu interactif et classement lors de l’Omnium Banque Nationale",
+        detailAlt: "Deux postes de jeu TVA Sports intégrés à un grand écran",
+      },
+      cta: { kicker: "Votre projet", title: "Votre marque pourrait être<br><em>la prochaine à jouer.</em>", text: "Parlez-nous de votre événement et de l’interaction que vous souhaitez créer. Nous transformerons l’idée en une expérience claire, engageante et prête à utiliser.", button: "Démarrer un projet" },
+    },
+    mail: {
+      subject: "Nouvelle demande de projet", heading: "NOUVELLE DEMANDE DE PROJET", gameSection: "INFORMATIONS SUR LE JEU",
+      projectType: "Type de projet", eventType: "Type d’événement", experienceType: "Type d’expérience", startDate: "Date de début", endDate: "Date de fin", screenFormat: "Format d’écran", controls: "Contrôles",
+      description: "DESCRIPTION", contactSection: "COORDONNÉES", name: "Nom", company: "Entreprise", email: "Courriel", phone: "Téléphone",
+      undecided: "À déterminer", sameDay: "Même journée ou à déterminer", notProvidedFeminine: "Non précisée", notProvidedMasculine: "Non précisé",
+    },
+  },
+  en: {
+    meta: { title: "Event Game Lab — Interactive Games for Events", description: "Customizable and fully custom games and interactive experiences for events and brand activations." },
+    accessibility: { skip: "Skip to content", home: "Event Game Lab — home", mainNav: "Main navigation", footerNav: "Footer navigation", language: "Language selection" },
+    nav: { services: "Our experiences", games: "Our games", projects: "Work", deliverables: "Deliverables", process: "Our approach", about: "About", contact: "Contact", project: "Discuss your project" },
+    hero: {
+      imageAlt: "Red game controls in a black and ivory graphic setting",
+      eyebrow: "Interactive games and experiences for events",
+      title: "Games designed<br>around <em>your brand.</em>",
+      description: "Customizable or fully custom games, quizzes and interactive experiences tailored to your identity, message and event context.",
+      primaryCta: "Discuss your project",
+      secondaryCta: "Explore our services",
+      footer: "Design · Customization · Development · Delivery",
+    },
+    demo: {
+      kicker: "Interactive demo",
+      title: "Your turn to play.<br><em>Stop the gauge.</em>",
+      intro: "Press the “Your logo” button to start the gauge, then press it again at exactly the right moment.",
+      note: "A simple demonstration of the kind of experience we can adapt to your brand.",
+      name: "Perfect Timing",
+      imageAlt: "Perfect Timing neon retro game cabinet with a vertical multicolour gauge",
+      scoreLabel: "Accuracy",
+      instruction: "Press the Your logo button to start, stop and play again.",
+      gaugeLabel: "Precision gauge. Stop the marker inside the blue target.",
+      status: { ready: "Ready to play?", running: "Stop the gauge!", perfect: "Perfect timing!", great: "Excellent!", good: "Well played!", retry: "Almost! Try again." },
+      actions: { start: "Start the gauge", stop: "Stop the gauge", replay: "Play again" },
+      cta: "Create an experience like this",
+    },
+    services: {
+      kicker: "Two ways to get started",
+      title: "An existing foundation.<br><em>Or a fully custom creation.</em>",
+      intro: "We guide you toward the approach best suited to your project and timeline.",
+      images: { duel: "Preview of the Speed Duel game", products: "Preview of the Product Tower game" },
+      custom: { label: "Original creation", title: "Custom games", description: "A mechanic, visual world and experience developed specifically around your brand or product." },
+      branded: { label: "Customizable format", title: "Customizable games", description: "A game concept tailored to your content, products, goals and message." },
+      brandNoteTitle: "An experience tailored to your project.",
+      brandNoteDescription: "Whether it is a customizable game or a fully custom creation, every experience is shaped around your content and goals.",
+    },
+    experiences: {
+      kicker: "What we can create",
+      title: "What kind of experience<br><em>do you want to create?</em>",
+      intro: "From fast-paced challenges to informative content, we choose the form of interaction that best serves your audience and message.",
+      arcade: { title: "Skill and reflex games", description: "Fast experiences built around timing, accuracy, scoring and competition." },
+      quiz: { title: "Quizzes and knowledge challenges", description: "Questions, multiple-choice answers and leaderboards that inform while encouraging participation." },
+      product: { title: "Product discovery", description: "Mechanics that invite visitors to explore your products, their features and their benefits." },
+      content: { title: "Interactive content", description: "Documents, videos, catalogues or presentations transformed into a clear and engaging touch experience." },
+    },
+    deliverables: {
+      imageAlt: "Preview of the Grand Quiz game",
+      kicker: "What we deliver",
+      title: "Ready to connect.<br>Ready to play.",
+      description: "We develop the experience, install it on a compact PC, and ship it to you fully configured. When it arrives, connect it to a compatible television or display and start playing.",
+      items: { laptop: "Configured compact PC shipped to you", ready: "Game pre-installed and ready to launch", screen: "Simple connection to your television or display", controls: "Touchscreen, button or joystick setup depending on the project", recommendations: "Technical recommendations included" },
+      scope: "The kiosk, display and on-site installation are handled by your team or event partner.",
+    },
+    process: {
+      kicker: "How it works",
+      title: "A clear process.<br><em>A game designed for your brand.</em>",
+      steps: {
+        understand: { title: "Understand your project", description: "Event, audience, message, goals and constraints." },
+        choose: { title: "Choose the right approach", description: "A customizable game or a fully custom creation." },
+        create: { title: "Design and produce", description: "Game mechanics, art direction, development, integration and testing." },
+      },
+    },
+    about: {
+      kicker: "Who we are",
+      title: "An independent studio.<br><em>Direct collaboration.</em>",
+      imageAlt: "Interactive game presenting the features of a running shoe",
+      descriptionOne: "Event Game Lab specializes in designing interactive experiences for events and brand activations.",
+      descriptionTwo: "We work directly with your teams and partners to move each project from concept to production.",
+    },
+    contact: {
+      kicker: "Your next project",
+      title: "Let’s create the right game<br>for your brand.",
+      intro: "Tell us about your event and the experience you need. We’ll reply with an initial recommendation.",
+    },
+    form: {
+      projectTitle: "Your project", select: "Select",
+      projectType: { label: "Project type", branded: "Branded game", custom: "Fully custom game", unsure: "Let’s determine it together" },
+      eventType: { label: "Event type", tradeShow: "Trade show", productLaunch: "Product launch", corporate: "Corporate event", activation: "Brand activation", festival: "Festival or public event", other: "Other" },
+      experienceType: { label: "Experience type", arcade: "Skill or reflex game", quiz: "Quiz or knowledge challenge", product: "Product discovery", content: "Interactive content", unsure: "Let’s determine it together" },
+      screenFormat: { label: "Screen format", landscape: "Landscape", portrait: "Portrait", unsure: "To be determined" },
+      startDate: "Start date", endDate: "End date", multiDay: "For multi-day events",
+      controls: { label: "Preferred controls", touch: "Touchscreen", buttons: "Buttons", joystick: "Joystick", unsure: "To be determined" },
+      details: { label: "Tell us about the game or experience you have in mind", placeholder: "Goals, audience, message, game idea or specific requirements…" },
+      next: "Next", projectError: "Please complete the required fields before continuing.", close: "Close",
+      contactTitle: "Your contact information", contactHeading: "Who should we reply to?", fullName: "Full name", company: "Company", email: "Email", phone: "Phone", optional: "Optional",
+      mailNote: "The button will open your email application with a pre-filled request. You can review it before sending.",
+      back: "Back", prepareEmail: "Prepare email", contactError: "Please enter your name and a valid email address.",
+    },
+    footer: { tagline: "Games and interactive experiences<br>for events and brands.", copyright: "© 2026 Event Game Lab. All rights reserved." },
+    games: {
+      meta: { title: "Event Game Lab — Our Games", description: "Explore Event Game Lab’s customizable interactive games." },
+      hero: { kicker: "Our games", title: "What kind of experience<br><em>do you want to create?</em>", intro: "Interactive games designed to engage, inform and make an impression." },
+      catalog: { kicker: "Game catalogue", title: "Choose your<br><em>starting point.</em>", text: "Every game can be tailored to your identity, content and event." },
+      filters: { label: "Filter games", all: "All", arcade: "Arcade", quiz: "Quiz", products: "Products", content: "Presentations" },
+      actions: { view: "View game", choose: "Choose this game", close: "Close" },
+      selectedPrefix: "I’m interested in the game",
+    },
+    projects: {
+      meta: { title: "Event Game Lab — Projects", description: "Explore interactive games created for events and brand activations." },
+      labels: { client: "Client", context: "Context" },
+      hero: { kicker: "Selected work", title: "Experiences<br><em>made to be played.</em>", intro: "Two projects where game mechanics, visual identity and the event setting work together to attract, engage and invite participation.", count: "02 interactive projects" },
+      list: { kicker: "Case studies", title: "Two projects.<br><em>Two experiences.</em>" },
+      actions: { view: "View project", back: "All projects", overview: "Project overview", experience: "The experience", highlights: "Project highlights", next: "Next project" },
+      casino: {
+        metaTitle: "Event Game Lab — Love Calculator",
+        metaDescription: "Explore the Love Calculator, an interactive game created for the Montreal Casino.",
+        category: "Custom game · Two players",
+        title: "Love Calculator",
+        client: "Montreal Casino",
+        context: "Valentine’s Day event",
+        preview: "A compatibility game designed to spark an instant interaction between two participants.",
+        openLabel: "View the Love Calculator project",
+        summary: "A matchmaking experience designed to create an instant interaction between two participants. Each player presses an illuminated button; the game then calculates their compatibility score and reveals the result live on screen.",
+        detailTitle: "A simple interaction.<br><em>An instant result.</em>",
+        detailText: "Designed to be understood within seconds, the game turns a meeting into a playful moment. The animation, pacing and score reveal were built to work naturally in a lively event environment.",
+        factOne: "Custom developed in Unity",
+        factTwo: "Real-time compatibility score",
+        factThree: "Animated interface designed for a large display",
+        factFour: "Fast experience built for high guest traffic",
+        imageAlt: "Compatibility game presented during a Valentine’s Day event at the Montreal Casino",
+        screenAlt: "Red Love Calculator game screen",
+      },
+      tva: {
+        metaTitle: "Event Game Lab — TVA Sports at the National Bank Open",
+        metaDescription: "Explore the TVA Sports interactive game created for the National Bank Open.",
+        category: "Interactive game · Live leaderboard",
+        title: "TVA Sports at the National Bank Open",
+        client: "TVA Sports",
+        context: "National Bank Open · Montreal",
+        preview: "A competitive skill game with two stations and a leaderboard updated live.",
+        openLabel: "View the TVA Sports at the National Bank Open project",
+        summary: "A competitive skill game integrated into a large-scale visual installation. Two game zones let participants play simultaneously, while a live leaderboard encouraged friendly competition and repeat play.",
+        detailTitle: "Two players.<br><em>One live competition.</em>",
+        detailText: "The experience brought together two game stations in an activation designed to be seen from a distance. Participants could compete simultaneously, then follow their leaderboard position to extend engagement and encourage repeat play.",
+        factOne: "Two simultaneous game stations",
+        factTwo: "Live top-player leaderboard",
+        factThree: "Visual world adapted to TVA Sports",
+        factFour: "Game synchronized with event content",
+        imageAlt: "TVA Sports activation with an interactive game and leaderboard at the National Bank Open",
+        detailAlt: "Two TVA Sports game stations integrated into a large display",
+      },
+      cta: { kicker: "Your project", title: "Your brand could be<br><em>the next one to play.</em>", text: "Tell us about your event and the interaction you want to create. We’ll turn the idea into a clear, engaging experience delivered ready to use.", button: "Start a project" },
+    },
+    mail: {
+      subject: "New project inquiry", heading: "NEW PROJECT INQUIRY", gameSection: "GAME INFORMATION",
+      projectType: "Project type", eventType: "Event type", experienceType: "Experience type", startDate: "Start date", endDate: "End date", screenFormat: "Screen format", controls: "Controls",
+      description: "DESCRIPTION", contactSection: "CONTACT INFORMATION", name: "Name", company: "Company", email: "Email", phone: "Phone",
+      undecided: "To be determined", sameDay: "Same day or to be determined", notProvidedFeminine: "Not provided", notProvidedMasculine: "Not provided",
+    },
+  },
+};
+
+const gamesData = [
+  {
+    slug: "defi-reflexe", image: "assets/games/defi-reflexe.png", imageEn: "assets/games/defi-reflexe-en.png", category: "arcade", experienceType: "arcade",
+    fr: { title: "Défi Réflexe", type: "Arcade · Réflexes", description: "Touchez rapidement les cibles portant le logo avant qu’elles quittent l’écran et évitez les leurres. Plus vous êtes rapide et précis, plus votre pointage augmente. Obtenez le meilleur score avant la fin du chronomètre!", tagline: "Simple à comprendre. Rapide à jouer. Entièrement personnalisable à votre marque." },
+    en: { title: "Reflex Challenge", type: "Arcade · Reflexes", description: "Quickly tap the logo targets before they leave the screen while avoiding decoys. The faster and more accurate you are, the higher your score. Get the best result before time runs out!", tagline: "Easy to understand. Fast to play. Fully customizable to your brand." },
+  },
+  {
+    slug: "attrape-et-evite", image: "assets/games/attrape-et-evite.png", imageEn: "assets/games/attrape-et-evite-en.png", category: "arcade", experienceType: "arcade",
+    fr: { title: "Attrape et évite", type: "Arcade · Adresse", description: "Pilotez votre vaisseau de gauche à droite pour récupérer les bons objets et éviter les obstacles. Chaque objet attrapé augmente votre pointage, mais attention aux dangers qui peuvent vous ralentir ou vous faire perdre des points.", tagline: "Simple à comprendre. Rapide à jouer. Entièrement personnalisable à votre marque." },
+    en: { title: "Catch and Dodge", type: "Arcade · Skill", description: "Move your ship from side to side to collect the right objects and dodge obstacles. Every item adds to your score, but hazards can slow you down or cost you points.", tagline: "Easy to understand. Fast to play. Fully customizable to your brand." },
+  },
+  {
+    slug: "le-moment-parfait", image: "assets/games/le-moment-parfait.png", interactiveImage: "assets/games/le-moment-parfait-interactive.png", interactiveImageEn: "assets/games/le-moment-parfait-interactive-en.png", category: "arcade", experienceType: "arcade",
+    fr: { title: "Le moment parfait", type: "Arcade · Précision", description: "Arrêtez la jauge au bon moment pour placer l’indicateur exactement dans la zone gagnante. Une seule tentative : précision, concentration et réflexes seront essentiels pour réussir!", tagline: "Simple à comprendre. Rapide à jouer. Entièrement personnalisable à votre marque." },
+    en: { title: "Perfect Timing", type: "Arcade · Precision", description: "Stop the gauge at exactly the right moment to land the indicator in the winning zone. You get one try, so precision, focus and reflexes are everything.", tagline: "Easy to understand. Fast to play. Fully customizable to your brand." },
+  },
+  {
+    slug: "tour-de-produits", image: "assets/games/tour-de-produits.png", imageEn: "assets/games/tour-de-produits-en.png", category: "products", experienceType: "product",
+    fr: { title: "Tour de produits", type: "Produits · Adresse", description: "Alignez et empilez les produits avec précision pour construire la tour la plus haute possible sans la faire tomber. Plus la tour grandit, plus le défi devient difficile!", tagline: "Simple à comprendre. Rapide à jouer. Entièrement personnalisable à votre marque." },
+    en: { title: "Product Tower", type: "Products · Skill", description: "Carefully align and stack the products to build the tallest tower possible without knocking it over. The higher it gets, the harder the challenge becomes!", tagline: "Easy to understand. Fast to play. Fully customizable to your brand." },
+  },
+  {
+    slug: "tri-express", image: "assets/games/tri-express.png", imageEn: "assets/games/tri-express-en.png", category: "products", experienceType: "product",
+    fr: { title: "Tri express", type: "Produits · Classement", description: "Glissez rapidement chaque élément dans la bonne catégorie avant qu’il ne soit trop tard. Une façon interactive et amusante de découvrir vos services, vos valeurs et les caractéristiques de votre marque!", tagline: "Simple à comprendre. Rapide à jouer. Entièrement personnalisable à votre marque." },
+    en: { title: "Quick Sort", type: "Products · Sorting", description: "Quickly drag each item into the right category before time runs out. It is a playful, interactive way to discover your services, values and brand features.", tagline: "Easy to understand. Fast to play. Fully customizable to your brand." },
+  },
+  {
+    slug: "duel-de-rapidite", image: "assets/games/duel-de-rapidite.png", imageEn: "assets/games/duel-de-rapidite-en.png", category: "arcade", experienceType: "arcade",
+    fr: { title: "Duel de rapidité", type: "Arcade · Rapidité", description: "Deux joueurs s’affrontent en simultané. Dès que le signal apparaît, soyez le premier à appuyer sur votre bouton pour remporter le duel!", tagline: "Rapide. Intense. Entièrement personnalisable à votre marque." },
+    en: { title: "Speed Duel", type: "Arcade · Speed", description: "Two players compete head to head. As soon as the signal appears, be the first to hit your button and win the duel!", tagline: "Fast. Intense. Fully customizable to your brand." },
+  },
+  {
+    slug: "tournez-la-roue", image: "assets/games/tournez-la-roue.png", imageEn: "assets/games/tournez-la-roue-en.png", category: "arcade", experienceType: "arcade",
+    fr: { title: "Tournez la roue", type: "Arcade · Hasard", description: "Appuyez sur le bouton pour lancer la roue et découvrez le prix ou la surprise qui vous attend!", tagline: "Simple. Captivant. Entièrement personnalisable à votre marque." },
+    en: { title: "Spin the Wheel", type: "Arcade · Chance", description: "Press the button to spin the wheel and reveal the prize or surprise waiting for you!", tagline: "Simple. Captivating. Fully customizable to your brand." },
+  },
+  {
+    slug: "tape-la-marmotte", image: "assets/games/tape-la-marmotte.png", imageEn: "assets/games/tape-la-marmotte-en.png", category: "arcade", experienceType: "arcade",
+    fr: { title: "Tape la marmotte", type: "Arcade · Réflexes", description: "Touchez rapidement la marmotte dès qu’elle sort de son trou. Chaque coup réussi augmente votre pointage, mais elle disparaît rapidement! Obtenez le meilleur score avant la fin du chronomètre.", tagline: "Rapide. Amusant. Entièrement personnalisable à votre marque." },
+    en: { title: "Whack the Marmot", type: "Arcade · Reflexes", description: "Tap the marmot as soon as it pops out of its hole. Every successful hit adds to your score, but it disappears fast. Get the best score before time runs out.", tagline: "Fast. Fun. Fully customizable to your brand." },
+  },
+  {
+    slug: "defi-memoire", image: "assets/games/defi-memoire.png", imageEn: "assets/games/defi-memoire-en.png", category: "quiz", experienceType: "quiz",
+    fr: { title: "Défi mémoire", type: "Quiz · Mémoire", description: "Retournez deux cartes à la fois et mémorisez leur emplacement pour retrouver toutes les paires. Complétez le jeu avec le moins de coups possible avant la fin du chronomètre!", tagline: "Simple. Amusant. Entièrement personnalisable à votre marque." },
+    en: { title: "Memory Challenge", type: "Quiz · Memory", description: "Turn over two cards at a time and remember their locations to find every pair. Complete the game in as few moves as possible before time runs out!", tagline: "Simple. Fun. Fully customizable to your brand." },
+  },
+  {
+    slug: "le-grand-quiz", image: "assets/games/le-grand-quiz.png", imageEn: "assets/games/le-grand-quiz-en.png", category: "quiz", experienceType: "quiz",
+    fr: { title: "Le Grand Quiz", type: "Quiz · Connaissances", description: "Répondez correctement aux questions avant la fin du chronomètre. Enchaînez les bonnes réponses, accumulez des points et tentez d’obtenir le meilleur résultat!", tagline: "Amusant. Dynamique. Entièrement personnalisable à votre marque." },
+    en: { title: "The Big Quiz", type: "Quiz · Knowledge", description: "Answer the questions correctly before time runs out. Build a streak of right answers, collect points and aim for the top score!", tagline: "Fun. Dynamic. Fully customizable to your brand." },
+  },
+  {
+    slug: "cherche-et-compte", image: "assets/games/cherche-et-compte.png", imageEn: "assets/games/cherche-et-compte-en.png", category: "quiz", experienceType: "quiz",
+    fr: { title: "Cherche et compte", type: "Quiz · Observation", description: "Repérez l’objet demandé parmi une foule d’éléments similaires, puis indiquez combien de fois il apparaît avant la fin du chronomètre. Soyez rapide, attentif et évitez les pièges visuels!", tagline: "Observez. Comptez. Répondez! Entièrement personnalisable à votre marque." },
+    en: { title: "Find and Count", type: "Quiz · Observation", description: "Spot the requested object among a crowd of similar items, then say how many times it appears before time runs out. Stay sharp and avoid the visual traps!", tagline: "Observe. Count. Answer. Fully customizable to your brand." },
+  },
+  {
+    slug: "explorez-le-produit", image: "assets/games/explorez-le-produit.png", imageEn: "assets/games/explorez-le-produit-en.png", category: "products", experienceType: "product",
+    fr: { title: "Explorez le produit", type: "Produits · Interactif", description: "Touchez les différents points interactifs pour découvrir les caractéristiques, les matériaux et les avantages du produit en pleine action. Une expérience immersive qui présente chaque détail de manière simple et dynamique.", tagline: "Interactif. Informatif. Entièrement personnalisable à votre marque." },
+    en: { title: "Explore the Product", type: "Products · Interactive", description: "Tap the interactive points to discover the product’s features, materials and benefits in action. An immersive experience that presents every detail clearly and dynamically.", tagline: "Interactive. Informative. Fully customizable to your brand." },
+  },
+  {
+    slug: "parcours-interactif", image: "assets/games/parcours-interactif.png", imageEn: "assets/games/parcours-interactif-en.png", category: "content", experienceType: "content",
+    fr: { title: "Parcours interactif", type: "Contenu · Découverte", description: "Transformez une présentation traditionnelle en expérience tactile. Le visiteur explore librement l’histoire de l’entreprise, ses solutions, ses réalisations et ses vidéos, puis accède directement à un formulaire de contact.", tagline: "Intuitif. Professionnel. Entièrement personnalisable à votre marque." },
+    en: { title: "Interactive Journey", type: "Content · Discovery", description: "Turn a traditional presentation into a touchscreen experience. Visitors freely explore the company story, solutions, work and videos, then access a contact form directly.", tagline: "Intuitive. Professional. Fully customizable to your brand." },
+  },
+];
+
+const gamesGrid = document.querySelector("#games-grid");
+const gameDialog = document.querySelector("#game-dialog");
+const featuredGameOrder = ["duel-de-rapidite", "tour-de-produits", "le-moment-parfait", "le-grand-quiz"];
+let activeGameFilter = "all";
+
+function gameCopy(game) {
+  return game[currentLanguage] || game.fr;
+}
+
+function gameImage(game) {
+  if (game.slug === "le-moment-parfait" && game.interactiveImage) {
+    return currentLanguage === "en" && game.interactiveImageEn ? game.interactiveImageEn : game.interactiveImage;
+  }
+  return currentLanguage === "en" && game.imageEn ? game.imageEn : game.image;
+}
+
+function createPerfectTimingOverlay() {
+  const overlay = document.createElement("span");
+  overlay.className = "game-perfect-overlay is-visible";
+  overlay.setAttribute("aria-hidden", "true");
+  const target = document.createElement("span");
+  target.className = "game-perfect-target";
+  const marker = document.createElement("span");
+  marker.className = "game-perfect-marker";
+  overlay.append(target, marker);
+  return overlay;
+}
+
+function renderGames() {
+  if (!gamesGrid) return;
+  const orderedGames = [...gamesData].sort((first, second) => {
+    const firstIndex = featuredGameOrder.indexOf(first.slug);
+    const secondIndex = featuredGameOrder.indexOf(second.slug);
+    const firstRank = firstIndex === -1 ? featuredGameOrder.length : firstIndex;
+    const secondRank = secondIndex === -1 ? featuredGameOrder.length : secondIndex;
+    return firstRank - secondRank;
+  });
+  const visibleGames = activeGameFilter === "all" ? orderedGames : orderedGames.filter((game) => game.category === activeGameFilter);
+  gamesGrid.replaceChildren(...visibleGames.map((game, index) => {
+    const copy = gameCopy(game);
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "game-card";
+    card.dataset.game = game.slug;
+    card.setAttribute("aria-label", `${translate("games.actions.view")} — ${copy.title}`);
+
+    const media = document.createElement("span");
+    media.className = "game-card-media";
+    const image = document.createElement("img");
+    const isPerfectTiming = game.slug === "le-moment-parfait";
+    image.src = gameImage(game);
+    image.alt = copy.title;
+    image.loading = index < 4 ? "eager" : "lazy";
+    image.decoding = "async";
+    media.append(image);
+    if (isPerfectTiming) media.append(createPerfectTimingOverlay());
+
+    const body = document.createElement("span");
+    body.className = "game-card-body";
+    const title = document.createElement("strong");
+    title.textContent = copy.title;
+    const description = document.createElement("span");
+    description.className = "game-card-description";
+    description.textContent = copy.description.match(/^.*?[.!?](?:\s|$)/)?.[0]?.trim() || copy.description;
+    const meta = document.createElement("span");
+    meta.className = "game-card-meta";
+    const type = document.createElement("span");
+    type.textContent = copy.type;
+    const arrow = document.createElement("span");
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "→";
+    meta.append(type, arrow);
+    body.append(title, description, meta);
+    card.append(media, body);
+    return card;
+  }));
+}
+
+function setGameFilter(filter, scrollToCatalog = false) {
+  activeGameFilter = filter;
+  document.querySelectorAll("[data-game-filter]").forEach((button) => {
+    const isActive = button.dataset.gameFilter === filter;
+    button.classList.toggle("is-active", isActive);
+    button.setAttribute("aria-pressed", String(isActive));
+  });
+  renderGames();
+  if (scrollToCatalog) document.querySelector(".games-catalog")?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function openGameDialog(slug) {
+  const game = gamesData.find((item) => item.slug === slug);
+  if (!gameDialog || !game) return;
+  const copy = gameCopy(game);
+  const image = gameDialog.querySelector("#game-dialog-image");
+  const isPerfectTiming = game.slug === "le-moment-parfait";
+  image.src = gameImage(game);
+  image.alt = copy.title;
+  gameDialog.querySelector("#game-dialog-perfect-overlay")?.classList.toggle("is-visible", isPerfectTiming);
+  gameDialog.querySelector("#game-dialog-type").textContent = copy.type;
+  gameDialog.querySelector("#game-dialog-title").textContent = copy.title;
+  gameDialog.querySelector("#game-dialog-description").textContent = copy.description;
+  gameDialog.querySelector("#game-dialog-tagline").textContent = copy.tagline;
+  gameDialog.querySelector("#game-dialog-choose").href = `index.html?game=${encodeURIComponent(game.slug)}#contact`;
+  gameDialog.showModal();
+}
+
+document.querySelectorAll("[data-game-filter]").forEach((button) => {
+  button.addEventListener("click", () => setGameFilter(button.dataset.gameFilter));
+});
+
+gamesGrid?.addEventListener("click", (event) => {
+  const card = event.target.closest("[data-game]");
+  if (card) openGameDialog(card.dataset.game);
+});
+
+document.querySelector("#game-dialog-close")?.addEventListener("click", () => gameDialog.close());
+gameDialog?.addEventListener("click", (event) => {
+  if (event.target === gameDialog) gameDialog.close();
+});
+
+let currentLanguage = "fr";
+
+function getStoredLanguage() {
+  try { return localStorage.getItem("eventgamelab-language"); } catch { return null; }
+}
+
+function storeLanguage(language) {
+  try { localStorage.setItem("eventgamelab-language", language); } catch { /* The switch still works without storage. */ }
+}
+
+function translate(key) {
+  return key.split(".").reduce((value, part) => value?.[part], translations[currentLanguage]);
+}
+
+function applyLanguage(language) {
+  currentLanguage = translations[language] ? language : "fr";
+  document.documentElement.lang = currentLanguage;
+  const pageTitleKey = document.body.dataset.pageTitle || (document.body.classList.contains("projects-page") ? "projects.meta.title" : "meta.title");
+  document.title = translate(pageTitleKey);
+
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    const value = translate(element.dataset.i18n);
+    if (typeof value === "string") element.textContent = value;
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach((element) => {
+    const value = translate(element.dataset.i18nHtml);
+    if (typeof value === "string") element.innerHTML = value;
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+    const value = translate(element.dataset.i18nPlaceholder);
+    if (typeof value === "string") element.placeholder = value;
+  });
+  document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+    const value = translate(element.dataset.i18nAriaLabel);
+    if (typeof value === "string") element.setAttribute("aria-label", value);
+  });
+  document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+    const value = translate(element.dataset.i18nAlt);
+    if (typeof value === "string") element.alt = value;
+  });
+  document.querySelectorAll("[data-image-fr][data-image-en]").forEach((element) => {
+    const source = currentLanguage === "en" ? element.dataset.imageEn : element.dataset.imageFr;
+    element.style.setProperty("--game-image", `url('${source}')`);
+    const image = element.querySelector("img");
+    if (image) image.src = source;
+  });
+  document.querySelectorAll("[data-i18n-content]").forEach((element) => {
+    const value = translate(element.dataset.i18nContent);
+    if (typeof value === "string") element.setAttribute("content", value);
+  });
+  document.querySelectorAll("[data-language]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.language === currentLanguage));
+  });
+  storeLanguage(currentLanguage);
+  renderGames();
+}
+
+document.querySelectorAll("[data-language]").forEach((button) => {
+  button.addEventListener("click", () => applyLanguage(button.dataset.language));
+});
+
+applyLanguage(getStoredLanguage() || "fr");
+
+const processSection = document.querySelector(".process");
+if (processSection && window.matchMedia("(min-width: 651px) and (prefers-reduced-motion: no-preference)").matches) {
+  const processList = processSection.querySelector("ol");
+  const processSteps = [...processList.querySelectorAll("li")];
+  let processUpdateScheduled = false;
+
+  function activateProcessStep(activeIndex) {
+    processSteps.forEach((step, index) => {
+      step.classList.toggle("is-active", index === activeIndex);
+      step.classList.toggle("is-complete", index < activeIndex);
+      if (index === activeIndex) step.setAttribute("aria-current", "step");
+      else step.removeAttribute("aria-current");
+    });
+  }
+
+  processSection.classList.add("is-enhanced");
+  activateProcessStep(0);
+
+  function updateProcessStep() {
+    processUpdateScheduled = false;
+    const activationLine = window.innerHeight * .5;
+    const sectionBounds = processSection.getBoundingClientRect();
+
+    if (sectionBounds.top >= activationLine) {
+      activateProcessStep(0);
+      return;
+    }
+
+    if (sectionBounds.bottom <= activationLine) {
+      activateProcessStep(processSteps.length - 1);
+      return;
+    }
+
+    const closestStep = processSteps.reduce((closest, step, index) => {
+      const bounds = step.getBoundingClientRect();
+      const distance = Math.abs(bounds.top + bounds.height / 2 - activationLine);
+      return distance < closest.distance ? { index, distance } : closest;
+    }, { index: 0, distance: Infinity });
+
+    activateProcessStep(closestStep.index);
+  }
+
+  function scheduleProcessUpdate() {
+    if (processUpdateScheduled) return;
+    processUpdateScheduled = true;
+    window.requestAnimationFrame(updateProcessStep);
+  }
+
+  window.addEventListener("scroll", scheduleProcessUpdate, { passive: true });
+  window.addEventListener("resize", scheduleProcessUpdate);
+  scheduleProcessUpdate();
+}
+
+const miniGame = document.querySelector("#mini-game");
+if (miniGame) {
+  const actionButton = miniGame.querySelector("#mini-game-action");
+  const actionLabel = actionButton.querySelector("[data-i18n]");
+  const marker = miniGame.querySelector("#mini-game-marker");
+  const target = miniGame.querySelector("#mini-game-target");
+  const status = miniGame.querySelector("#mini-game-status");
+  const scoreOutput = miniGame.querySelector("#mini-game-score");
+  let miniGameState = "idle";
+  let animationFrame = 0;
+  let roundStartedAt = 0;
+  let markerPosition = 0;
+  let targetStart = 43;
+  const targetWidth = 12;
+
+  function setMiniGameText(element, key) {
+    element.dataset.i18n = key;
+    element.textContent = translate(key);
+  }
+
+  function positionMiniGameTarget() {
+    targetStart = 18 + Math.random() * 52;
+    target.style.top = `${targetStart}%`;
+    target.style.height = `${targetWidth}%`;
+  }
+
+  function animateMiniGame(timestamp) {
+    if (miniGameState !== "running") return;
+    if (!roundStartedAt) roundStartedAt = timestamp;
+    const elapsed = timestamp - roundStartedAt;
+    const cycleProgress = (elapsed % 2600) / 2600;
+    markerPosition = cycleProgress <= .5 ? cycleProgress * 200 : (1 - cycleProgress) * 200;
+    marker.style.top = `${markerPosition}%`;
+    if (elapsed >= 9000) {
+      stopMiniGame();
+      return;
+    }
+    animationFrame = window.requestAnimationFrame(animateMiniGame);
+  }
+
+  function startMiniGame() {
+    window.cancelAnimationFrame(animationFrame);
+    miniGameState = "running";
+    miniGame.dataset.state = "running";
+    roundStartedAt = 0;
+    markerPosition = 0;
+    marker.style.top = "0%";
+    positionMiniGameTarget();
+    scoreOutput.textContent = "—";
+    setMiniGameText(status, "demo.status.running");
+    setMiniGameText(actionLabel, "demo.actions.stop");
+    animationFrame = window.requestAnimationFrame(animateMiniGame);
+  }
+
+  function stopMiniGame() {
+    if (miniGameState !== "running") return;
+    window.cancelAnimationFrame(animationFrame);
+    miniGameState = "complete";
+    miniGame.dataset.state = "complete";
+    const targetCentre = targetStart + targetWidth / 2;
+    const distance = Math.abs(markerPosition - targetCentre);
+    const score = Math.max(0, Math.round(100 - distance * 2));
+    scoreOutput.textContent = `${score}%`;
+    const statusKey = score >= 92 ? "demo.status.perfect" : score >= 75 ? "demo.status.great" : score >= 50 ? "demo.status.good" : "demo.status.retry";
+    setMiniGameText(status, statusKey);
+    setMiniGameText(actionLabel, "demo.actions.replay");
+  }
+
+  actionButton.addEventListener("click", () => {
+    if (miniGameState === "running") stopMiniGame();
+    else startMiniGame();
+  });
+}
+
+const projectForm = document.querySelector("#project-form");
+if (projectForm) {
+const contactDialog = document.querySelector("#contact-dialog");
+const openContactStep = document.querySelector("#open-contact-step");
+const closeContactStep = document.querySelector("#close-contact-step");
+const backToProject = document.querySelector("#back-to-project");
+const projectFormError = document.querySelector("#project-form-error");
+const contactFormError = document.querySelector("#contact-form-error");
+const eventStartDate = projectForm.elements.event_start_date;
+const eventEndDate = projectForm.elements.event_end_date;
+
+const selectedGameSlug = new URLSearchParams(window.location.search).get("game");
+const selectedGame = gamesData.find((game) => game.slug === selectedGameSlug);
+if (selectedGame) {
+  const selectedCopy = gameCopy(selectedGame);
+  projectForm.elements.project_type.value = "branded";
+  projectForm.elements.experience_type.value = selectedGame.experienceType;
+  projectForm.elements.project_details.value = `${translate("games.selectedPrefix")} : ${selectedCopy.title}.\n\n`;
+}
+
+const projectRequiredFields = [projectForm.elements.project_type, projectForm.elements.event_type, projectForm.elements.experience_type, projectForm.elements.screen_format, projectForm.elements.project_details];
+const contactRequiredFields = [projectForm.elements.full_name, projectForm.elements.email];
+
+eventStartDate.addEventListener("change", () => {
+  eventEndDate.min = eventStartDate.value;
+  if (eventEndDate.value && eventEndDate.value < eventStartDate.value) eventEndDate.value = "";
+});
+
+function firstInvalid(fields) {
+  return fields.find((field) => !field.checkValidity());
+}
+
+openContactStep.addEventListener("click", () => {
+  const invalidField = firstInvalid(projectRequiredFields);
+  if (invalidField) {
+    projectFormError.hidden = false;
+    invalidField.reportValidity();
+    invalidField.focus();
+    return;
+  }
+  projectFormError.hidden = true;
+  contactDialog.showModal();
+  projectForm.elements.full_name.focus();
+});
+
+function closeDialog() {
+  contactFormError.hidden = true;
+  contactDialog.close();
+}
+
+closeContactStep.addEventListener("click", closeDialog);
+backToProject.addEventListener("click", closeDialog);
+
+function selectedText(field) {
+  return field.selectedOptions[0]?.textContent.trim() || translate("mail.undecided");
+}
+
+projectForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const invalidField = firstInvalid(contactRequiredFields);
+  if (invalidField) {
+    contactFormError.hidden = false;
+    invalidField.reportValidity();
+    invalidField.focus();
+    return;
+  }
+
+  contactFormError.hidden = true;
+  const data = new FormData(projectForm);
+  const controls = data.getAll("controls").map((value) => translate(`form.controls.${value}`)).join(", ") || translate("mail.undecided");
+  const subject = `${translate("mail.subject")} — ${data.get("company") || data.get("full_name")}`;
+  const body = [
+    translate("mail.heading"), "", translate("mail.gameSection"),
+    `${translate("mail.projectType")} : ${selectedText(projectForm.elements.project_type)}`,
+    `${translate("mail.eventType")} : ${selectedText(projectForm.elements.event_type)}`,
+    `${translate("mail.experienceType")} : ${selectedText(projectForm.elements.experience_type)}`,
+    `${translate("mail.startDate")} : ${data.get("event_start_date") || translate("mail.undecided")}`,
+    `${translate("mail.endDate")} : ${data.get("event_end_date") || translate("mail.sameDay")}`,
+    `${translate("mail.screenFormat")} : ${selectedText(projectForm.elements.screen_format)}`,
+    `${translate("mail.controls")} : ${controls}`, "", translate("mail.description"), data.get("project_details"), "", translate("mail.contactSection"),
+    `${translate("mail.name")} : ${data.get("full_name")}`,
+    `${translate("mail.company")} : ${data.get("company") || translate("mail.notProvidedFeminine")}`,
+    `${translate("mail.email")} : ${data.get("email")}`,
+    `${translate("mail.phone")} : ${data.get("phone") || translate("mail.notProvidedMasculine")}`,
+  ].join("\n");
+
+  window.location.href = `mailto:mc@keywrd.ca?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+});
+}

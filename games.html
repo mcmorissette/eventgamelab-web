@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Découvrez les jeux interactifs personnalisables d’Event Game Lab." data-i18n-content="games.meta.description">
+  <meta name="theme-color" content="#090909">
+  <title>Event Game Lab — Nos jeux</title>
+  <link rel="stylesheet" href="styles.css?v=87">
+</head>
+<body class="projects-page games-page" data-page-title="games.meta.title">
+  <a class="skip-link" href="#main" data-i18n="accessibility.skip">Aller au contenu</a>
+
+  <header class="site-header site-header-static" id="top">
+    <a class="brand" href="index.html" aria-label="Event Game Lab — accueil" data-i18n-aria-label="accessibility.home">EVENT GAME LAB<span>●</span></a>
+    <nav aria-label="Navigation principale" data-i18n-aria-label="accessibility.mainNav">
+      <a href="index.html#services" data-i18n="nav.services">Nos expériences</a>
+      <a href="games.html" aria-current="page" data-i18n="nav.games">Nos jeux</a>
+      <a href="projects.html" data-i18n="nav.projects">Réalisations</a>
+      <a href="index.html#processus" data-i18n="nav.process">Notre approche</a>
+      <a href="index.html#apropos" data-i18n="nav.about">À propos</a>
+      <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <div class="language-switcher" role="group" aria-label="Choix de la langue" data-i18n-aria-label="accessibility.language">
+        <button class="language-switch" type="button" data-language="fr" aria-pressed="true">FR</button>
+        <span aria-hidden="true">/</span>
+        <button class="language-switch" type="button" data-language="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="header-cta" href="index.html#contact"><span data-i18n="nav.project">Parler du projet</span> <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="games-hero" aria-labelledby="games-title">
+      <div class="games-hero-copy">
+        <p class="section-kicker" data-i18n="games.hero.kicker">Nos jeux</p>
+        <h1 id="games-title" data-i18n-html="games.hero.title">Quelle expérience<br><em>voulez-vous créer?</em></h1>
+        <p data-i18n="games.hero.intro">Des jeux interactifs pour engager, informer et marquer les esprits.</p>
+      </div>
+    </section>
+
+    <section class="games-catalog" aria-label="Catalogue de jeux" data-i18n-aria-label="games.catalog.kicker">
+      <div class="games-filters" role="group" aria-label="Filtrer les jeux" data-i18n-aria-label="games.filters.label">
+        <button class="games-filter is-active" type="button" data-game-filter="all" data-i18n="games.filters.all">Tous</button>
+        <button class="games-filter" type="button" data-game-filter="arcade" data-i18n="games.filters.arcade">Arcade</button>
+        <button class="games-filter" type="button" data-game-filter="quiz" data-i18n="games.filters.quiz">Quiz</button>
+        <button class="games-filter" type="button" data-game-filter="products" data-i18n="games.filters.products">Produits</button>
+        <button class="games-filter" type="button" data-game-filter="content" data-i18n="games.filters.content">Présentations</button>
+      </div>
+      <div class="games-grid" id="games-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <dialog class="game-dialog" id="game-dialog" aria-labelledby="game-dialog-title">
+    <div class="game-dialog-shell">
+      <button class="game-dialog-close" id="game-dialog-close" type="button" aria-label="Fermer" data-i18n-aria-label="games.actions.close">×</button>
+      <figure class="game-dialog-media">
+        <span class="game-dialog-visual" id="game-dialog-visual">
+          <img id="game-dialog-image" src="" alt="">
+          <span class="game-perfect-overlay" id="game-dialog-perfect-overlay" aria-hidden="true">
+            <span class="game-perfect-target"></span>
+            <span class="game-perfect-marker"></span>
+          </span>
+        </span>
+      </figure>
+      <div class="game-dialog-copy">
+        <p class="game-dialog-type" id="game-dialog-type"></p>
+        <h2 id="game-dialog-title"></h2>
+        <p id="game-dialog-description"></p>
+        <p class="game-dialog-tagline" id="game-dialog-tagline"></p>
+        <a class="button" id="game-dialog-choose" href="index.html#contact"><span data-i18n="games.actions.choose">Choisir ce jeu</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </dialog>
+
+  <footer>
+    <a class="footer-brand" href="index.html">EVENT GAME LAB<span>●</span></a>
+    <p data-i18n-html="footer.tagline">Jeux et expériences interactives<br>pour événements et marques.</p>
+    <nav aria-label="Navigation du pied de page" data-i18n-aria-label="accessibility.footerNav">
+      <a href="index.html#services" data-i18n="nav.services">Nos expériences</a>
+      <a href="games.html" aria-current="page" data-i18n="nav.games">Nos jeux</a>
+      <a href="projects.html" data-i18n="nav.projects">Réalisations</a>
+      <a href="index.html#processus" data-i18n="nav.process">Notre approche</a>
+      <a href="index.html#apropos" data-i18n="nav.about">À propos</a>
+      <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <small data-i18n="footer.copyright">© 2026 Event Game Lab. Tous droits réservés.</small>
+  </footer>
+
+  <script src="script.js?v=87"></script>
+</body>
+</html>
