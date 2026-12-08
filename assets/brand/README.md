@@ -6,9 +6,10 @@
 - `logo-event-game-lab-monochrome.png` : version noire monochrome.
 - `logo-event-game-lab-icon.png` : source de la favicon principale, avec la fiole-manette complète.
 - `favicon-controller.svg` : ancienne variante avec la manette seule.
-- `favicon.ico` : favicon de compatibilité.
+- `favicon.ico` : favicon de compatibilité en pleine couleur.
+- `favicon-16.png` : favicon PNG pour les petits onglets.
 - `favicon-32.png` : favicon PNG de navigateur.
 - `favicon-192.png` : icône d’application et Apple Touch.
 - `favicon-512.png` : icône carrée haute résolution.
 
-Les fichiers PNG utilisent un fond transparent. La favicon active reprend la fiole-manette complète, sans le texte de la marque.
+Les fichiers PNG utilisent un fond transparent. La favicon active reprend la fiole-manette complète, sans le texte de la marque, avec un recadrage serré pour rester lisible dans un petit onglet.
