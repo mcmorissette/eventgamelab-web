@@ -515,3 +515,13 @@ a:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
   .experience-strip a { gap: .6rem; padding: 1rem 1.2rem; }
   .experience-strip b { font-size: .95rem; }
 }
+
+/* En-tête : éviter que « Parlons projet » soit coupé sur les écrans moyens */
+@media (min-width: 981px) and (max-width: 1280px) {
+  .site-header { gap: 1.5rem; padding-left: 2rem; padding-right: 2rem; }
+  .brand .brand-logo { height: 3rem; }
+  .site-header nav { gap: clamp(.9rem, 1.6vw, 1.6rem); }
+  .site-header nav a { letter-spacing: .1em; }
+  .header-actions { gap: .7rem; }
+  .header-cta { gap: .6rem; padding: .7rem .8rem; }
+}
