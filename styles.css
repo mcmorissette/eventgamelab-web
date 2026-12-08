@@ -97,15 +97,28 @@ h1 em, h2 em { color: var(--red); font-style: normal; }
 .mini-game-marker::before { left: 0; border-left: 16px solid #63eaff; }
 .mini-game-marker::after { right: 0; border-right: 16px solid #63eaff; }
 .mini-game-instruction { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.mini-game-button { position: absolute; left: 30%; right: 30%; bottom: 18.1%; z-index: 5; min-height: 9.2%; padding: 0; overflow: hidden; border: 0; border-radius: 50%; background: transparent; color: transparent; font-size: 1px; text-shadow: none; box-shadow: none; cursor: pointer; transition: box-shadow .2s ease, transform .2s ease; }
+.mini-game-play-cue { position: absolute; left: 50%; bottom: 28.2%; z-index: 7; display: flex; flex-direction: column; align-items: center; pointer-events: none; transform: translateX(-50%); transition: opacity .2s ease, visibility .2s ease; }
+.mini-game-play-cue-label { padding: .55rem .95rem; border: 2px solid white; border-radius: 999px; background: var(--red); color: white; font-size: clamp(.58rem, .9vw, .72rem); font-weight: 900; line-height: 1; letter-spacing: .09em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 0 12px rgba(0, 216, 255, .75), 0 0 28px rgba(36, 87, 230, .7); }
+.mini-game-play-cue-arrow { position: relative; width: 24px; height: 29px; filter: drop-shadow(0 0 5px #13dfff); }
+.mini-game-play-cue-arrow::before { content: ""; position: absolute; top: 0; left: 10px; width: 4px; height: 19px; border-radius: 999px; background: white; }
+.mini-game-play-cue-arrow::after { content: ""; position: absolute; left: 3px; bottom: 0; width: 14px; height: 14px; border-right: 4px solid white; border-bottom: 4px solid white; transform: rotate(45deg); }
+.mini-game-button { position: absolute; left: 30%; right: 30%; bottom: 18.1%; z-index: 5; min-height: 9.2%; padding: 0; overflow: visible; border: 0; border-radius: 50%; background: transparent; color: transparent; font-size: 1px; text-shadow: none; box-shadow: none; cursor: pointer; transition: box-shadow .2s ease, transform .2s ease; }
+.mini-game-click-ring { position: absolute; inset: -8%; border: 4px solid #50eaff; border-radius: 50%; box-shadow: 0 0 8px white, 0 0 18px #00d9ff, 0 0 34px rgba(36, 87, 230, .95); animation: playCuePulse 1.15s ease-in-out infinite alternate; pointer-events: none; }
+.mini-game-click-hand { position: absolute; right: -7%; bottom: -16%; width: 28%; overflow: visible; fill: white; stroke: #080808; stroke-width: 2.5; stroke-linejoin: round; filter: drop-shadow(0 0 4px #00d9ff) drop-shadow(0 2px 2px rgba(0,0,0,.75)); animation: playCueTap .9s ease-in-out infinite alternate; pointer-events: none; }
+.mini-game-action-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .mini-game-button:hover, .mini-game-button:active { box-shadow: none; transform: none; }
 .mini-game-button:focus-visible { outline: 3px solid white; outline-offset: 5px; }
 .mini-game-console[data-state="running"] .mini-game-button { animation: none; }
+.mini-game-console:not([data-state="idle"]) .mini-game-play-cue,
+.mini-game-console:not([data-state="idle"]) .mini-game-click-ring,
+.mini-game-console:not([data-state="idle"]) .mini-game-click-hand { opacity: 0; visibility: hidden; animation: none; }
 .mini-game-cta-slot { margin-top: 2rem; }
 .mini-game-cta { display: inline-flex; width: min(100%, 330px); min-height: 64px; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1rem 1.75rem; border: 1px solid var(--red); background: var(--red); color: white; text-align: left; text-decoration: none; text-transform: uppercase; letter-spacing: .12em; font-size: .66rem; font-weight: 900; transition: background .2s ease, transform .2s ease; }
 .mini-game-cta:hover { background: #173fa6; transform: translateY(-2px); }
 .mini-game-console[data-state="complete"] .mini-game-marker { background: linear-gradient(#fff, #fff) center / 76% 100% no-repeat; }
 @keyframes neonPulse { from { box-shadow: 0 0 0 1px rgba(255,246,156,.25), 0 0 10px 3px rgba(255,55,0,.35); } to { box-shadow: 0 0 0 3px rgba(255,246,156,.8), 0 0 28px 9px rgba(255,55,0,.75); } }
+@keyframes playCuePulse { from { transform: scale(.94); opacity: .72; } to { transform: scale(1.06); opacity: 1; } }
+@keyframes playCueTap { from { transform: translate(0, 0) rotate(-8deg); } to { transform: translate(-5px, -6px) rotate(-8deg); } }
 
 .section { padding: var(--section-space) clamp(1.2rem, 7vw, 7rem); }
 .about-feature { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); min-height: clamp(620px, 48vw, 760px); overflow: hidden; background: var(--black); color: white; }
@@ -470,7 +483,10 @@ a:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
   .footer-bottom { align-items: flex-start; flex-direction: column; gap: .75rem; }
 }
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .mini-game-click-ring, .mini-game-click-hand { animation: none; }
+}
 
 /* Layout compact : hero visible en entier à l'arrivée, sections resserrées */
 :root { --section-space: clamp(3.5rem, 5vw, 5rem); }

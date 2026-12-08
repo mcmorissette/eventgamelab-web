@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/brand/favicon-192.png?v=5">
   <link rel="apple-touch-icon" href="assets/brand/favicon-192.png?v=5">
   <title>Event Game Lab — Jeux interactifs pour événements</title>
-  <link rel="stylesheet" href="styles.css?v=94">
+  <link rel="stylesheet" href="styles.css?v=95">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="accessibility.skip">Aller au contenu</a>
@@ -87,7 +87,17 @@
           </div>
 
           <p class="mini-game-instruction" data-i18n="demo.instruction">Appuyez sur le bouton Votre logo pour démarrer, arrêter et rejouer.</p>
-          <button class="mini-game-button" id="mini-game-action" type="button"><span data-i18n="demo.actions.start">Démarrer la jauge</span> <span aria-hidden="true">››</span></button>
+          <div class="mini-game-play-cue" aria-hidden="true">
+            <span class="mini-game-play-cue-label" data-i18n="demo.playCue">Cliquez pour jouer</span>
+            <span class="mini-game-play-cue-arrow"></span>
+          </div>
+          <button class="mini-game-button" id="mini-game-action" type="button">
+            <span class="mini-game-click-ring" aria-hidden="true"></span>
+            <svg class="mini-game-click-hand" aria-hidden="true" viewBox="0 0 48 56" focusable="false">
+              <path d="M17 28V8a4 4 0 0 1 8 0v15-8a4 4 0 0 1 8 0v9-5a4 4 0 0 1 8 0v15c0 10-7 18-17 18h-2c-7 0-11-4-15-10L2 34a4 4 0 0 1 7-4l8 10V28Z"></path>
+            </svg>
+            <span class="mini-game-action-label" data-i18n="demo.actions.start">Démarrer la jauge</span>
+          </button>
         </div>
 
       </div>
@@ -344,6 +354,6 @@
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </div>
   </footer>
-  <script src="script.js?v=90"></script>
+  <script src="script.js?v=91"></script>
 </body>
 </html>

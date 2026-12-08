@@ -22,6 +22,7 @@ const translations = {
       imageAlt: "Borne de jeu rétro néon Le Moment parfait avec jauge verticale multicolore",
       scoreLabel: "Précision",
       instruction: "Appuyez sur le bouton Votre logo pour démarrer, arrêter et rejouer.",
+      playCue: "Cliquez pour jouer",
       gaugeLabel: "Jauge de précision. Arrêtez le curseur dans la zone bleue.",
       status: { ready: "Prêt à jouer?", running: "Arrêtez la jauge!", perfect: "Moment parfait!", great: "Excellent!", good: "Bien joué!", retry: "Presque! Réessayez." },
       actions: { start: "Démarrer la jauge", stop: "Arrêter la jauge", replay: "Rejouer" },
@@ -174,6 +175,7 @@ const translations = {
       imageAlt: "Perfect Timing neon retro game cabinet with a vertical multicolour gauge",
       scoreLabel: "Accuracy",
       instruction: "Press the Your logo button to start, stop and play again.",
+      playCue: "Click to play",
       gaugeLabel: "Precision gauge. Stop the marker inside the blue target.",
       status: { ready: "Ready to play?", running: "Stop the gauge!", perfect: "Perfect timing!", great: "Excellent!", good: "Well played!", retry: "Almost! Try again." },
       actions: { start: "Start the gauge", stop: "Stop the gauge", replay: "Play again" },
@@ -612,7 +614,7 @@ if (processSection && window.matchMedia("(min-width: 651px) and (prefers-reduced
 const miniGame = document.querySelector("#mini-game");
 if (miniGame) {
   const actionButton = miniGame.querySelector("#mini-game-action");
-  const actionLabel = actionButton.querySelector("[data-i18n]");
+  const actionLabel = actionButton.querySelector(".mini-game-action-label");
   const marker = miniGame.querySelector("#mini-game-marker");
   const target = miniGame.querySelector("#mini-game-target");
   const status = miniGame.querySelector("#mini-game-status");
