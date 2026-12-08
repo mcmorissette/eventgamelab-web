@@ -27,7 +27,11 @@ a { color: inherit; }
   gap: 3rem;
   padding: 1.5rem clamp(1.2rem, 4vw, 4.5rem);
   color: var(--black);
-  border-bottom: 1px solid rgba(9,9,9,.12);
+  border-bottom: 1px solid rgba(9,9,9,.16);
+  background: linear-gradient(90deg, rgba(243,241,235,.94), rgba(243,241,235,.84));
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  backdrop-filter: blur(18px) saturate(135%);
+  box-shadow: 0 14px 35px rgba(9,9,9,.08);
 }
 .brand, .footer-brand { text-decoration: none; font-weight: 950; letter-spacing: -.04em; font-size: 1.65rem; }
 .brand span, .footer-brand span { color: var(--red); margin-left: .2rem; font-size: .42em; }
