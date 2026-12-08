@@ -37,6 +37,7 @@ a { color: inherit; }
 .brand span, .footer-brand span { color: var(--red); margin-left: .2rem; font-size: .42em; }
 .site-header nav { display: flex; justify-content: center; gap: clamp(1.2rem, 3vw, 3.2rem); }
 .site-header nav a, .header-cta, footer nav a { text-decoration: none; text-transform: uppercase; letter-spacing: .13em; font-size: .63rem; font-weight: 800; }
+.site-header nav a, .header-cta { white-space: nowrap; }
 .site-header nav a:hover, footer nav a:hover { color: var(--red); }
 .header-actions { display: flex; align-items: center; gap: 1rem; }
 .language-switcher { display: inline-flex; align-items: center; gap: .32rem; padding: .45rem .62rem; border: 1px solid rgba(9,9,9,.35); background: rgba(243,241,235,.7); backdrop-filter: blur(8px); }

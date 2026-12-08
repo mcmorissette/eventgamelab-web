@@ -2,7 +2,8 @@ const translations = {
   fr: {
     meta: { title: "Event Game Lab — Jeux interactifs pour événements", description: "Jeux et expériences interactives personnalisables ou sur mesure pour événements et activations de marque." },
     accessibility: { skip: "Aller au contenu", home: "Event Game Lab — accueil", mainNav: "Navigation principale", footerNav: "Navigation du pied de page", language: "Choix de la langue" },
-    nav: { services: "Nos expériences", games: "Nos jeux", projects: "Réalisations", deliverables: "Livrables", process: "Notre approche", about: "À propos", contact: "Contact", project: "Parler du projet" },
+    nav: { services: "Nos expériences", games: "Nos jeux", projects: "Réalisations", deliverables: "Livrables", process: "Notre approche", about: "À propos", contact: "Contact", project: "Parlons projet" },
+    navShort: { services: "Expériences", games: "Jeux", projects: "Réalisations", process: "Approche", about: "À propos", contact: "Contact" },
     hero: {
       imageAlt: "Contrôles de jeu rouges dans un décor graphique noir et ivoire",
       eyebrow: "Jeux et expériences interactives pour événements",
@@ -154,6 +155,7 @@ const translations = {
     meta: { title: "Event Game Lab — Interactive Games for Events", description: "Customizable and fully custom games and interactive experiences for events and brand activations." },
     accessibility: { skip: "Skip to content", home: "Event Game Lab — home", mainNav: "Main navigation", footerNav: "Footer navigation", language: "Language selection" },
     nav: { services: "Our experiences", games: "Our games", projects: "Work", deliverables: "Deliverables", process: "Our approach", about: "About", contact: "Contact", project: "Discuss your project" },
+    navShort: { services: "Our experiences", games: "Our games", projects: "Work", process: "Our approach", about: "About", contact: "Contact" },
     hero: {
       imageAlt: "Red game controls in a black and ivory graphic setting",
       eyebrow: "Interactive games and experiences for events",
