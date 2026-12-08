@@ -89,7 +89,7 @@ const translations = {
       mailNote: "Le bouton ouvrira votre application de courriel avec la demande préremplie. Vous pourrez la vérifier avant l’envoi.",
       back: "Retour", prepareEmail: "Préparer le courriel", contactError: "Veuillez indiquer votre nom et une adresse courriel valide.",
     },
-    footer: { tagline: "Jeux et expériences interactives<br>pour événements et marques.", copyright: "© 2026 Event Game Lab. Tous droits réservés." },
+    footer: { tagline: "Jeux et expériences interactives<br>pour événements et marques.", location: "Montréal, Québec, Canada", specialty: "Expériences interactives sur mesure<br>pour événements et activations de marque.", copyright: "© 2026 Event Game Lab. Tous droits réservés." },
     games: {
       meta: { title: "Event Game Lab — Nos jeux", description: "Découvrez les jeux interactifs personnalisables d’Event Game Lab." },
       hero: { kicker: "Nos jeux", title: "Quelle expérience<br><em>voulez-vous créer?</em>", intro: "Des jeux interactifs pour engager, informer et marquer les esprits." },
@@ -241,7 +241,7 @@ const translations = {
       mailNote: "The button will open your email application with a pre-filled request. You can review it before sending.",
       back: "Back", prepareEmail: "Prepare email", contactError: "Please enter your name and a valid email address.",
     },
-    footer: { tagline: "Games and interactive experiences<br>for events and brands.", copyright: "© 2026 Event Game Lab. All rights reserved." },
+    footer: { tagline: "Games and interactive experiences<br>for events and brands.", location: "Montreal, Quebec, Canada", specialty: "Custom interactive experiences<br>for events and brand activations.", copyright: "© 2026 Event Game Lab. All rights reserved." },
     games: {
       meta: { title: "Event Game Lab — Our Games", description: "Explore Event Game Lab’s customizable interactive games." },
       hero: { kicker: "Our games", title: "What kind of experience<br><em>do you want to create?</em>", intro: "Interactive games designed to engage, inform and make an impression." },
