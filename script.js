@@ -91,7 +91,7 @@ const translations = {
       controls: { label: "Contrôles envisagés", touch: "Écran tactile", buttons: "Boutons", joystick: "Joystick", unsure: "À déterminer" },
       details: { label: "Parlez-nous du jeu ou de l’expérience souhaitée", placeholder: "Objectif, public, message, idée de jeu ou contraintes particulières…" },
       continue: "Continuer", next: "Suivant", stepOneError: "Choisissez un type d’événement et une date de début.", stepTwoError: "Complétez les sélections obligatoires dans l’ordre affiché.", stepThreeError: "Veuillez remplir les champs obligatoires avant de continuer.", projectError: "Veuillez remplir les champs obligatoires avant de continuer.", close: "Fermer",
-      contactTitle: "Vos coordonnées", contactHeading: "À qui devons-nous répondre?", fullName: "Nom complet", company: "Entreprise", email: "Courriel", phone: "Téléphone", optional: "Facultatif",
+      contactTitle: "Vos coordonnées", contactHeading: "À qui devons-nous répondre?", contactIntro: "Laissez-nous vos coordonnées pour que nous puissions vous répondre avec une première orientation.", fullName: "Nom complet", company: "Entreprise", email: "Courriel", phone: "Téléphone", optional: "Facultatif",
       mailNote: "Le bouton ouvrira votre application de courriel avec la demande préremplie. Vous pourrez la vérifier avant l’envoi.",
       back: "Retour", prepareEmail: "Préparer le courriel", contactError: "Veuillez indiquer votre nom et une adresse courriel valide.",
     },
@@ -249,7 +249,7 @@ const translations = {
       controls: { label: "Preferred controls", touch: "Touchscreen", buttons: "Buttons", joystick: "Joystick", unsure: "To be determined" },
       details: { label: "Tell us about the game or experience you have in mind", placeholder: "Goals, audience, message, game idea or specific requirements…" },
       continue: "Continue", next: "Next", stepOneError: "Choose an event type and a start date.", stepTwoError: "Complete the required selections in the order shown.", stepThreeError: "Please complete the required fields before continuing.", projectError: "Please complete the required fields before continuing.", close: "Close",
-      contactTitle: "Your contact information", contactHeading: "Who should we reply to?", fullName: "Full name", company: "Company", email: "Email", phone: "Phone", optional: "Optional",
+      contactTitle: "Your contact information", contactHeading: "Who should we reply to?", contactIntro: "Share your contact details so we can reply with an initial recommendation.", fullName: "Full name", company: "Company", email: "Email", phone: "Phone", optional: "Optional",
       mailNote: "The button will open your email application with a pre-filled request. You can review it before sending.",
       back: "Back", prepareEmail: "Prepare email", contactError: "Please enter your name and a valid email address.",
     },
@@ -667,7 +667,6 @@ if (miniGame) {
 
 const projectForm = document.querySelector("#project-form");
 if (projectForm) {
-  const contactDialog = document.querySelector("#contact-dialog");
   const progress = projectForm.querySelector(".wizard-progress");
   const formSteps = [...projectForm.querySelectorAll("[data-form-step]")];
   const progressSteps = [...projectForm.querySelectorAll("[data-progress-step]")];
@@ -676,7 +675,6 @@ if (projectForm) {
   const openTechnicalStep = document.querySelector("#open-technical-step");
   const backToGameStep = document.querySelector("#back-to-game-step");
   const openContactStep = document.querySelector("#open-contact-step");
-  const closeContactStep = document.querySelector("#close-contact-step");
   const backToProject = document.querySelector("#back-to-project");
   const eventFormError = document.querySelector("#event-form-error");
   const gameFormError = document.querySelector("#game-form-error");
@@ -844,20 +842,13 @@ if (projectForm) {
 
   openContactStep.addEventListener("click", () => {
     if (!validateStep(technicalRequiredFields, technicalFormError)) return;
-    updateProgress(4);
-    contactDialog.showModal();
-    projectForm.elements.full_name.focus();
+    showFormStep(4);
   });
 
-  function closeDialog() {
+  backToProject.addEventListener("click", () => {
     contactFormError.hidden = true;
-    contactDialog.close();
-    updateProgress(3);
-  }
-
-  closeContactStep.addEventListener("click", closeDialog);
-  backToProject.addEventListener("click", closeDialog);
-  contactDialog.addEventListener("cancel", () => updateProgress(3));
+    showFormStep(3);
+  });
 
   function selectedText(field) {
     return field.value ? field.selectedOptions[0]?.textContent.trim() : translate("mail.undecided");
