@@ -713,10 +713,23 @@ if (projectForm) {
     return false;
   }
 
-  eventStartDate.addEventListener("change", () => {
-    eventEndDate.min = eventStartDate.value;
-    if (eventEndDate.value && eventEndDate.value < eventStartDate.value) eventEndDate.value = "";
-  });
+  function localDateValue(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+  }
+
+  const today = localDateValue(new Date());
+  eventStartDate.min = today;
+
+  function syncEndDateMinimum() {
+    eventEndDate.min = eventStartDate.value && eventStartDate.value > today ? eventStartDate.value : today;
+    if (eventEndDate.value && eventEndDate.value < eventEndDate.min) eventEndDate.value = "";
+  }
+
+  syncEndDateMinimum();
+  eventStartDate.addEventListener("change", syncEndDateMinimum);
 
   gameInterest.addEventListener("change", () => {
     const chosenGame = gamesData.find((game) => game.slug === gameInterest.value);
