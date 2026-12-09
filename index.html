@@ -278,18 +278,19 @@
               <p class="form-step-intro" data-i18n="form.stepTwoIntro">Choisissez un jeu précis, une création sur mesure ou laissez-nous vous orienter.</p>
               <div class="form-grid">
                 <input name="project_type" type="hidden">
-                <label class="form-field-wide"><span data-i18n="form.gameInterest.label">Que souhaitez-vous créer?</span>
-                  <select name="game_interest" id="game-interest" data-game-interest-select data-primary-game-interest required>
-                    <option value="" data-i18n="form.gameInterest.select">Sélectionner un jeu ou une approche</option>
-                  </select>
-                </label>
-                <fieldset class="multi-game-choice form-field-wide">
-                  <legend data-i18n="form.multiGame.question">Souhaitez-vous inclure plusieurs jeux?</legend>
-                  <div class="choice-grid game-count-options">
-                    <label><input type="radio" name="multiple_games" value="no" checked><span data-i18n="form.multiGame.no">Non</span></label>
-                    <label><input type="radio" name="multiple_games" value="yes"><span data-i18n="form.multiGame.yes">Oui</span></label>
-                  </div>
-                </fieldset>
+                <div class="game-choice-row form-field-wide">
+                  <label class="game-choice-main"><span data-i18n="form.gameInterest.label">Que souhaitez-vous créer?</span>
+                    <select name="game_interest" id="game-interest" data-game-interest-select data-primary-game-interest required>
+                      <option value="" data-i18n="form.gameInterest.select">Sélectionner un jeu ou une approche</option>
+                    </select>
+                  </label>
+                  <label class="multi-game-choice"><span data-i18n="form.multiGame.question">Plusieurs jeux?</span>
+                    <select name="multiple_games" id="multiple-games">
+                      <option value="no" selected data-i18n="form.multiGame.no">Non</option>
+                      <option value="yes" data-i18n="form.multiGame.yes">Oui</option>
+                    </select>
+                  </label>
+                </div>
                 <div class="additional-games form-field-wide" id="additional-games" hidden>
                   <div class="additional-game-list" id="additional-game-list"></div>
                   <button class="add-game-button" id="add-game-button" type="button" data-i18n="form.multiGame.add">+ Ajouter un autre jeu</button>

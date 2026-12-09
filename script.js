@@ -82,7 +82,7 @@ const translations = {
       stepTwoEyebrow: "Étape 2 sur 3", stepTwoTitle: "Parlez-nous de l’expérience recherchée.", stepTwoIntro: "Choisissez un jeu précis, une création sur mesure ou laissez-nous vous orienter.",
       projectType: { label: "Point de départ", branded: "Jeu présélectionné à personnaliser", custom: "Création entièrement sur mesure", unsure: "À déterminer ensemble" },
       gameInterest: { label: "Que souhaitez-vous créer?", select: "Sélectionner un jeu ou une approche", unsure: "Aucun jeu précis / À déterminer ensemble" },
-      multiGame: { question: "Souhaitez-vous inclure plusieurs jeux?", no: "Non", yes: "Oui", additional: "Jeu supplémentaire", add: "+ Ajouter un autre jeu", remove: "Retirer", hint: "Vous pouvez choisir jusqu’à quatre jeux." },
+      multiGame: { question: "Plusieurs jeux?", no: "Non", yes: "Oui", additional: "Jeu supplémentaire", add: "+ Ajouter un autre jeu", remove: "Retirer", hint: "Vous pouvez choisir jusqu’à quatre jeux." },
       eventType: { label: "Type d’événement", tradeShow: "Salon professionnel", productLaunch: "Lancement de produit", corporate: "Événement corporatif", activation: "Activation de marque", festival: "Festival ou événement public", other: "Autre" },
       experienceType: { label: "Type d’expérience", arcade: "Jeu d’adresse ou de réflexe", quiz: "Quiz ou défi de connaissances", product: "Découverte de produits", content: "Contenu interactif", unsure: "À déterminer ensemble" },
       screenFormat: { label: "Format d’écran", landscape: "Horizontal", portrait: "Vertical", unsure: "À déterminer" },
@@ -239,7 +239,7 @@ const translations = {
       stepTwoEyebrow: "Step 2 of 3", stepTwoTitle: "Tell us about the experience you need.", stepTwoIntro: "Choose a specific game, an entirely custom creation or let us guide you.",
       projectType: { label: "Starting point", branded: "Preselected game to customize", custom: "Entirely custom creation", unsure: "Let’s determine it together" },
       gameInterest: { label: "What would you like to create?", select: "Select a game or an approach", unsure: "No specific game / Let’s determine it together" },
-      multiGame: { question: "Would you like to include multiple games?", no: "No", yes: "Yes", additional: "Additional game", add: "+ Add another game", remove: "Remove", hint: "You can choose up to four games." },
+      multiGame: { question: "Multiple games?", no: "No", yes: "Yes", additional: "Additional game", add: "+ Add another game", remove: "Remove", hint: "You can choose up to four games." },
       eventType: { label: "Event type", tradeShow: "Trade show", productLaunch: "Product launch", corporate: "Corporate event", activation: "Brand activation", festival: "Festival or public event", other: "Other" },
       experienceType: { label: "Experience type", arcade: "Skill or reflex game", quiz: "Quiz or knowledge challenge", product: "Product discovery", content: "Interactive content", unsure: "Let’s determine it together" },
       screenFormat: { label: "Screen format", landscape: "Landscape", portrait: "Portrait", unsure: "To be determined" },
@@ -680,7 +680,7 @@ if (projectForm) {
   const eventStartDate = projectForm.elements.event_start_date;
   const eventEndDate = projectForm.elements.event_end_date;
   const gameInterest = projectForm.elements.game_interest;
-  const multipleGameChoices = [...projectForm.querySelectorAll('input[name="multiple_games"]')];
+  const multipleGamesSelect = projectForm.elements.multiple_games;
   const additionalGames = document.querySelector("#additional-games");
   const additionalGameList = document.querySelector("#additional-game-list");
   const addGameButton = document.querySelector("#add-game-button");
@@ -778,7 +778,7 @@ if (projectForm) {
   }
 
   function toggleMultipleGames() {
-    const wantsMultipleGames = projectForm.elements.multiple_games.value === "yes";
+    const wantsMultipleGames = multipleGamesSelect.value === "yes";
     additionalGames.hidden = !wantsMultipleGames;
     if (wantsMultipleGames && !additionalGameList.children.length) createAdditionalGameRow();
     if (!wantsMultipleGames) {
@@ -788,7 +788,7 @@ if (projectForm) {
     }
   }
 
-  multipleGameChoices.forEach((choice) => choice.addEventListener("change", toggleMultipleGames));
+  multipleGamesSelect.addEventListener("change", toggleMultipleGames);
   addGameButton.addEventListener("click", createAdditionalGameRow);
   projectForm.addEventListener("change", (event) => {
     if (event.target.matches("[data-game-interest-select]")) syncGameInterestAvailability();
