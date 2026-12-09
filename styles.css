@@ -257,7 +257,7 @@ h1 em, h2 em { color: var(--red); font-style: normal; }
 .form-wizard { max-width: 980px; margin: 0 auto; padding: clamp(1.6rem, 4vw, 3rem); border: 1px solid #34383a; background: #0d1113; box-shadow: 0 28px 80px rgba(0,0,0,.28); }
 .wizard-header { margin-bottom: clamp(2.2rem, 5vw, 4rem); }
 .wizard-header .form-title { margin-bottom: 1.5rem; }
-.wizard-progress { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+.wizard-progress { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
 .wizard-progress span { height: 4px; background: #34383a; transition: background-color .2s ease; }
 .wizard-progress span.is-active, .wizard-progress span.is-complete { background: var(--red); }
 .form-step[hidden] { display: none; }
@@ -272,6 +272,7 @@ h1 em, h2 em { color: var(--red); font-style: normal; }
 .form-wizard .form-back { color: white; }
 .form-title { margin: 0 0 2rem; padding-bottom: 1rem; border-bottom: 1px solid #3a3a3a; color: white; text-transform: uppercase; letter-spacing: .13em; font-size: .68rem; font-weight: 900; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+.compact-options-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
 .date-range { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
 .project-form label { display: grid; gap: .55rem; color: #ddd; text-transform: uppercase; letter-spacing: .09em; font-size: .68rem; font-weight: 800; }
 .project-form label small { color: #8b8b8b; font-size: .9em; }
@@ -279,6 +280,7 @@ h1 em, h2 em { color: var(--red); font-style: normal; }
 .project-form input:focus, .project-form select:focus, .project-form textarea:focus { border-color: var(--red); box-shadow: 0 0 0 1px var(--red); }
 .project-form input[type="date"] { color-scheme: dark; }
 .project-form textarea { resize: vertical; min-height: 130px; }
+.project-form .form-details-field textarea { min-height: 105px; }
 .project-form > label { margin-top: 1.2rem; }
 .project-form .form-details-field { margin-top: 1.35rem; }
 .project-form fieldset { margin: 1.2rem 0 0; padding: 0; border: 0; }
@@ -292,7 +294,8 @@ h1 em, h2 em { color: var(--red); font-style: normal; }
 .choice-grid input:checked::before { transform: scale(1); }
 .choice-grid span { display: block; padding: 0; text-align: left; }
 .choice-grid input:focus-visible { outline: 2px solid white; outline-offset: 3px; }
-.multi-game-choice { grid-column: 1 / -1; }
+.game-choice-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; align-items: end; }
+.game-choice-main { grid-column: span 2; }
 .game-count-options { max-width: 440px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .game-count-options input { border-radius: 50%; }
 .additional-games { display: grid; gap: .8rem; }
@@ -310,16 +313,7 @@ h1 em, h2 em { color: var(--red); font-style: normal; }
 .form-back { padding: .9rem 0; background: transparent; color: var(--black); }
 .form-error { margin: 1rem 0 0; color: #ff8e96; font-size: .82rem; font-weight: 700; }
 
-.contact-dialog { width: min(760px, calc(100% - 2rem)); max-height: calc(100svh - 2rem); padding: 0; border: 0; background: var(--paper); color: var(--black); box-shadow: 0 30px 100px rgba(0,0,0,.5); }
-.contact-dialog::backdrop { background: rgba(0,0,0,.78); backdrop-filter: blur(5px); }
-.dialog-shell { position: relative; padding: clamp(2rem, 5vw, 4rem); }
-.dialog-close { position: absolute; top: 1rem; right: 1rem; width: 42px; height: 42px; border: 1px solid var(--black); background: transparent; color: var(--black); font-size: 1.7rem; line-height: 1; cursor: pointer; }
-.dialog-kicker { border-color: var(--line); color: var(--black); }
-.contact-dialog h3 { margin: 0 0 2rem; font-family: var(--display); font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1; text-transform: uppercase; }
-.contact-dialog .project-form label, .contact-dialog label { color: var(--black); }
-.contact-dialog input { background: var(--white); color: var(--black); border-color: #aaa; }
-.mail-note { margin: 1.5rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
-.dialog-actions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+.contact-step .mail-note { margin: 1.5rem 0 0; padding-top: 1rem; border-top: 1px solid #3a3a3a; color: #aeb2b5; font-size: .82rem; line-height: 1.55; }
 
 .site-footer { background: #030303; color: white; border-top: 1px solid #292929; }
 .footer-main { display: grid; grid-template-columns: minmax(250px, 1.15fr) minmax(320px, 1fr) minmax(250px, .85fr); align-items: start; gap: clamp(3rem, 7vw, 8rem); padding: 3.5rem clamp(1.2rem, 7vw, 7rem); }
@@ -522,10 +516,10 @@ a:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
   .form-step-actions { align-items: stretch; flex-direction: column-reverse; }
   .form-step-actions-end { align-items: stretch; }
   .form-step-actions .form-next, .form-step-actions .form-back { width: 100%; }
-  .form-grid, .date-range, .choice-grid { grid-template-columns: 1fr; }
+  .form-grid, .date-range, .choice-grid, .compact-options-grid, .game-choice-row { grid-template-columns: 1fr; }
+  .game-choice-main { grid-column: auto; }
   .additional-game-row { grid-template-columns: 1fr; }
   .remove-game-button { width: 100%; }
-  .dialog-actions { align-items: stretch; flex-direction: column-reverse; }
   .form-submit, .form-back { width: 100%; }
   .projects-grid-heading, .project-card-grid { grid-template-columns: 1fr; }
   .projects-grid-heading { gap: 0; }
