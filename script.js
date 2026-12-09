@@ -78,22 +78,21 @@ const translations = {
     },
     form: {
       projectTitle: "Votre projet", planner: "Planificateur de projet", progressLabel: "Progression du formulaire", select: "Sélectionner",
-      stepOneEyebrow: "Étape 1 sur 4", stepOneTitle: "Quand et dans quel contexte?", stepOneIntro: "Commençons par votre événement et ses dates.",
-      stepTwoEyebrow: "Étape 2 sur 4", stepTwoTitle: "Quel jeu vous intéresse?", stepTwoIntro: "Choisissez un jeu présélectionné à personnaliser ou une création entièrement sur mesure.",
-      stepThreeEyebrow: "Étape 3 sur 4", stepThreeTitle: "Précisons l’expérience.", stepThreeIntro: "Ajoutez les préférences techniques et les détails utiles.",
+      stepOneEyebrow: "Étape 1 sur 3", stepOneTitle: "Quand et dans quel contexte?", stepOneIntro: "Commençons par votre événement et ses dates.",
+      stepTwoEyebrow: "Étape 2 sur 3", stepTwoTitle: "Parlez-nous de l’expérience recherchée.", stepTwoIntro: "Choisissez un jeu précis, une création sur mesure ou laissez-nous vous orienter.",
       projectType: { label: "Point de départ", branded: "Jeu présélectionné à personnaliser", custom: "Création entièrement sur mesure", unsure: "À déterminer ensemble" },
-      gameInterest: { label: "Jeu qui vous intéresse", select: "Sélectionner un jeu", unsure: "Aucun jeu précis / À déterminer" },
+      gameInterest: { label: "Que souhaitez-vous créer?", select: "Sélectionner un jeu ou une approche", unsure: "Aucun jeu précis / À déterminer ensemble" },
       multiGame: { question: "Souhaitez-vous inclure plusieurs jeux?", no: "Non", yes: "Oui", additional: "Jeu supplémentaire", add: "+ Ajouter un autre jeu", remove: "Retirer", hint: "Vous pouvez choisir jusqu’à quatre jeux." },
       eventType: { label: "Type d’événement", tradeShow: "Salon professionnel", productLaunch: "Lancement de produit", corporate: "Événement corporatif", activation: "Activation de marque", festival: "Festival ou événement public", other: "Autre" },
       experienceType: { label: "Type d’expérience", arcade: "Jeu d’adresse ou de réflexe", quiz: "Quiz ou défi de connaissances", product: "Découverte de produits", content: "Contenu interactif", unsure: "À déterminer ensemble" },
       screenFormat: { label: "Format d’écran", landscape: "Horizontal", portrait: "Vertical", unsure: "À déterminer" },
       startDate: "Date de début", endDate: "Date de fin", multiDay: "Si plusieurs jours",
-      controls: { label: "Contrôles envisagés", touch: "Écran tactile", buttons: "Boutons", joystick: "Joystick", unsure: "À déterminer" },
+      controls: { label: "Contrôle principal", touch: "Écran tactile", buttons: "Boutons", joystick: "Joystick", unsure: "À déterminer" },
       details: { label: "Parlez-nous du jeu ou de l’expérience souhaitée", placeholder: "Objectif, public, message, idée de jeu ou contraintes particulières…" },
       continue: "Continuer", next: "Suivant", stepOneError: "Choisissez un type d’événement et une date de début.", stepTwoError: "Complétez les sélections obligatoires dans l’ordre affiché.", stepThreeError: "Veuillez remplir les champs obligatoires avant de continuer.", projectError: "Veuillez remplir les champs obligatoires avant de continuer.", close: "Fermer",
-      contactTitle: "Vos coordonnées", contactHeading: "À qui devons-nous répondre?", contactIntro: "Laissez-nous vos coordonnées pour que nous puissions vous répondre avec une première orientation.", fullName: "Nom complet", company: "Entreprise", email: "Courriel", phone: "Téléphone", optional: "Facultatif",
+      contactTitle: "Étape 3 sur 3 · Vos coordonnées", contactHeading: "À qui devons-nous répondre?", contactIntro: "Laissez-nous vos coordonnées pour que nous puissions vous répondre avec une première orientation.", firstName: "Prénom", lastName: "Nom", company: "Entreprise", email: "Courriel", phone: "Téléphone", optional: "Facultatif",
       mailNote: "Le bouton ouvrira votre application de courriel avec la demande préremplie. Vous pourrez la vérifier avant l’envoi.",
-      back: "Retour", prepareEmail: "Préparer le courriel", contactError: "Veuillez indiquer votre nom et une adresse courriel valide.",
+      back: "Retour", prepareEmail: "Préparer le courriel", contactError: "Veuillez indiquer votre prénom, votre nom, votre entreprise et une adresse courriel valide.",
     },
     footer: { tagline: "Jeux et expériences interactives<br>pour événements et marques.", location: "Montréal, Québec, Canada", specialty: "Expériences interactives sur mesure<br>pour événements et activations de marque.", copyright: "© 2026 Event Game Lab. Tous droits réservés." },
     games: {
@@ -236,22 +235,21 @@ const translations = {
     },
     form: {
       projectTitle: "Your project", planner: "Project planner", progressLabel: "Form progress", select: "Select",
-      stepOneEyebrow: "Step 1 of 4", stepOneTitle: "When and in what context?", stepOneIntro: "Let’s start with your event and its dates.",
-      stepTwoEyebrow: "Step 2 of 4", stepTwoTitle: "Which game interests you?", stepTwoIntro: "Choose a preselected game to customize or an entirely custom creation.",
-      stepThreeEyebrow: "Step 3 of 4", stepThreeTitle: "Let’s refine the experience.", stepThreeIntro: "Add any technical preferences and helpful details.",
+      stepOneEyebrow: "Step 1 of 3", stepOneTitle: "When and in what context?", stepOneIntro: "Let’s start with your event and its dates.",
+      stepTwoEyebrow: "Step 2 of 3", stepTwoTitle: "Tell us about the experience you need.", stepTwoIntro: "Choose a specific game, an entirely custom creation or let us guide you.",
       projectType: { label: "Starting point", branded: "Preselected game to customize", custom: "Entirely custom creation", unsure: "Let’s determine it together" },
-      gameInterest: { label: "Game you are interested in", select: "Select a game", unsure: "No specific game / To be determined" },
+      gameInterest: { label: "What would you like to create?", select: "Select a game or an approach", unsure: "No specific game / Let’s determine it together" },
       multiGame: { question: "Would you like to include multiple games?", no: "No", yes: "Yes", additional: "Additional game", add: "+ Add another game", remove: "Remove", hint: "You can choose up to four games." },
       eventType: { label: "Event type", tradeShow: "Trade show", productLaunch: "Product launch", corporate: "Corporate event", activation: "Brand activation", festival: "Festival or public event", other: "Other" },
       experienceType: { label: "Experience type", arcade: "Skill or reflex game", quiz: "Quiz or knowledge challenge", product: "Product discovery", content: "Interactive content", unsure: "Let’s determine it together" },
       screenFormat: { label: "Screen format", landscape: "Landscape", portrait: "Portrait", unsure: "To be determined" },
       startDate: "Start date", endDate: "End date", multiDay: "For multi-day events",
-      controls: { label: "Preferred controls", touch: "Touchscreen", buttons: "Buttons", joystick: "Joystick", unsure: "To be determined" },
+      controls: { label: "Primary control", touch: "Touchscreen", buttons: "Buttons", joystick: "Joystick", unsure: "To be determined" },
       details: { label: "Tell us about the game or experience you have in mind", placeholder: "Goals, audience, message, game idea or specific requirements…" },
       continue: "Continue", next: "Next", stepOneError: "Choose an event type and a start date.", stepTwoError: "Complete the required selections in the order shown.", stepThreeError: "Please complete the required fields before continuing.", projectError: "Please complete the required fields before continuing.", close: "Close",
-      contactTitle: "Your contact information", contactHeading: "Who should we reply to?", contactIntro: "Share your contact details so we can reply with an initial recommendation.", fullName: "Full name", company: "Company", email: "Email", phone: "Phone", optional: "Optional",
+      contactTitle: "Step 3 of 3 · Your contact information", contactHeading: "Who should we reply to?", contactIntro: "Share your contact details so we can reply with an initial recommendation.", firstName: "First name", lastName: "Last name", company: "Company", email: "Email", phone: "Phone", optional: "Optional",
       mailNote: "The button will open your email application with a pre-filled request. You can review it before sending.",
-      back: "Back", prepareEmail: "Prepare email", contactError: "Please enter your name and a valid email address.",
+      back: "Back", prepareEmail: "Prepare email", contactError: "Please enter your first name, last name, company and a valid email address.",
     },
     footer: { tagline: "Games and interactive experiences<br>for events and brands.", location: "Montreal, Quebec, Canada", specialty: "Custom interactive experiences<br>for events and brand activations.", copyright: "© 2026 Event Game Lab. All rights reserved." },
     games: {
@@ -397,10 +395,12 @@ function gameCopy(game) {
 function populateGameInterest() {
   document.querySelectorAll("[data-game-interest-select]").forEach((select) => {
     const currentValue = select.value;
+    const isPrimarySelect = select.hasAttribute("data-primary-game-interest");
     select.replaceChildren();
     select.add(new Option(translate("form.gameInterest.select"), ""));
     gamesData.forEach((game) => select.add(new Option(gameCopy(game).title, game.slug)));
-    select.add(new Option(translate("form.gameInterest.unsure"), "unsure"));
+    if (isPrimarySelect) select.add(new Option(translate("form.projectType.custom"), "custom"));
+    if (isPrimarySelect) select.add(new Option(translate("form.gameInterest.unsure"), "unsure"));
     if ([...select.options].some((option) => option.value === currentValue)) select.value = currentValue;
   });
   syncGameInterestAvailability();
@@ -408,10 +408,10 @@ function populateGameInterest() {
 
 function syncGameInterestAvailability() {
   const selects = [...document.querySelectorAll("[data-game-interest-select]")];
-  const selectedValues = new Set(selects.map((select) => select.value).filter((value) => value && value !== "unsure"));
+  const selectedValues = new Set(selects.map((select) => select.value).filter((value) => value && value !== "unsure" && value !== "custom"));
   selects.forEach((select) => {
     [...select.options].forEach((option) => {
-      option.disabled = Boolean(option.value && option.value !== "unsure" && option.value !== select.value && selectedValues.has(option.value));
+      option.disabled = Boolean(option.value && option.value !== "unsure" && option.value !== "custom" && option.value !== select.value && selectedValues.has(option.value));
     });
   });
 }
@@ -672,13 +672,10 @@ if (projectForm) {
   const progressSteps = [...projectForm.querySelectorAll("[data-progress-step]")];
   const openGameStep = document.querySelector("#open-game-step");
   const backToEventStep = document.querySelector("#back-to-event-step");
-  const openTechnicalStep = document.querySelector("#open-technical-step");
-  const backToGameStep = document.querySelector("#back-to-game-step");
   const openContactStep = document.querySelector("#open-contact-step");
   const backToProject = document.querySelector("#back-to-project");
   const eventFormError = document.querySelector("#event-form-error");
   const gameFormError = document.querySelector("#game-form-error");
-  const technicalFormError = document.querySelector("#technical-form-error");
   const contactFormError = document.querySelector("#contact-form-error");
   const eventStartDate = projectForm.elements.event_start_date;
   const eventEndDate = projectForm.elements.event_end_date;
@@ -690,8 +687,7 @@ if (projectForm) {
   const maximumGameSelections = 4;
 
   const eventRequiredFields = [projectForm.elements.event_type, eventStartDate];
-  const technicalRequiredFields = [projectForm.elements.screen_format];
-  const contactRequiredFields = [projectForm.elements.full_name, projectForm.elements.email];
+  const contactRequiredFields = [projectForm.elements.first_name, projectForm.elements.last_name, projectForm.elements.company, projectForm.elements.email];
 
   function updateProgress(stepNumber) {
     progress.setAttribute("aria-valuenow", String(stepNumber));
@@ -798,60 +794,58 @@ if (projectForm) {
     if (event.target.matches("[data-game-interest-select]")) syncGameInterestAvailability();
   });
 
-  gameInterest.addEventListener("change", () => {
+  function syncPrimaryGameSelection() {
     const chosenGame = gamesData.find((game) => game.slug === gameInterest.value);
-    if (!chosenGame) return;
-    projectForm.elements.project_type.value = "branded";
-    syncGameInterestRequirement();
-    projectForm.elements.experience_type.value = chosenGame.experienceType;
-  });
-
-  function syncGameInterestRequirement() {
-    gameInterest.required = projectForm.elements.project_type.value === "branded";
+    const previousProjectType = projectForm.elements.project_type.value;
+    if (chosenGame) {
+      projectForm.elements.project_type.value = "branded";
+      projectForm.elements.experience_type.value = chosenGame.experienceType;
+      return;
+    }
+    projectForm.elements.project_type.value = ["custom", "unsure"].includes(gameInterest.value) ? gameInterest.value : "";
+    if (previousProjectType === "branded") projectForm.elements.experience_type.value = "";
   }
 
-  projectForm.elements.project_type.addEventListener("change", syncGameInterestRequirement);
+  gameInterest.addEventListener("change", syncPrimaryGameSelection);
 
   const selectedGameSlug = new URLSearchParams(window.location.search).get("game");
   const selectedGame = gamesData.find((game) => game.slug === selectedGameSlug);
   if (selectedGame) {
     const selectedCopy = gameCopy(selectedGame);
-    projectForm.elements.project_type.value = "branded";
     gameInterest.value = selectedGame.slug;
-    projectForm.elements.experience_type.value = selectedGame.experienceType;
+    syncPrimaryGameSelection();
     projectForm.elements.project_details.value = `${translate("games.selectedPrefix")} : ${selectedCopy.title}.\n\n`;
   }
-  syncGameInterestRequirement();
+  syncPrimaryGameSelection();
 
   openGameStep.addEventListener("click", () => {
     if (validateStep(eventRequiredFields, eventFormError)) showFormStep(2);
   });
   backToEventStep.addEventListener("click", () => showFormStep(1));
-  openTechnicalStep.addEventListener("click", () => {
-    syncGameInterestRequirement();
+  openContactStep.addEventListener("click", () => {
     const additionalGameFields = [...additionalGameList.querySelectorAll("select")];
     const fieldsInVisualOrder = [
-      projectForm.elements.project_type,
-      ...(gameInterest.required ? [gameInterest] : []),
+      gameInterest,
       ...additionalGameFields,
       projectForm.elements.experience_type,
+      projectForm.elements.screen_format,
+      projectForm.elements.controls,
     ];
     if (validateStep(fieldsInVisualOrder, gameFormError)) showFormStep(3);
-  });
-  backToGameStep.addEventListener("click", () => showFormStep(2));
-
-  openContactStep.addEventListener("click", () => {
-    if (!validateStep(technicalRequiredFields, technicalFormError)) return;
-    showFormStep(4);
   });
 
   backToProject.addEventListener("click", () => {
     contactFormError.hidden = true;
-    showFormStep(3);
+    showFormStep(2);
   });
 
   function selectedText(field) {
     return field.value ? field.selectedOptions[0]?.textContent.trim() : translate("mail.undecided");
+  }
+
+  function projectTypeText() {
+    const projectType = projectForm.elements.project_type.value;
+    return projectType ? translate(`form.projectType.${projectType}`) : translate("mail.undecided");
   }
 
   projectForm.addEventListener("submit", (event) => {
@@ -868,13 +862,14 @@ if (projectForm) {
     const data = new FormData(projectForm);
     const controls = data.getAll("controls").map((value) => translate(`form.controls.${value}`)).join(", ") || translate("mail.undecided");
     const selectedGames = [...projectForm.querySelectorAll("[data-game-interest-select]")]
-      .filter((field) => field.value)
+      .filter((field) => gamesData.some((game) => game.slug === field.value))
       .map(selectedText)
       .join(", ") || translate("mail.undecided");
-    const subject = `${translate("mail.subject")} — ${data.get("company") || data.get("full_name")}`;
+    const contactName = `${data.get("first_name")} ${data.get("last_name")}`.trim();
+    const subject = `${translate("mail.subject")} — ${data.get("company") || contactName}`;
     const body = [
       translate("mail.heading"), "", translate("mail.gameSection"),
-      `${translate("mail.projectType")} : ${selectedText(projectForm.elements.project_type)}`,
+      `${translate("mail.projectType")} : ${projectTypeText()}`,
       `${translate("mail.gameInterest")} : ${selectedGames}`,
       `${translate("mail.eventType")} : ${selectedText(projectForm.elements.event_type)}`,
       `${translate("mail.experienceType")} : ${selectedText(projectForm.elements.experience_type)}`,
@@ -882,7 +877,7 @@ if (projectForm) {
       `${translate("mail.endDate")} : ${data.get("event_end_date") || translate("mail.sameDay")}`,
       `${translate("mail.screenFormat")} : ${selectedText(projectForm.elements.screen_format)}`,
       `${translate("mail.controls")} : ${controls}`, "", translate("mail.description"), data.get("project_details") || translate("mail.notProvidedFeminine"), "", translate("mail.contactSection"),
-      `${translate("mail.name")} : ${data.get("full_name")}`,
+      `${translate("mail.name")} : ${contactName}`,
       `${translate("mail.company")} : ${data.get("company") || translate("mail.notProvidedFeminine")}`,
       `${translate("mail.email")} : ${data.get("email")}`,
       `${translate("mail.phone")} : ${data.get("phone") || translate("mail.notProvidedMasculine")}`,

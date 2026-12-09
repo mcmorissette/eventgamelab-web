@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/brand/favicon-192.png?v=5">
   <link rel="apple-touch-icon" href="assets/brand/favicon-192.png?v=5">
   <title>Event Game Lab — Jeux interactifs pour événements</title>
-  <link rel="stylesheet" href="styles.css?v=99">
+  <link rel="stylesheet" href="styles.css?v=100">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="accessibility.skip">Aller au contenu</a>
@@ -234,16 +234,15 @@
           <div class="form-wizard">
             <div class="wizard-header">
               <p class="form-title" data-i18n="form.planner">Planificateur de projet</p>
-              <div class="wizard-progress" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-label="Progression du formulaire" data-i18n-aria-label="form.progressLabel">
+              <div class="wizard-progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-label="Progression du formulaire" data-i18n-aria-label="form.progressLabel">
                 <span class="is-active" data-progress-step="1"></span>
                 <span data-progress-step="2"></span>
                 <span data-progress-step="3"></span>
-                <span data-progress-step="4"></span>
               </div>
             </div>
 
             <section class="form-step is-active" data-form-step="1" aria-labelledby="event-step-title">
-              <p class="form-step-eyebrow" data-i18n="form.stepOneEyebrow">Étape 1 sur 4</p>
+              <p class="form-step-eyebrow" data-i18n="form.stepOneEyebrow">Étape 1 sur 3</p>
               <h3 id="event-step-title" tabindex="-1" data-i18n="form.stepOneTitle">Quand et dans quel contexte?</h3>
               <p class="form-step-intro" data-i18n="form.stepOneIntro">Commençons par votre événement et ses dates.</p>
               <div class="form-grid">
@@ -274,21 +273,14 @@
             </section>
 
             <section class="form-step" data-form-step="2" aria-labelledby="game-step-title" hidden>
-              <p class="form-step-eyebrow" data-i18n="form.stepTwoEyebrow">Étape 2 sur 4</p>
-              <h3 id="game-step-title" tabindex="-1" data-i18n="form.stepTwoTitle">Quel jeu vous intéresse?</h3>
-              <p class="form-step-intro" data-i18n="form.stepTwoIntro">Choisissez un jeu présélectionné à personnaliser ou une création entièrement sur mesure.</p>
+              <p class="form-step-eyebrow" data-i18n="form.stepTwoEyebrow">Étape 2 sur 3</p>
+              <h3 id="game-step-title" tabindex="-1" data-i18n="form.stepTwoTitle">Parlez-nous de l’expérience recherchée.</h3>
+              <p class="form-step-intro" data-i18n="form.stepTwoIntro">Choisissez un jeu précis, une création sur mesure ou laissez-nous vous orienter.</p>
               <div class="form-grid">
-                <label><span data-i18n="form.projectType.label">Point de départ</span>
-                  <select name="project_type" required>
-                    <option value="" data-i18n="form.select">Sélectionner</option>
-                    <option value="branded" data-i18n="form.projectType.branded">Jeu présélectionné à personnaliser</option>
-                    <option value="custom" data-i18n="form.projectType.custom">Création entièrement sur mesure</option>
-                    <option value="unsure" data-i18n="form.projectType.unsure">À déterminer ensemble</option>
-                  </select>
-                </label>
-                <label><span data-i18n="form.gameInterest.label">Jeu qui vous intéresse</span>
-                  <select name="game_interest" id="game-interest" data-game-interest-select>
-                    <option value="" data-i18n="form.gameInterest.select">Sélectionner un jeu</option>
+                <input name="project_type" type="hidden">
+                <label class="form-field-wide"><span data-i18n="form.gameInterest.label">Que souhaitez-vous créer?</span>
+                  <select name="game_interest" id="game-interest" data-game-interest-select data-primary-game-interest required>
+                    <option value="" data-i18n="form.gameInterest.select">Sélectionner un jeu ou une approche</option>
                   </select>
                 </label>
                 <fieldset class="multi-game-choice form-field-wide">
@@ -303,69 +295,61 @@
                   <button class="add-game-button" id="add-game-button" type="button" data-i18n="form.multiGame.add">+ Ajouter un autre jeu</button>
                   <p data-i18n="form.multiGame.hint">Vous pouvez choisir jusqu’à quatre jeux.</p>
                 </div>
-                <label class="form-field-wide"><span data-i18n="form.experienceType.label">Type d’expérience</span>
-                  <select name="experience_type" required>
-                    <option value="" data-i18n="form.select">Sélectionner</option>
-                    <option value="arcade" data-i18n="form.experienceType.arcade">Jeu d’adresse ou de réflexe</option>
-                    <option value="quiz" data-i18n="form.experienceType.quiz">Quiz ou défi de connaissances</option>
-                    <option value="product" data-i18n="form.experienceType.product">Découverte de produits</option>
-                    <option value="content" data-i18n="form.experienceType.content">Contenu interactif</option>
-                    <option value="unsure" data-i18n="form.experienceType.unsure">À déterminer ensemble</option>
-                  </select>
-                </label>
-              </div>
-              <div class="form-step-actions">
-                <button class="form-back form-step-back" id="back-to-event-step" type="button">← <span data-i18n="form.back">Retour</span></button>
-                <button class="form-next" id="open-technical-step" type="button"><span data-i18n="form.next">Suivant</span> <span aria-hidden="true">→</span></button>
-              </div>
-              <p class="form-error" id="game-form-error" role="alert" hidden data-i18n="form.stepTwoError">Choisissez un point de départ et un type d’expérience.</p>
-            </section>
-
-            <section class="form-step" data-form-step="3" aria-labelledby="technical-step-title" hidden>
-              <p class="form-step-eyebrow" data-i18n="form.stepThreeEyebrow">Étape 3 sur 4</p>
-              <h3 id="technical-step-title" tabindex="-1" data-i18n="form.stepThreeTitle">Précisons l’expérience.</h3>
-              <p class="form-step-intro" data-i18n="form.stepThreeIntro">Ajoutez les préférences techniques et les détails utiles.</p>
-              <div class="form-grid">
-                <label class="form-field-wide"><span data-i18n="form.screenFormat.label">Format d’écran</span>
-                  <select name="screen_format" required>
-                    <option value="" data-i18n="form.select">Sélectionner</option>
-                    <option value="landscape" data-i18n="form.screenFormat.landscape">Horizontal</option>
-                    <option value="portrait" data-i18n="form.screenFormat.portrait">Vertical</option>
-                    <option value="unsure" data-i18n="form.screenFormat.unsure">À déterminer</option>
-                  </select>
-                </label>
-              </div>
-              <fieldset>
-                <legend data-i18n="form.controls.label">Contrôles envisagés</legend>
-                <div class="choice-grid">
-                  <label><input type="checkbox" name="controls" value="touch"><span data-i18n="form.controls.touch">Écran tactile</span></label>
-                  <label><input type="checkbox" name="controls" value="buttons"><span data-i18n="form.controls.buttons">Boutons</span></label>
-                  <label><input type="checkbox" name="controls" value="joystick"><span data-i18n="form.controls.joystick">Joystick</span></label>
-                  <label><input type="checkbox" name="controls" value="unsure"><span data-i18n="form.controls.unsure">À déterminer</span></label>
+                <div class="compact-options-grid form-field-wide">
+                  <label><span data-i18n="form.experienceType.label">Type d’expérience</span>
+                    <select name="experience_type" required>
+                      <option value="" data-i18n="form.select">Sélectionner</option>
+                      <option value="arcade" data-i18n="form.experienceType.arcade">Jeu d’adresse ou de réflexe</option>
+                      <option value="quiz" data-i18n="form.experienceType.quiz">Quiz ou défi de connaissances</option>
+                      <option value="product" data-i18n="form.experienceType.product">Découverte de produits</option>
+                      <option value="content" data-i18n="form.experienceType.content">Contenu interactif</option>
+                      <option value="unsure" data-i18n="form.experienceType.unsure">À déterminer ensemble</option>
+                    </select>
+                  </label>
+                  <label><span data-i18n="form.screenFormat.label">Format d’écran</span>
+                    <select name="screen_format" required>
+                      <option value="" data-i18n="form.select">Sélectionner</option>
+                      <option value="landscape" data-i18n="form.screenFormat.landscape">Horizontal</option>
+                      <option value="portrait" data-i18n="form.screenFormat.portrait">Vertical</option>
+                      <option value="unsure" data-i18n="form.screenFormat.unsure">À déterminer</option>
+                    </select>
+                  </label>
+                  <label><span data-i18n="form.controls.label">Contrôle principal</span>
+                    <select name="controls" required>
+                      <option value="" data-i18n="form.select">Sélectionner</option>
+                      <option value="touch" data-i18n="form.controls.touch">Écran tactile</option>
+                      <option value="buttons" data-i18n="form.controls.buttons">Boutons</option>
+                      <option value="joystick" data-i18n="form.controls.joystick">Joystick</option>
+                      <option value="unsure" data-i18n="form.controls.unsure">À déterminer</option>
+                    </select>
+                  </label>
                 </div>
-              </fieldset>
+              </div>
 
               <label class="form-details-field"><span><span data-i18n="form.details.label">Parlez-nous du jeu ou de l’expérience souhaitée</span> <small data-i18n="form.optional">Facultatif</small></span>
-                <textarea name="project_details" rows="4" placeholder="Objectif, public, message, idée de jeu ou contraintes particulières…" data-i18n-placeholder="form.details.placeholder"></textarea>
+                <textarea name="project_details" rows="3" placeholder="Objectif, public, message, idée de jeu ou contraintes particulières…" data-i18n-placeholder="form.details.placeholder"></textarea>
               </label>
 
               <div class="form-step-actions">
-                <button class="form-back form-step-back" id="back-to-game-step" type="button">← <span data-i18n="form.back">Retour</span></button>
+                <button class="form-back form-step-back" id="back-to-event-step" type="button">← <span data-i18n="form.back">Retour</span></button>
                 <button class="form-next" id="open-contact-step" type="button"><span data-i18n="form.next">Suivant</span> <span aria-hidden="true">→</span></button>
               </div>
-              <p class="form-error" id="technical-form-error" role="alert" hidden data-i18n="form.stepThreeError">Veuillez remplir les champs obligatoires avant de continuer.</p>
+              <p class="form-error" id="game-form-error" role="alert" hidden data-i18n="form.stepTwoError">Complétez les sélections obligatoires avant de continuer.</p>
             </section>
 
-            <section class="form-step contact-step" data-form-step="4" aria-labelledby="contact-step-title" hidden>
+            <section class="form-step contact-step" data-form-step="3" aria-labelledby="contact-step-title" hidden>
               <p class="form-step-eyebrow" data-i18n="form.contactTitle">Vos coordonnées</p>
               <h3 id="contact-step-title" tabindex="-1" data-i18n="form.contactHeading">À qui devons-nous répondre?</h3>
               <p class="form-step-intro" data-i18n="form.contactIntro">Laissez-nous vos coordonnées pour que nous puissions vous répondre avec une première orientation.</p>
               <div class="form-grid">
-                <label><span data-i18n="form.fullName">Nom complet</span>
-                  <input name="full_name" type="text" autocomplete="name" required>
+                <label><span data-i18n="form.firstName">Prénom</span>
+                  <input name="first_name" type="text" autocomplete="given-name" required>
+                </label>
+                <label><span data-i18n="form.lastName">Nom</span>
+                  <input name="last_name" type="text" autocomplete="family-name" required>
                 </label>
                 <label><span data-i18n="form.company">Entreprise</span>
-                  <input name="company" type="text" autocomplete="organization">
+                  <input name="company" type="text" autocomplete="organization" required>
                 </label>
                 <label><span data-i18n="form.email">Courriel</span>
                   <input name="email" type="email" autocomplete="email" required>
@@ -411,6 +395,6 @@
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </div>
   </footer>
-  <script src="script.js?v=97"></script>
+  <script src="script.js?v=98"></script>
 </body>
 </html>
