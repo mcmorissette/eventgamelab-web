@@ -182,7 +182,6 @@ h1 em, h2 em { color: var(--red); font-style: normal; }
 .brand-copy ul { list-style: none; padding: 0; margin: 2.5rem 0; border-top: 1px solid #383838; }
 .brand-copy li { position: relative; padding: .85rem 1.3rem .85rem 0; border-bottom: 1px solid #383838; text-transform: uppercase; letter-spacing: .08em; font-size: .72rem; font-weight: 800; }
 .brand-copy li::after { content: "↗"; position: absolute; right: 0; color: var(--red); }
-.scope-note { padding-top: 1.2rem; border-top: 3px solid var(--red); color: white; font-size: .82rem; font-weight: 700; }
 
 .process { background: var(--paper); padding-top: var(--section-space); padding-bottom: var(--section-space); }
 .process ol { list-style: none; padding: 0; margin: 5rem 0 0; border-top: 2px solid var(--black); }

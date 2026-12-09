@@ -53,7 +53,6 @@ const translations = {
       title: "Prêt à déployer.<br>Prêt à jouer.",
       description: "Nous vous remettons directement le jeu finalisé et testé, prêt à être installé sur l’équipement prévu pour votre événement. Vous recevez les fichiers nécessaires, les instructions de lancement et nos recommandations techniques.",
       items: { game: "Jeu finalisé et prêt à déployer", files: "Fichiers du jeu et instructions de lancement", display: "Configuration adaptée au format d’écran choisi", controls: "Configuration tactile, boutons ou joystick selon le projet", recommendations: "Recommandations techniques incluses" },
-      scope: "Une solution de kiosque tactile peut aussi être offerte sur demande.",
     },
     process: {
       kicker: "Comment ça fonctionne",
@@ -210,7 +209,6 @@ const translations = {
       title: "Ready to deploy.<br>Ready to play.",
       description: "We deliver the finalized, tested game directly to you, ready to install on the equipment selected for your event. You receive the required files, launch instructions and our technical recommendations.",
       items: { game: "Finalized game ready to deploy", files: "Game files and launch instructions", display: "Configuration adapted to the selected screen format", controls: "Touchscreen, button or joystick support depending on the project", recommendations: "Technical recommendations included" },
-      scope: "A touchscreen kiosk solution can also be offered upon request.",
     },
     process: {
       kicker: "How it works",
