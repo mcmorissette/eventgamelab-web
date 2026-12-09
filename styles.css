@@ -280,6 +280,7 @@ h1 em, h2 em { color: var(--red); font-style: normal; }
 .project-form input[type="date"] { color-scheme: dark; }
 .project-form textarea { resize: vertical; min-height: 130px; }
 .project-form > label { margin-top: 1.2rem; }
+.project-form .form-details-field { margin-top: 1.35rem; }
 .project-form fieldset { margin: 1.2rem 0 0; padding: 0; border: 0; }
 .project-form legend { margin-bottom: .75rem; color: #ddd; text-transform: uppercase; letter-spacing: .09em; font-size: .68rem; font-weight: 800; }
 .choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
