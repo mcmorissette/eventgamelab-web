@@ -834,7 +834,6 @@ if (projectForm) {
       projectForm.elements.screen_format,
       projectForm.elements.equipment_available,
       projectForm.elements.interaction_method,
-      projectForm.elements.project_details,
     ];
     if (validateStep(fieldsInVisualOrder, gameFormError)) showFormStep(3);
   });
@@ -881,7 +880,7 @@ if (projectForm) {
       `${translate("mail.endDate")} : ${data.get("event_end_date") || translate("mail.sameDay")}`,
       `${translate("mail.screenFormat")} : ${selectedText(projectForm.elements.screen_format)}`,
       `${translate("mail.equipmentAvailable")} : ${selectedText(projectForm.elements.equipment_available)}`,
-      `${translate("mail.interactionMethod")} : ${selectedText(projectForm.elements.interaction_method)}`, "", translate("mail.description"), data.get("project_details"), "", translate("mail.contactSection"),
+      `${translate("mail.interactionMethod")} : ${selectedText(projectForm.elements.interaction_method)}`, "", translate("mail.description"), data.get("project_details") || translate("mail.notProvidedFeminine"), "", translate("mail.contactSection"),
       `${translate("mail.name")} : ${contactName}`,
       `${translate("mail.company")} : ${data.get("company") || translate("mail.notProvidedFeminine")}`,
       `${translate("mail.email")} : ${data.get("email")}`,
