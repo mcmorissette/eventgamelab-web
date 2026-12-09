@@ -334,20 +334,30 @@
                       <option value="unsure" data-i18n="form.screenFormat.unsure">À déterminer</option>
                     </select>
                   </label>
-                  <label><span data-i18n="form.controls.label">Contrôle principal</span>
-                    <select name="controls" required>
+                  <label><span data-i18n="form.equipmentAvailable.label">Équipement déjà disponible?</span>
+                    <select name="equipment_available" required>
                       <option value="" data-i18n="form.select">Sélectionner</option>
-                      <option value="touch" data-i18n="form.controls.touch">Écran tactile</option>
-                      <option value="buttons" data-i18n="form.controls.buttons">Boutons</option>
-                      <option value="joystick" data-i18n="form.controls.joystick">Joystick</option>
-                      <option value="unsure" data-i18n="form.controls.unsure">À déterminer</option>
+                      <option value="screen" data-i18n="form.equipmentAvailable.screen">Écran ou téléviseur</option>
+                      <option value="kiosk" data-i18n="form.equipmentAvailable.kiosk">Borne tactile</option>
+                      <option value="none" data-i18n="form.equipmentAvailable.none">Aucun équipement pour le moment</option>
+                      <option value="unsure" data-i18n="form.equipmentAvailable.unsure">À déterminer</option>
+                    </select>
+                  </label>
+                  <label><span data-i18n="form.interactionMethod.label">Méthode d’interaction</span>
+                    <select name="interaction_method" required>
+                      <option value="" data-i18n="form.select">Sélectionner</option>
+                      <option value="existing" data-i18n="form.interactionMethod.existing">Installation existante / Aucun contrôle particulier</option>
+                      <option value="touch" data-i18n="form.interactionMethod.touch">Écran tactile</option>
+                      <option value="buttons" data-i18n="form.interactionMethod.buttons">Boutons</option>
+                      <option value="joystick" data-i18n="form.interactionMethod.joystick">Joystick</option>
+                      <option value="unsure" data-i18n="form.interactionMethod.unsure">À déterminer</option>
                     </select>
                   </label>
                 </div>
               </div>
 
-              <label class="form-details-field"><span><span data-i18n="form.details.label">Parlez-nous du jeu ou de l’expérience souhaitée</span> <small data-i18n="form.optional">Facultatif</small></span>
-                <textarea name="project_details" rows="3" placeholder="Objectif, public, message, idée de jeu ou contraintes particulières…" data-i18n-placeholder="form.details.placeholder"></textarea>
+              <label class="form-details-field"><span data-i18n="form.details.label">Parlez-nous du jeu ou de l’expérience souhaitée</span>
+                <textarea name="project_details" rows="3" placeholder="Objectif, public, message, idée de jeu ou contraintes particulières…" data-i18n-placeholder="form.details.placeholder" required></textarea>
               </label>
 
               <div class="form-step-actions">

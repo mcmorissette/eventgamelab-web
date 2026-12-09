@@ -86,7 +86,8 @@ const translations = {
       experienceType: { label: "Type d’expérience", arcade: "Jeu d’adresse ou de réflexe", quiz: "Quiz ou défi de connaissances", product: "Découverte de produits", content: "Contenu interactif", unsure: "À déterminer ensemble" },
       screenFormat: { label: "Format d’écran", landscape: "Horizontal", portrait: "Vertical", unsure: "À déterminer" },
       startDate: "Date de début de l’événement", endDate: "Date de fin de l’événement (facultatif)",
-      controls: { label: "Contrôle principal", touch: "Écran tactile", buttons: "Boutons", joystick: "Joystick", unsure: "À déterminer" },
+      equipmentAvailable: { label: "Équipement déjà disponible?", screen: "Écran ou téléviseur", kiosk: "Borne tactile", none: "Aucun équipement pour le moment", unsure: "À déterminer" },
+      interactionMethod: { label: "Méthode d’interaction", existing: "Installation existante / Aucun contrôle particulier", touch: "Écran tactile", buttons: "Boutons", joystick: "Joystick", unsure: "À déterminer" },
       details: { label: "Parlez-nous du jeu ou de l’expérience souhaitée", placeholder: "Objectif, public, message, idée de jeu ou contraintes particulières…" },
       continue: "Continuer", next: "Suivant", stepOneError: "Choisissez un type d’événement et une date de début.", stepTwoError: "Complétez les sélections obligatoires dans l’ordre affiché.", stepThreeError: "Veuillez remplir les champs obligatoires avant de continuer.", projectError: "Veuillez remplir les champs obligatoires avant de continuer.", close: "Fermer",
       contactTitle: "Étape 3 sur 3 · Vos coordonnées", contactHeading: "À qui devons-nous répondre?", contactIntro: "Laissez-nous vos coordonnées pour que nous puissions vous répondre avec une première orientation.", firstName: "Prénom", lastName: "Nom", company: "Entreprise", email: "Courriel", phone: "Téléphone", optional: "Facultatif",
@@ -150,7 +151,7 @@ const translations = {
     },
     mail: {
       subject: "Nouvelle demande de projet", heading: "NOUVELLE DEMANDE DE PROJET", gameSection: "INFORMATIONS SUR LE JEU",
-      projectType: "Point de départ", gameInterest: "Jeu d’intérêt", eventType: "Type d’événement", experienceType: "Type d’expérience", startDate: "Date de début", endDate: "Date de fin", screenFormat: "Format d’écran", controls: "Contrôles",
+      projectType: "Point de départ", gameInterest: "Jeu d’intérêt", eventType: "Type d’événement", experienceType: "Type d’expérience", startDate: "Date de début", endDate: "Date de fin", screenFormat: "Format d’écran", equipmentAvailable: "Équipement disponible", interactionMethod: "Méthode d’interaction",
       description: "DESCRIPTION", contactSection: "COORDONNÉES", name: "Nom", company: "Entreprise", email: "Courriel", phone: "Téléphone",
       undecided: "À déterminer", sameDay: "Même journée ou à déterminer", notProvidedFeminine: "Non précisée", notProvidedMasculine: "Non précisé",
     },
@@ -242,7 +243,8 @@ const translations = {
       experienceType: { label: "Experience type", arcade: "Skill or reflex game", quiz: "Quiz or knowledge challenge", product: "Product discovery", content: "Interactive content", unsure: "Let’s determine it together" },
       screenFormat: { label: "Screen format", landscape: "Landscape", portrait: "Portrait", unsure: "To be determined" },
       startDate: "Event start date", endDate: "Event end date (optional)",
-      controls: { label: "Primary control", touch: "Touchscreen", buttons: "Buttons", joystick: "Joystick", unsure: "To be determined" },
+      equipmentAvailable: { label: "Equipment already available?", screen: "Screen or TV", kiosk: "Touchscreen kiosk", none: "No equipment yet", unsure: "To be determined" },
+      interactionMethod: { label: "Interaction method", existing: "Existing setup / No special control", touch: "Touchscreen", buttons: "Buttons", joystick: "Joystick", unsure: "To be determined" },
       details: { label: "Tell us about the game or experience you have in mind", placeholder: "Goals, audience, message, game idea or specific requirements…" },
       continue: "Continue", next: "Next", stepOneError: "Choose an event type and a start date.", stepTwoError: "Complete the required selections in the order shown.", stepThreeError: "Please complete the required fields before continuing.", projectError: "Please complete the required fields before continuing.", close: "Close",
       contactTitle: "Step 3 of 3 · Your contact information", contactHeading: "Who should we reply to?", contactIntro: "Share your contact details so we can reply with an initial recommendation.", firstName: "First name", lastName: "Last name", company: "Company", email: "Email", phone: "Phone", optional: "Optional",
@@ -306,7 +308,7 @@ const translations = {
     },
     mail: {
       subject: "New project inquiry", heading: "NEW PROJECT INQUIRY", gameSection: "GAME INFORMATION",
-      projectType: "Starting point", gameInterest: "Game of interest", eventType: "Event type", experienceType: "Experience type", startDate: "Start date", endDate: "End date", screenFormat: "Screen format", controls: "Controls",
+      projectType: "Starting point", gameInterest: "Game of interest", eventType: "Event type", experienceType: "Experience type", startDate: "Start date", endDate: "End date", screenFormat: "Screen format", equipmentAvailable: "Available equipment", interactionMethod: "Interaction method",
       description: "DESCRIPTION", contactSection: "CONTACT INFORMATION", name: "Name", company: "Company", email: "Email", phone: "Phone",
       undecided: "To be determined", sameDay: "Same day or to be determined", notProvidedFeminine: "Not provided", notProvidedMasculine: "Not provided",
     },
@@ -830,7 +832,9 @@ if (projectForm) {
       ...additionalGameFields,
       projectForm.elements.experience_type,
       projectForm.elements.screen_format,
-      projectForm.elements.controls,
+      projectForm.elements.equipment_available,
+      projectForm.elements.interaction_method,
+      projectForm.elements.project_details,
     ];
     if (validateStep(fieldsInVisualOrder, gameFormError)) showFormStep(3);
   });
@@ -861,7 +865,6 @@ if (projectForm) {
 
     contactFormError.hidden = true;
     const data = new FormData(projectForm);
-    const controls = data.getAll("controls").map((value) => translate(`form.controls.${value}`)).join(", ") || translate("mail.undecided");
     const selectedGames = [...projectForm.querySelectorAll("[data-game-interest-select]")]
       .filter((field) => gamesData.some((game) => game.slug === field.value))
       .map(selectedText)
@@ -877,7 +880,8 @@ if (projectForm) {
       `${translate("mail.startDate")} : ${data.get("event_start_date") || translate("mail.undecided")}`,
       `${translate("mail.endDate")} : ${data.get("event_end_date") || translate("mail.sameDay")}`,
       `${translate("mail.screenFormat")} : ${selectedText(projectForm.elements.screen_format)}`,
-      `${translate("mail.controls")} : ${controls}`, "", translate("mail.description"), data.get("project_details") || translate("mail.notProvidedFeminine"), "", translate("mail.contactSection"),
+      `${translate("mail.equipmentAvailable")} : ${selectedText(projectForm.elements.equipment_available)}`,
+      `${translate("mail.interactionMethod")} : ${selectedText(projectForm.elements.interaction_method)}`, "", translate("mail.description"), data.get("project_details"), "", translate("mail.contactSection"),
       `${translate("mail.name")} : ${contactName}`,
       `${translate("mail.company")} : ${data.get("company") || translate("mail.notProvidedFeminine")}`,
       `${translate("mail.email")} : ${data.get("email")}`,

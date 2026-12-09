@@ -271,7 +271,7 @@ h1 em, h2 em { color: var(--red); font-style: normal; }
 .form-wizard .form-back { color: white; }
 .form-title { margin: 0 0 2rem; padding-bottom: 1rem; border-bottom: 1px solid #3a3a3a; color: white; text-transform: uppercase; letter-spacing: .13em; font-size: .68rem; font-weight: 900; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
-.compact-options-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+.compact-options-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
 .date-range { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
 .project-form label { display: grid; gap: .55rem; color: #ddd; text-transform: uppercase; letter-spacing: .09em; font-size: .68rem; font-weight: 800; }
 .project-form label small { color: #8b8b8b; font-size: .9em; }
