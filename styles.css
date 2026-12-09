@@ -277,6 +277,12 @@ h1 em, h2 em { color: var(--red); font-style: normal; }
 .project-form label small { color: #8b8b8b; font-size: .9em; }
 .project-form input, .project-form select, .project-form textarea { width: 100%; border: 1px solid #424242; border-radius: 0; padding: .95rem 1rem; background: #121212; color: white; font: inherit; font-size: .95rem; text-transform: none; letter-spacing: 0; outline: none; }
 .project-form input:focus, .project-form select:focus, .project-form textarea:focus { border-color: var(--red); box-shadow: 0 0 0 1px var(--red); }
+.project-form input:-webkit-autofill,
+.project-form input:-webkit-autofill:hover,
+.project-form textarea:-webkit-autofill,
+.project-form textarea:-webkit-autofill:hover { -webkit-text-fill-color: white; caret-color: white; -webkit-box-shadow: 0 0 0 1000px #121212 inset; box-shadow: 0 0 0 1000px #121212 inset; }
+.project-form input:-webkit-autofill:focus,
+.project-form textarea:-webkit-autofill:focus { border-color: var(--red); -webkit-text-fill-color: white; caret-color: white; -webkit-box-shadow: 0 0 0 1000px #121212 inset, 0 0 0 1px var(--red); box-shadow: 0 0 0 1000px #121212 inset, 0 0 0 1px var(--red); }
 .project-form input[type="date"] { color-scheme: dark; }
 .project-form textarea { resize: vertical; min-height: 130px; }
 .project-form .form-details-field textarea { min-height: 105px; }
