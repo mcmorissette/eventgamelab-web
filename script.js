@@ -693,7 +693,7 @@ if (projectForm) {
 
   const eventRequiredFields = [projectForm.elements.event_type, eventStartDate];
   const gameRequiredFields = [projectForm.elements.project_type, projectForm.elements.experience_type];
-  const technicalRequiredFields = [projectForm.elements.screen_format, projectForm.elements.project_details];
+  const technicalRequiredFields = [projectForm.elements.screen_format];
   const contactRequiredFields = [projectForm.elements.full_name, projectForm.elements.email];
 
   function updateProgress(stepNumber) {
@@ -876,7 +876,7 @@ if (projectForm) {
       `${translate("mail.startDate")} : ${data.get("event_start_date") || translate("mail.undecided")}`,
       `${translate("mail.endDate")} : ${data.get("event_end_date") || translate("mail.sameDay")}`,
       `${translate("mail.screenFormat")} : ${selectedText(projectForm.elements.screen_format)}`,
-      `${translate("mail.controls")} : ${controls}`, "", translate("mail.description"), data.get("project_details"), "", translate("mail.contactSection"),
+      `${translate("mail.controls")} : ${controls}`, "", translate("mail.description"), data.get("project_details") || translate("mail.notProvidedFeminine"), "", translate("mail.contactSection"),
       `${translate("mail.name")} : ${data.get("full_name")}`,
       `${translate("mail.company")} : ${data.get("company") || translate("mail.notProvidedFeminine")}`,
       `${translate("mail.email")} : ${data.get("email")}`,
