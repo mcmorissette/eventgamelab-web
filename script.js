@@ -346,7 +346,7 @@ const gamesData = [
   {
     slug: "tape-la-marmotte", image: "assets/games/tape-la-marmotte.png", imageEn: "assets/games/tape-la-marmotte-en.png", category: "arcade", experienceType: "arcade",
     fr: { title: "Tape la marmotte", type: "Arcade · Réflexes", description: "Touchez rapidement la marmotte dès qu’elle sort de son trou. Chaque coup réussi augmente votre pointage, mais elle disparaît rapidement! Obtenez le meilleur score avant la fin du chronomètre.", tagline: "Rapide. Amusant. Entièrement personnalisable à votre marque." },
-    en: { title: "Whack the Marmot", type: "Arcade · Reflexes", description: "Tap the marmot as soon as it pops out of its hole. Every successful hit adds to your score, but it disappears fast. Get the best score before time runs out.", tagline: "Fast. Fun. Fully customizable to your brand." },
+    en: { title: "Whack-a-Mole", type: "Arcade · Reflexes", description: "Whack the mole as soon as it pops out of its hole. Every successful hit adds to your score, but it disappears fast. Get the best score before time runs out.", tagline: "Fast. Fun. Fully customizable to your brand." },
   },
   {
     slug: "defi-memoire", image: "assets/games/defi-memoire.png", imageEn: "assets/games/defi-memoire-en.png", category: "quiz", experienceType: "quiz",
