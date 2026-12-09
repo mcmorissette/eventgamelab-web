@@ -92,7 +92,7 @@ const translations = {
       continue: "Continuer", next: "Suivant", stepOneError: "Choisissez un type d’événement et une date de début.", stepTwoError: "Complétez les sélections obligatoires dans l’ordre affiché.", stepThreeError: "Veuillez remplir les champs obligatoires avant de continuer.", projectError: "Veuillez remplir les champs obligatoires avant de continuer.", close: "Fermer",
       contactTitle: "Étape 3 sur 3 · Vos coordonnées", contactHeading: "À qui devons-nous répondre?", contactIntro: "Laissez-nous vos coordonnées pour que nous puissions vous répondre avec une première orientation.", firstName: "Prénom", lastName: "Nom", company: "Entreprise", email: "Courriel", phone: "Téléphone", optional: "Facultatif",
       mailNote: "Le bouton ouvrira votre application de courriel avec la demande préremplie. Vous pourrez la vérifier avant l’envoi.",
-      back: "Retour", prepareEmail: "Préparer le courriel", contactError: "Veuillez indiquer votre prénom, votre nom, votre entreprise et une adresse courriel valide.",
+      back: "Retour", prepareEmail: "Préparer le courriel", contactError: "Veuillez indiquer votre prénom, votre nom, votre entreprise, votre téléphone et une adresse courriel valide.",
     },
     footer: { tagline: "Jeux et expériences interactives<br>pour événements et marques.", location: "Montréal, Québec, Canada", specialty: "Expériences interactives sur mesure<br>pour événements et activations de marque.", copyright: "© 2026 Event Game Lab. Tous droits réservés." },
     games: {
@@ -249,7 +249,7 @@ const translations = {
       continue: "Continue", next: "Next", stepOneError: "Choose an event type and a start date.", stepTwoError: "Complete the required selections in the order shown.", stepThreeError: "Please complete the required fields before continuing.", projectError: "Please complete the required fields before continuing.", close: "Close",
       contactTitle: "Step 3 of 3 · Your contact information", contactHeading: "Who should we reply to?", contactIntro: "Share your contact details so we can reply with an initial recommendation.", firstName: "First name", lastName: "Last name", company: "Company", email: "Email", phone: "Phone", optional: "Optional",
       mailNote: "The button will open your email application with a pre-filled request. You can review it before sending.",
-      back: "Back", prepareEmail: "Prepare email", contactError: "Please enter your first name, last name, company and a valid email address.",
+      back: "Back", prepareEmail: "Prepare email", contactError: "Please enter your first name, last name, company, phone number and a valid email address.",
     },
     footer: { tagline: "Games and interactive experiences<br>for events and brands.", location: "Montreal, Quebec, Canada", specialty: "Custom interactive experiences<br>for events and brand activations.", copyright: "© 2026 Event Game Lab. All rights reserved." },
     games: {
@@ -687,7 +687,7 @@ if (projectForm) {
   const maximumGameSelections = 4;
 
   const eventRequiredFields = [projectForm.elements.event_type, eventStartDate];
-  const contactRequiredFields = [projectForm.elements.first_name, projectForm.elements.last_name, projectForm.elements.company, projectForm.elements.email];
+  const contactRequiredFields = [projectForm.elements.first_name, projectForm.elements.last_name, projectForm.elements.company, projectForm.elements.email, projectForm.elements.phone];
 
   function updateProgress(stepNumber) {
     progress.setAttribute("aria-valuenow", String(stepNumber));
@@ -880,7 +880,7 @@ if (projectForm) {
       `${translate("mail.name")} : ${contactName}`,
       `${translate("mail.company")} : ${data.get("company") || translate("mail.notProvidedFeminine")}`,
       `${translate("mail.email")} : ${data.get("email")}`,
-      `${translate("mail.phone")} : ${data.get("phone") || translate("mail.notProvidedMasculine")}`,
+      `${translate("mail.phone")} : ${data.get("phone")}`,
     ].join("\n");
 
     window.location.href = `mailto:mc@keywrd.ca?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

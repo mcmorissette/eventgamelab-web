@@ -355,8 +355,8 @@
                 <label><span data-i18n="form.email">Courriel</span>
                   <input name="email" type="email" autocomplete="email" required>
                 </label>
-                <label><span><span data-i18n="form.phone">Téléphone</span> <small data-i18n="form.optional">Facultatif</small></span>
-                  <input name="phone" type="tel" autocomplete="tel">
+                <label><span data-i18n="form.phone">Téléphone</span>
+                  <input name="phone" type="tel" autocomplete="tel" required>
                 </label>
               </div>
               <p class="mail-note" data-i18n="form.mailNote">Le bouton ouvrira votre application de courriel avec la demande préremplie. Vous pourrez la vérifier avant l’envoi.</p>
@@ -364,7 +364,7 @@
                 <button class="form-back" id="back-to-project" type="button">← <span data-i18n="form.back">Retour</span></button>
                 <button class="form-submit" type="submit"><span data-i18n="form.prepareEmail">Préparer le courriel</span> <span aria-hidden="true">↗</span></button>
               </div>
-              <p class="form-error" id="contact-form-error" role="alert" hidden data-i18n="form.contactError">Veuillez indiquer votre nom et une adresse courriel valide.</p>
+              <p class="form-error" id="contact-form-error" role="alert" hidden data-i18n="form.contactError">Veuillez indiquer votre prénom, votre nom, votre entreprise, votre téléphone et une adresse courriel valide.</p>
             </section>
           </div>
         </form>
@@ -396,6 +396,6 @@
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </div>
   </footer>
-  <script src="script.js?v=98"></script>
+  <script src="script.js?v=99"></script>
 </body>
 </html>
