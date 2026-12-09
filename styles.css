@@ -215,6 +215,16 @@ h1 em, h2 em { color: var(--red); font-style: normal; }
 .inquiry-heading .section-kicker { grid-column: 1 / -1; margin-bottom: -1.2rem; }
 .inquiry-heading > p:last-child { margin: 0; padding-top: 1.4rem; border-top: 1px solid #3a3a3a; color: #aaa; font-size: 1.08rem; }
 
+@media (min-width: 981px) {
+  .about-cta { display: grid; grid-template-columns: minmax(280px, .72fr) minmax(520px, 1.28fr); gap: clamp(3rem, 6vw, 7rem); align-items: start; }
+  .about-cta .inquiry-heading { position: sticky; top: clamp(2rem, 7vh, 5rem); display: block; }
+  .about-cta .inquiry-heading .section-kicker { margin: 0 0 clamp(2.5rem, 5vw, 4.5rem); }
+  .about-cta .inquiry-heading h2 { max-width: 8.5ch; font-size: clamp(3.8rem, 5.6vw, 6.6rem); }
+  .about-cta .inquiry-heading > p:last-child { max-width: 34ch; margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+  .about-cta .project-form { width: min(100%, 820px); margin: 0; padding: 0; border-top: 0; justify-self: end; }
+  .about-cta .form-wizard { max-width: none; margin: 0; padding: clamp(1.8rem, 2.7vw, 2.8rem); }
+}
+
 .project-form { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #3a3a3a; }
 .form-wizard { max-width: 980px; margin: 0 auto; padding: clamp(1.6rem, 4vw, 3rem); border: 1px solid #34383a; background: #0d1113; box-shadow: 0 28px 80px rgba(0,0,0,.28); }
 .wizard-header { margin-bottom: clamp(2.2rem, 5vw, 4rem); }
