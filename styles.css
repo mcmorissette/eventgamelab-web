@@ -193,14 +193,11 @@ h1 em, h2 em { color: var(--red); font-style: normal; }
 
 @media (min-width: 651px) {
   .process ol { position: relative; border-top: 0; }
-  .process li { position: relative; z-index: 1; grid-template-columns: 64px 1fr; align-items: center; min-height: 132px; padding: 1.25rem 0; transition: opacity .55s ease, transform .65s cubic-bezier(.22,1,.36,1); }
+  .process li { position: relative; z-index: 1; grid-template-columns: 64px 1fr; align-items: center; min-height: 132px; padding: 1.25rem 0; }
   .process li > span { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(9,9,9,.28); border-radius: 50%; background: var(--paper); transition: color .35s ease, background .35s ease, border-color .35s ease, transform .35s ease; }
   .process h3 { transition: color .35s ease, transform .35s ease; }
-  .process.is-enhanced li { opacity: .28; transform: translateY(26px); }
-  .process.is-enhanced li.is-complete { opacity: .62; transform: translateY(0); }
-  .process.is-enhanced li.is-active { opacity: 1; transform: translateY(0); }
-  .process.is-enhanced li.is-active > span { border-color: var(--red); background: var(--red); color: white; transform: scale(1.08); }
-  .process.is-enhanced li.is-active h3 { color: var(--red); transform: translateX(8px); }
+  .process li:hover > span { border-color: var(--red); background: var(--red); color: white; transform: scale(1.08); }
+  .process li:hover h3 { color: var(--red); transform: translateX(8px); }
 }
 
 @media (min-width: 901px) {

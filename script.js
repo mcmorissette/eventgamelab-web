@@ -558,59 +558,6 @@ document.querySelectorAll("[data-language]").forEach((button) => {
 
 applyLanguage(getStoredLanguage() || "fr");
 
-const processSection = document.querySelector(".process");
-if (processSection && window.matchMedia("(min-width: 651px) and (prefers-reduced-motion: no-preference)").matches) {
-  const processList = processSection.querySelector("ol");
-  const processSteps = [...processList.querySelectorAll("li")];
-  let processUpdateScheduled = false;
-
-  function activateProcessStep(activeIndex) {
-    processSteps.forEach((step, index) => {
-      step.classList.toggle("is-active", index === activeIndex);
-      step.classList.toggle("is-complete", index < activeIndex);
-      if (index === activeIndex) step.setAttribute("aria-current", "step");
-      else step.removeAttribute("aria-current");
-    });
-  }
-
-  processSection.classList.add("is-enhanced");
-  activateProcessStep(0);
-
-  function updateProcessStep() {
-    processUpdateScheduled = false;
-    const activationLine = window.innerHeight * .5;
-    const sectionBounds = processSection.getBoundingClientRect();
-
-    if (sectionBounds.top >= activationLine) {
-      activateProcessStep(0);
-      return;
-    }
-
-    if (sectionBounds.bottom <= activationLine) {
-      activateProcessStep(processSteps.length - 1);
-      return;
-    }
-
-    const closestStep = processSteps.reduce((closest, step, index) => {
-      const bounds = step.getBoundingClientRect();
-      const distance = Math.abs(bounds.top + bounds.height / 2 - activationLine);
-      return distance < closest.distance ? { index, distance } : closest;
-    }, { index: 0, distance: Infinity });
-
-    activateProcessStep(closestStep.index);
-  }
-
-  function scheduleProcessUpdate() {
-    if (processUpdateScheduled) return;
-    processUpdateScheduled = true;
-    window.requestAnimationFrame(updateProcessStep);
-  }
-
-  window.addEventListener("scroll", scheduleProcessUpdate, { passive: true });
-  window.addEventListener("resize", scheduleProcessUpdate);
-  scheduleProcessUpdate();
-}
-
 const miniGame = document.querySelector("#mini-game");
 if (miniGame) {
   const actionButton = miniGame.querySelector("#mini-game-action");
