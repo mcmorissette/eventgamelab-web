@@ -216,6 +216,22 @@ h1 em, h2 em { color: var(--red); font-style: normal; }
 .inquiry-heading > p:last-child { margin: 0; padding-top: 1.4rem; border-top: 1px solid #3a3a3a; color: #aaa; font-size: 1.08rem; }
 
 .project-form { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #3a3a3a; }
+.form-wizard { max-width: 980px; margin: 0 auto; padding: clamp(1.6rem, 4vw, 3rem); border: 1px solid #34383a; background: #0d1113; box-shadow: 0 28px 80px rgba(0,0,0,.28); }
+.wizard-header { margin-bottom: clamp(2.2rem, 5vw, 4rem); }
+.wizard-header .form-title { margin-bottom: 1.5rem; }
+.wizard-progress { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+.wizard-progress span { height: 4px; background: #34383a; transition: background-color .2s ease; }
+.wizard-progress span.is-active, .wizard-progress span.is-complete { background: var(--red); }
+.form-step[hidden] { display: none; }
+.form-step-eyebrow { margin: 0 0 .9rem; color: var(--red); text-transform: uppercase; letter-spacing: .15em; font-size: .68rem; font-weight: 900; }
+.form-step h3 { max-width: 800px; margin: 0; color: white; font-family: var(--display); font-size: clamp(2.25rem, 5vw, 4.6rem); line-height: .95; text-transform: uppercase; }
+.form-step-intro { max-width: 680px; margin: 1.2rem 0 0; color: #aeb2b5; font-size: 1rem; line-height: 1.55; }
+.form-step .form-grid { margin-top: 2.2rem; }
+.form-field-wide { grid-column: 1 / -1; }
+.form-step-actions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+.form-step-actions-end { justify-content: flex-end; }
+.form-step-actions .form-next { margin-top: 0; }
+.form-wizard .form-back { color: white; }
 .form-title { margin: 0 0 2rem; padding-bottom: 1rem; border-bottom: 1px solid #3a3a3a; color: white; text-transform: uppercase; letter-spacing: .13em; font-size: .68rem; font-weight: 900; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
 .date-range { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
@@ -449,6 +465,12 @@ a:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
   .about-feature-copy { padding: 4rem 1.2rem; }
   .about-feature-visual { min-height: 420px; }
   .about-cta { margin-top: 4rem; padding: 3rem 1.2rem; }
+  .form-wizard { padding: 1.4rem; }
+  .wizard-progress { gap: .4rem; }
+  .form-step h3 { font-size: clamp(2.15rem, 12vw, 3.4rem); }
+  .form-step-actions { align-items: stretch; flex-direction: column-reverse; }
+  .form-step-actions-end { align-items: stretch; }
+  .form-step-actions .form-next, .form-step-actions .form-back { width: 100%; }
   .form-grid, .date-range, .choice-grid { grid-template-columns: 1fr; }
   .dialog-actions { align-items: stretch; flex-direction: column-reverse; }
   .form-submit, .form-back { width: 100%; }
