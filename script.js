@@ -1,6 +1,6 @@
 const translations = {
   fr: {
-    meta: { title: "Event Game Lab — Jeux interactifs pour événements", description: "Jeux et expériences interactives personnalisables ou sur mesure pour événements et activations de marque." },
+    meta: { title: "Jeux personnalisables pour événements | Event Game Lab", description: "Jeux interactifs personnalisables et sur mesure pour événements, activations de marque et kiosques tactiles. Conception, intégration et livraison." },
     accessibility: { skip: "Aller au contenu", home: "Event Game Lab — accueil", mainNav: "Navigation principale", footerNav: "Navigation du pied de page", language: "Choix de la langue" },
     nav: { services: "Nos expériences", games: "Nos jeux", projects: "Réalisations", deliverables: "Livrables", process: "Notre approche", about: "À propos", contact: "Contact", project: "Obtenir un devis" },
     navShort: { services: "Expériences", games: "Jeux", projects: "Réalisations", process: "Approche", about: "À propos", contact: "Contact" },
@@ -34,7 +34,7 @@ const translations = {
       intro: "Nous vous orientons vers l’approche la mieux adaptée à votre projet et à votre échéancier.",
       images: { duel: "Aperçu du jeu Duel de rapidité", products: "Aperçu du jeu Tour de produits" },
       custom: { label: "Création originale", title: "Jeux sur mesure", description: "Une mécanique, un univers visuel et une expérience développés spécifiquement autour de votre marque ou de votre produit." },
-      branded: { label: "Formule personnalisable", title: "Jeux personnalisables", description: "Un concept de jeu conçu, adapté à vos contenus, vos produits, vos objectifs et votre message." },
+      branded: { label: "Formule personnalisable", title: "Jeux personnalisables", description: "Un jeu personnalisable, adapté à votre identité, vos contenus, vos produits et vos objectifs." },
       brandNoteTitle: "Une expérience adaptée à votre projet.",
       brandNoteDescription: "Jeu personnalisable ou création sur mesure, chaque expérience est pensée autour de vos contenus et de vos objectifs.",
     },
@@ -50,10 +50,10 @@ const translations = {
     deliverables: {
       imageAlt: "Aperçu du jeu Le Grand Quiz",
       kicker: "Ce que nous livrons",
-      title: "Prêt à brancher.<br>Prêt à jouer.",
-      description: "Nous développons l’expérience, l’installons sur un mini-PC et vous l’expédions entièrement configuré. À la réception, branchez-le à un téléviseur ou à un écran compatible pour commencer.",
-      items: { laptop: "Mini-PC configuré et expédié", ready: "Jeu préinstallé et prêt à lancer", screen: "Connexion simple à votre téléviseur ou à votre écran", controls: "Configuration tactile, boutons ou joystick selon le projet", recommendations: "Recommandations techniques incluses" },
-      scope: "La borne, l’écran et l’installation sur place sont gérés par votre équipe ou votre partenaire événementiel.",
+      title: "Prêt à déployer.<br>Prêt à jouer.",
+      description: "Nous vous remettons directement le jeu finalisé et testé, prêt à être installé sur l’équipement prévu pour votre événement. Vous recevez les fichiers nécessaires, les instructions de lancement et nos recommandations techniques.",
+      items: { game: "Jeu finalisé et prêt à déployer", files: "Fichiers du jeu et instructions de lancement", display: "Configuration adaptée au format d’écran choisi", controls: "Configuration tactile, boutons ou joystick selon le projet", recommendations: "Recommandations techniques incluses" },
+      scope: "Une solution de kiosque tactile peut aussi être offerte sur demande.",
     },
     process: {
       kicker: "Comment ça fonctionne",
@@ -61,7 +61,7 @@ const translations = {
       steps: {
         understand: { title: "Comprendre votre projet", description: "Événement, public, message, objectifs et contraintes." },
         choose: { title: "Choisir la bonne formule", description: "Jeu personnalisable ou création entièrement sur mesure." },
-        create: { title: "Concevoir et produire", description: "Mécanique, direction visuelle, développement, intégration et tests." },
+        create: { title: "Concevoir et produire", description: "Mécanique, direction visuelle, développement, intégration, tests et livraison du jeu." },
       },
     },
     about: {
@@ -80,7 +80,7 @@ const translations = {
       projectTitle: "Votre projet", planner: "Planificateur de projet", progressLabel: "Progression du formulaire", select: "Sélectionner",
       stepOneEyebrow: "Étape 1 sur 3", stepOneTitle: "Quand et dans quel contexte?", stepOneIntro: "Commençons par votre événement et ses dates.",
       stepTwoEyebrow: "Étape 2 sur 3", stepTwoTitle: "Parlez-nous de l’expérience recherchée.", stepTwoIntro: "Choisissez un jeu précis, une création sur mesure ou laissez-nous vous orienter.",
-      projectType: { label: "Point de départ", branded: "Jeu présélectionné à personnaliser", custom: "Création entièrement sur mesure", unsure: "À déterminer ensemble" },
+      projectType: { label: "Point de départ", branded: "Jeu personnalisable", custom: "Création entièrement sur mesure", unsure: "À déterminer ensemble" },
       gameInterest: { label: "Que souhaitez-vous créer?", select: "Sélectionner un jeu ou une approche", unsure: "Aucun jeu précis / À déterminer ensemble" },
       multiGame: { question: "Plusieurs jeux?", no: "Non", yes: "Oui", additional: "Jeu supplémentaire", add: "+ Ajouter un autre jeu", remove: "Retirer", hint: "Vous pouvez choisir jusqu’à quatre jeux." },
       eventType: { label: "Type d’événement", tradeShow: "Salon professionnel", productLaunch: "Lancement de produit", corporate: "Événement corporatif", activation: "Activation de marque", festival: "Festival ou événement public", other: "Autre" },
@@ -96,7 +96,7 @@ const translations = {
     },
     footer: { tagline: "Jeux et expériences interactives<br>pour événements et marques.", location: "Montréal, Québec, Canada", specialty: "Expériences interactives sur mesure<br>pour événements et activations de marque.", copyright: "© 2026 Event Game Lab. Tous droits réservés." },
     games: {
-      meta: { title: "Event Game Lab — Nos jeux", description: "Découvrez les jeux interactifs personnalisables d’Event Game Lab." },
+      meta: { title: "Jeux interactifs personnalisables | Event Game Lab", description: "Découvrez nos jeux interactifs personnalisables pour événements : arcade, quiz, défis, découverte de produits et contenus tactiles." },
       hero: { kicker: "Nos jeux", title: "Quelle expérience<br><em>voulez-vous créer?</em>", intro: "Des jeux interactifs pour engager, informer et marquer les esprits." },
       catalog: { kicker: "Catalogue de jeux", title: "Choisissez votre<br><em>point de départ.</em>", text: "Chaque jeu peut être adapté à votre identité, vos contenus et votre événement." },
       filters: { label: "Filtrer les jeux", all: "Tous", arcade: "Arcade", quiz: "Quiz", products: "Produits", content: "Présentations" },
@@ -104,14 +104,14 @@ const translations = {
       selectedPrefix: "Je suis intéressé(e) par le jeu",
     },
     projects: {
-      meta: { title: "Event Game Lab — Projets", description: "Découvrez des jeux interactifs créés pour des événements et des activations de marque." },
+      meta: { title: "Jeux interactifs événementiels | Event Game Lab", description: "Découvrez des jeux interactifs conçus pour des événements, des activations de marque et des expériences tactiles engageantes." },
       labels: { client: "Client", context: "Contexte" },
       hero: { kicker: "Projets sélectionnés", title: "Des expériences<br><em>faites pour être vécues.</em>", intro: "Deux projets où la mécanique de jeu, l’identité visuelle et le contexte événementiel travaillent ensemble pour attirer, engager et faire participer.", count: "02 projets interactifs" },
       list: { kicker: "Réalisations", title: "Deux projets.<br><em>Deux expériences.</em>" },
       actions: { view: "Voir le projet", back: "Tous les projets", overview: "Aperçu du projet", experience: "L’expérience", highlights: "Points forts du projet", next: "Projet suivant" },
       casino: {
-        metaTitle: "Event Game Lab — Calculatrice de l’amour",
-        metaDescription: "Découvrez la Calculatrice de l’amour, un jeu interactif créé pour le Casino de Montréal.",
+        metaTitle: "Calculatrice de l’amour — Jeu interactif | Event Game Lab",
+        metaDescription: "Découvrez la Calculatrice de l’amour, un jeu interactif sur mesure conçu pour une activation événementielle du Casino de Montréal.",
         category: "Jeu sur mesure · Deux joueurs",
         title: "Calculatrice de l’amour",
         client: "Casino de Montréal",
@@ -129,8 +129,8 @@ const translations = {
         screenAlt: "Écran rouge du jeu Calculatrice de l’amour",
       },
       tva: {
-        metaTitle: "Event Game Lab — TVA Sports à l’Omnium Banque Nationale",
-        metaDescription: "Découvrez le jeu interactif TVA Sports créé pour l’Omnium Banque Nationale.",
+        metaTitle: "TVA Sports — Jeu interactif événementiel | Event Game Lab",
+        metaDescription: "Découvrez le jeu interactif TVA Sports conçu pour engager les visiteurs à l’Omnium Banque Nationale avec un classement en direct.",
         category: "Jeu interactif · Classement en direct",
         title: "TVA Sports à l’Omnium Banque Nationale",
         client: "TVA Sports",
@@ -157,7 +157,7 @@ const translations = {
     },
   },
   en: {
-    meta: { title: "Event Game Lab — Interactive Games for Events", description: "Customizable and fully custom games and interactive experiences for events and brand activations." },
+    meta: { title: "Interactive Games for Events | Event Game Lab", description: "Customizable and fully custom interactive games for events, brand activations and touchscreen kiosks. Design, integration and delivery." },
     accessibility: { skip: "Skip to content", home: "Event Game Lab — home", mainNav: "Main navigation", footerNav: "Footer navigation", language: "Language selection" },
     nav: { services: "Our experiences", games: "Our games", projects: "Work", deliverables: "Deliverables", process: "Our approach", about: "About", contact: "Contact", project: "Get a quote" },
     navShort: { services: "Our experiences", games: "Our games", projects: "Work", process: "Our approach", about: "About", contact: "Contact" },
@@ -191,7 +191,7 @@ const translations = {
       intro: "We guide you toward the approach best suited to your project and timeline.",
       images: { duel: "Preview of the Speed Duel game", products: "Preview of the Product Tower game" },
       custom: { label: "Original creation", title: "Custom games", description: "A mechanic, visual world and experience developed specifically around your brand or product." },
-      branded: { label: "Customizable format", title: "Customizable games", description: "A game concept tailored to your content, products, goals and message." },
+      branded: { label: "Customizable format", title: "Customizable games", description: "A customizable game adapted to your brand, content, products and objectives." },
       brandNoteTitle: "An experience tailored to your project.",
       brandNoteDescription: "Whether it is a customizable game or a fully custom creation, every experience is shaped around your content and goals.",
     },
@@ -207,10 +207,10 @@ const translations = {
     deliverables: {
       imageAlt: "Preview of the Grand Quiz game",
       kicker: "What we deliver",
-      title: "Ready to connect.<br>Ready to play.",
-      description: "We develop the experience, install it on a compact PC, and ship it to you fully configured. When it arrives, connect it to a compatible television or display and start playing.",
-      items: { laptop: "Configured compact PC shipped to you", ready: "Game pre-installed and ready to launch", screen: "Simple connection to your television or display", controls: "Touchscreen, button or joystick setup depending on the project", recommendations: "Technical recommendations included" },
-      scope: "The kiosk, display and on-site installation are handled by your team or event partner.",
+      title: "Ready to deploy.<br>Ready to play.",
+      description: "We deliver the finalized, tested game directly to you, ready to install on the equipment selected for your event. You receive the required files, launch instructions and our technical recommendations.",
+      items: { game: "Finalized game ready to deploy", files: "Game files and launch instructions", display: "Configuration adapted to the selected screen format", controls: "Touchscreen, button or joystick support depending on the project", recommendations: "Technical recommendations included" },
+      scope: "A touchscreen kiosk solution can also be offered upon request.",
     },
     process: {
       kicker: "How it works",
@@ -218,7 +218,7 @@ const translations = {
       steps: {
         understand: { title: "Understand your project", description: "Event, audience, message, goals and constraints." },
         choose: { title: "Choose the right approach", description: "A customizable game or a fully custom creation." },
-        create: { title: "Design and produce", description: "Game mechanics, art direction, development, integration and testing." },
+        create: { title: "Design and produce", description: "Game mechanics, art direction, development, integration, testing and game delivery." },
       },
     },
     about: {
@@ -237,7 +237,7 @@ const translations = {
       projectTitle: "Your project", planner: "Project planner", progressLabel: "Form progress", select: "Select",
       stepOneEyebrow: "Step 1 of 3", stepOneTitle: "When and in what context?", stepOneIntro: "Let’s start with your event and its dates.",
       stepTwoEyebrow: "Step 2 of 3", stepTwoTitle: "Tell us about the experience you need.", stepTwoIntro: "Choose a specific game, an entirely custom creation or let us guide you.",
-      projectType: { label: "Starting point", branded: "Preselected game to customize", custom: "Entirely custom creation", unsure: "Let’s determine it together" },
+      projectType: { label: "Starting point", branded: "Customizable game", custom: "Entirely custom creation", unsure: "Let’s determine it together" },
       gameInterest: { label: "What would you like to create?", select: "Select a game or an approach", unsure: "No specific game / Let’s determine it together" },
       multiGame: { question: "Multiple games?", no: "No", yes: "Yes", additional: "Additional game", add: "+ Add another game", remove: "Remove", hint: "You can choose up to four games." },
       eventType: { label: "Event type", tradeShow: "Trade show", productLaunch: "Product launch", corporate: "Corporate event", activation: "Brand activation", festival: "Festival or public event", other: "Other" },
@@ -253,7 +253,7 @@ const translations = {
     },
     footer: { tagline: "Games and interactive experiences<br>for events and brands.", location: "Montreal, Quebec, Canada", specialty: "Custom interactive experiences<br>for events and brand activations.", copyright: "© 2026 Event Game Lab. All rights reserved." },
     games: {
-      meta: { title: "Event Game Lab — Our Games", description: "Explore Event Game Lab’s customizable interactive games." },
+      meta: { title: "Customizable Interactive Games | Event Game Lab", description: "Explore customizable interactive games for events, including arcade games, quizzes, product discovery and touchscreen content." },
       hero: { kicker: "Our games", title: "What kind of experience<br><em>do you want to create?</em>", intro: "Interactive games designed to engage, inform and make an impression." },
       catalog: { kicker: "Game catalogue", title: "Choose your<br><em>starting point.</em>", text: "Every game can be tailored to your identity, content and event." },
       filters: { label: "Filter games", all: "All", arcade: "Arcade", quiz: "Quiz", products: "Products", content: "Presentations" },
@@ -261,14 +261,14 @@ const translations = {
       selectedPrefix: "I’m interested in the game",
     },
     projects: {
-      meta: { title: "Event Game Lab — Projects", description: "Explore interactive games created for events and brand activations." },
+      meta: { title: "Interactive Game Projects | Event Game Lab", description: "Explore interactive games designed for events, brand activations and engaging touchscreen experiences." },
       labels: { client: "Client", context: "Context" },
       hero: { kicker: "Selected work", title: "Experiences<br><em>made to be played.</em>", intro: "Two projects where game mechanics, visual identity and the event setting work together to attract, engage and invite participation.", count: "02 interactive projects" },
       list: { kicker: "Case studies", title: "Two projects.<br><em>Two experiences.</em>" },
       actions: { view: "View project", back: "All projects", overview: "Project overview", experience: "The experience", highlights: "Project highlights", next: "Next project" },
       casino: {
-        metaTitle: "Event Game Lab — Love Calculator",
-        metaDescription: "Explore the Love Calculator, an interactive game created for the Montreal Casino.",
+        metaTitle: "Love Calculator — Interactive Game | Event Game Lab",
+        metaDescription: "Explore the Love Calculator, a fully custom interactive game designed for a Montreal Casino event activation.",
         category: "Custom game · Two players",
         title: "Love Calculator",
         client: "Montreal Casino",
@@ -286,8 +286,8 @@ const translations = {
         screenAlt: "Red Love Calculator game screen",
       },
       tva: {
-        metaTitle: "Event Game Lab — TVA Sports at the National Bank Open",
-        metaDescription: "Explore the TVA Sports interactive game created for the National Bank Open.",
+        metaTitle: "TVA Sports Interactive Game | Event Game Lab",
+        metaDescription: "Explore the TVA Sports interactive game designed to engage National Bank Open visitors with a live leaderboard.",
         category: "Interactive game · Live leaderboard",
         title: "TVA Sports at the National Bank Open",
         client: "TVA Sports",
