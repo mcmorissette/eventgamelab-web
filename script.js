@@ -93,7 +93,7 @@ const translations = {
       contactTitle: "Étape 3 sur 3 · Vos coordonnées", contactHeading: "À qui devons-nous répondre?", contactIntro: "Laissez-nous vos coordonnées pour que nous puissions vous répondre avec une première orientation.", firstName: "Prénom", lastName: "Nom", company: "Entreprise", email: "Courriel", phone: "Téléphone", optional: "Facultatif",
       back: "Retour", prepareEmail: "Préparer le courriel", contactError: "Veuillez indiquer votre prénom, votre nom, votre entreprise, votre téléphone et une adresse courriel valide.",
     },
-    footer: { tagline: "Jeux et expériences interactives<br>pour événements et marques.", location: "Montréal, Québec, Canada", specialty: "Expériences interactives sur mesure<br>pour événements et activations de marque.", copyright: "© 2026 Event Game Lab. Tous droits réservés." },
+    footer: { tagline: "Jeux et expériences interactives<br>pour événements et marques.", location: "Montréal, Québec, Canada", specialty: "Expériences interactives sur mesure<br>pour événements et activations de marque.", copyright: "© 2026 Elantive Inc. All rights reserved." },
     games: {
       meta: { title: "Jeux interactifs personnalisables | Event Game Lab", description: "Découvrez nos jeux interactifs personnalisables pour événements : arcade, quiz, défis, découverte de produits et contenus tactiles." },
       hero: { kicker: "Nos jeux", title: "Quelle expérience<br><em>voulez-vous créer?</em>", intro: "Des jeux interactifs pour engager, informer et marquer les esprits." },
@@ -249,7 +249,7 @@ const translations = {
       contactTitle: "Step 3 of 3 · Your contact information", contactHeading: "Who should we reply to?", contactIntro: "Share your contact details so we can reply with an initial recommendation.", firstName: "First name", lastName: "Last name", company: "Company", email: "Email", phone: "Phone", optional: "Optional",
       back: "Back", prepareEmail: "Prepare email", contactError: "Please enter your first name, last name, company, phone number and a valid email address.",
     },
-    footer: { tagline: "Games and interactive experiences<br>for events and brands.", location: "Montreal, Quebec, Canada", specialty: "Custom interactive experiences<br>for events and brand activations.", copyright: "© 2026 Event Game Lab. All rights reserved." },
+    footer: { tagline: "Games and interactive experiences<br>for events and brands.", location: "Montreal, Quebec, Canada", specialty: "Custom interactive experiences<br>for events and brand activations.", copyright: "© 2026 Elantive Inc. All rights reserved." },
     games: {
       meta: { title: "Customizable Interactive Games | Event Game Lab", description: "Explore customizable interactive games for events, including arcade games, quizzes, product discovery and touchscreen content." },
       hero: { kicker: "Our games", title: "What kind of experience<br><em>do you want to create?</em>", intro: "Interactive games designed to engage, inform and make an impression." },
