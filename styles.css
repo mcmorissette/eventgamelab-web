@@ -216,13 +216,19 @@ h1 em, h2 em { color: var(--red); font-style: normal; }
 .inquiry-heading > p:last-child { margin: 0; padding-top: 1.4rem; border-top: 1px solid #3a3a3a; color: #aaa; font-size: 1.08rem; }
 
 @media (min-width: 981px) {
-  .about-cta { display: grid; grid-template-columns: minmax(280px, .72fr) minmax(520px, 1.28fr); gap: clamp(3rem, 6vw, 7rem); align-items: start; }
-  .about-cta .inquiry-heading { position: sticky; top: clamp(2rem, 7vh, 5rem); display: block; }
-  .about-cta .inquiry-heading .section-kicker { margin: 0 0 clamp(2.5rem, 5vw, 4.5rem); }
-  .about-cta .inquiry-heading h2 { max-width: 8.5ch; font-size: clamp(3.8rem, 5.6vw, 6.6rem); }
-  .about-cta .inquiry-heading > p:last-child { max-width: 34ch; margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+  .about-cta { display: grid; grid-template-columns: minmax(300px, .8fr) minmax(520px, 1.2fr); gap: clamp(2.5rem, 4vw, 5rem); align-items: start; padding: clamp(2rem, 3vw, 3.25rem); }
+  .about-cta .inquiry-heading { position: sticky; top: clamp(1.5rem, 4vh, 3rem); display: block; }
+  .about-cta .inquiry-heading .section-kicker { margin: 0 0 clamp(1.5rem, 2.5vw, 2.5rem); }
+  .about-cta .inquiry-heading h2 { max-width: 10ch; font-size: clamp(3.2rem, 4.7vw, 5.5rem); }
+  .about-cta .inquiry-heading > p:last-child { max-width: 34ch; margin-top: clamp(1.5rem, 2.5vw, 2.5rem); }
   .about-cta .project-form { width: min(100%, 820px); margin: 0; padding: 0; border-top: 0; justify-self: end; }
-  .about-cta .form-wizard { max-width: none; margin: 0; padding: clamp(1.8rem, 2.7vw, 2.8rem); }
+  .about-cta .form-wizard { max-width: none; margin: 0; padding: clamp(1.4rem, 2vw, 2rem); }
+  .about-cta .wizard-header { margin-bottom: 1.5rem; }
+  .about-cta .wizard-header .form-title { margin-bottom: 1rem; padding-bottom: .75rem; }
+  .about-cta .form-step h3 { font-size: clamp(1.8rem, 2.5vw, 2.75rem); }
+  .about-cta .form-step-intro { margin-top: .75rem; }
+  .about-cta .form-step .form-grid { margin-top: 1.25rem; }
+  .about-cta .form-step-actions { margin-top: 1.25rem; }
 }
 
 .project-form { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #3a3a3a; }
