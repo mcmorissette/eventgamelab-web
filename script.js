@@ -90,7 +90,7 @@ const translations = {
       startDate: "Date de début", endDate: "Date de fin", multiDay: "Si plusieurs jours",
       controls: { label: "Contrôles envisagés", touch: "Écran tactile", buttons: "Boutons", joystick: "Joystick", unsure: "À déterminer" },
       details: { label: "Parlez-nous du jeu ou de l’expérience souhaitée", placeholder: "Objectif, public, message, idée de jeu ou contraintes particulières…" },
-      continue: "Continuer", next: "Suivant", stepOneError: "Choisissez un type d’événement et une date de début.", stepTwoError: "Choisissez un point de départ et un type d’expérience.", stepThreeError: "Veuillez remplir les champs obligatoires avant de continuer.", projectError: "Veuillez remplir les champs obligatoires avant de continuer.", close: "Fermer",
+      continue: "Continuer", next: "Suivant", stepOneError: "Choisissez un type d’événement et une date de début.", stepTwoError: "Complétez les sélections obligatoires dans l’ordre affiché.", stepThreeError: "Veuillez remplir les champs obligatoires avant de continuer.", projectError: "Veuillez remplir les champs obligatoires avant de continuer.", close: "Fermer",
       contactTitle: "Vos coordonnées", contactHeading: "À qui devons-nous répondre?", fullName: "Nom complet", company: "Entreprise", email: "Courriel", phone: "Téléphone", optional: "Facultatif",
       mailNote: "Le bouton ouvrira votre application de courriel avec la demande préremplie. Vous pourrez la vérifier avant l’envoi.",
       back: "Retour", prepareEmail: "Préparer le courriel", contactError: "Veuillez indiquer votre nom et une adresse courriel valide.",
@@ -248,7 +248,7 @@ const translations = {
       startDate: "Start date", endDate: "End date", multiDay: "For multi-day events",
       controls: { label: "Preferred controls", touch: "Touchscreen", buttons: "Buttons", joystick: "Joystick", unsure: "To be determined" },
       details: { label: "Tell us about the game or experience you have in mind", placeholder: "Goals, audience, message, game idea or specific requirements…" },
-      continue: "Continue", next: "Next", stepOneError: "Choose an event type and a start date.", stepTwoError: "Choose a starting point and an experience type.", stepThreeError: "Please complete the required fields before continuing.", projectError: "Please complete the required fields before continuing.", close: "Close",
+      continue: "Continue", next: "Next", stepOneError: "Choose an event type and a start date.", stepTwoError: "Complete the required selections in the order shown.", stepThreeError: "Please complete the required fields before continuing.", projectError: "Please complete the required fields before continuing.", close: "Close",
       contactTitle: "Your contact information", contactHeading: "Who should we reply to?", fullName: "Full name", company: "Company", email: "Email", phone: "Phone", optional: "Optional",
       mailNote: "The button will open your email application with a pre-filled request. You can review it before sending.",
       back: "Back", prepareEmail: "Prepare email", contactError: "Please enter your name and a valid email address.",
@@ -692,7 +692,6 @@ if (projectForm) {
   const maximumGameSelections = 4;
 
   const eventRequiredFields = [projectForm.elements.event_type, eventStartDate];
-  const gameRequiredFields = [projectForm.elements.project_type, projectForm.elements.experience_type];
   const technicalRequiredFields = [projectForm.elements.screen_format];
   const contactRequiredFields = [projectForm.elements.full_name, projectForm.elements.email];
 
@@ -805,8 +804,15 @@ if (projectForm) {
     const chosenGame = gamesData.find((game) => game.slug === gameInterest.value);
     if (!chosenGame) return;
     projectForm.elements.project_type.value = "branded";
+    syncGameInterestRequirement();
     projectForm.elements.experience_type.value = chosenGame.experienceType;
   });
+
+  function syncGameInterestRequirement() {
+    gameInterest.required = projectForm.elements.project_type.value === "branded";
+  }
+
+  projectForm.elements.project_type.addEventListener("change", syncGameInterestRequirement);
 
   const selectedGameSlug = new URLSearchParams(window.location.search).get("game");
   const selectedGame = gamesData.find((game) => game.slug === selectedGameSlug);
@@ -817,14 +823,22 @@ if (projectForm) {
     projectForm.elements.experience_type.value = selectedGame.experienceType;
     projectForm.elements.project_details.value = `${translate("games.selectedPrefix")} : ${selectedCopy.title}.\n\n`;
   }
+  syncGameInterestRequirement();
 
   openGameStep.addEventListener("click", () => {
     if (validateStep(eventRequiredFields, eventFormError)) showFormStep(2);
   });
   backToEventStep.addEventListener("click", () => showFormStep(1));
   openTechnicalStep.addEventListener("click", () => {
+    syncGameInterestRequirement();
     const additionalGameFields = [...additionalGameList.querySelectorAll("select")];
-    if (validateStep([...gameRequiredFields, ...additionalGameFields], gameFormError)) showFormStep(3);
+    const fieldsInVisualOrder = [
+      projectForm.elements.project_type,
+      ...(gameInterest.required ? [gameInterest] : []),
+      ...additionalGameFields,
+      projectForm.elements.experience_type,
+    ];
+    if (validateStep(fieldsInVisualOrder, gameFormError)) showFormStep(3);
   });
   backToGameStep.addEventListener("click", () => showFormStep(2));
 

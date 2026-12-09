@@ -355,13 +355,11 @@
               </div>
               <p class="form-error" id="technical-form-error" role="alert" hidden data-i18n="form.stepThreeError">Veuillez remplir les champs obligatoires avant de continuer.</p>
             </section>
-          </div>
 
-          <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-dialog-title">
-            <div class="dialog-shell">
-              <button class="dialog-close" id="close-contact-step" type="button" aria-label="Fermer" data-i18n-aria-label="form.close">×</button>
-              <p class="form-title dialog-kicker" data-i18n="form.contactTitle">Vos coordonnées</p>
-              <h3 id="contact-dialog-title" data-i18n="form.contactHeading">À qui devons-nous répondre?</h3>
+            <section class="form-step contact-step" data-form-step="4" aria-labelledby="contact-step-title" hidden>
+              <p class="form-step-eyebrow" data-i18n="form.contactTitle">Vos coordonnées</p>
+              <h3 id="contact-step-title" tabindex="-1" data-i18n="form.contactHeading">À qui devons-nous répondre?</h3>
+              <p class="form-step-intro" data-i18n="form.contactIntro">Laissez-nous vos coordonnées pour que nous puissions vous répondre avec une première orientation.</p>
               <div class="form-grid">
                 <label><span data-i18n="form.fullName">Nom complet</span>
                   <input name="full_name" type="text" autocomplete="name" required>
@@ -377,13 +375,13 @@
                 </label>
               </div>
               <p class="mail-note" data-i18n="form.mailNote">Le bouton ouvrira votre application de courriel avec la demande préremplie. Vous pourrez la vérifier avant l’envoi.</p>
-              <div class="dialog-actions">
+              <div class="form-step-actions">
                 <button class="form-back" id="back-to-project" type="button">← <span data-i18n="form.back">Retour</span></button>
                 <button class="form-submit" type="submit"><span data-i18n="form.prepareEmail">Préparer le courriel</span> <span aria-hidden="true">↗</span></button>
               </div>
               <p class="form-error" id="contact-form-error" role="alert" hidden data-i18n="form.contactError">Veuillez indiquer votre nom et une adresse courriel valide.</p>
-            </div>
-          </dialog>
+            </section>
+          </div>
         </form>
       </div>
     </section>
@@ -413,6 +411,6 @@
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </div>
   </footer>
-  <script src="script.js?v=94"></script>
+  <script src="script.js?v=96"></script>
 </body>
 </html>
