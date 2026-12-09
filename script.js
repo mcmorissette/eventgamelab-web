@@ -501,9 +501,12 @@ function openGameDialog(slug) {
   if (!gameDialog || !game) return;
   const copy = gameCopy(game);
   const image = gameDialog.querySelector("#game-dialog-image");
+  const media = gameDialog.querySelector(".game-dialog-media");
   const isPerfectTiming = game.slug === "le-moment-parfait";
-  image.src = gameImage(game);
+  const imageSource = gameImage(game);
+  image.src = imageSource;
   image.alt = copy.title;
+  media?.style.setProperty("--dialog-image", `url("${imageSource}")`);
   gameDialog.querySelector("#game-dialog-perfect-overlay")?.classList.toggle("is-visible", isPerfectTiming);
   gameDialog.querySelector("#game-dialog-type").textContent = copy.type;
   gameDialog.querySelector("#game-dialog-title").textContent = copy.title;

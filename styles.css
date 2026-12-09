@@ -380,9 +380,11 @@ a:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
 .game-dialog::backdrop { background: rgba(0,0,0,.82); backdrop-filter: blur(5px); }
 .game-dialog-shell { display: grid; grid-template-columns: minmax(300px, .7fr) minmax(380px, 1.3fr); min-height: min(780px, calc(100svh - 2rem)); }
 .game-dialog-close { position: absolute; top: 1rem; right: 1rem; z-index: 2; display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid var(--black); background: var(--paper); color: var(--black); font-size: 1.6rem; cursor: pointer; }
-.game-dialog-media { display: grid; min-height: 0; margin: 0; overflow: hidden; place-items: center; background: #0b0b0b; }
-.game-dialog-visual { position: relative; display: block; height: 100%; max-width: 100%; aspect-ratio: 944 / 1675; }
-.game-dialog-media img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.game-dialog-media { position: relative; isolation: isolate; display: grid; min-height: 0; margin: 0; overflow: hidden; place-items: center; background: #070707; }
+.game-dialog-media::before { content: ""; position: absolute; inset: -24px; z-index: 0; background: var(--dialog-image) center / cover no-repeat; filter: blur(20px) saturate(.9) brightness(.5); transform: scale(1.08); }
+.game-dialog-media::after { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(0,0,0,.2); pointer-events: none; }
+.game-dialog-visual { position: relative; z-index: 2; display: block; width: 100%; max-height: 100%; aspect-ratio: 944 / 1675; filter: drop-shadow(0 0 24px rgba(0,0,0,.48)); }
+.game-dialog-media img { width: 100%; height: 100%; display: block; object-fit: contain; object-position: center; }
 .game-dialog-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(2.5rem, 6vw, 6rem); }
 .game-dialog-type { margin: 0 0 1.2rem; color: var(--red); text-transform: uppercase; letter-spacing: .16em; font-size: .62rem; font-weight: 900; }
 .game-dialog h2 { max-width: 12ch; margin-bottom: 2rem; font-size: clamp(3rem, 5vw, 5.6rem); }
@@ -541,6 +543,7 @@ a:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
   .game-dialog { width: calc(100% - 1rem); max-height: calc(100svh - 1rem); }
   .game-dialog-shell { display: block; min-height: 0; }
   .game-dialog-media { height: min(58svh, 680px); }
+  .game-dialog-visual { width: auto; height: 100%; max-width: 100%; }
   .game-dialog-copy { padding: 2rem 1.2rem 2.5rem; }
   .game-dialog h2 { margin-bottom: 1.3rem; font-size: clamp(2.8rem, 14vw, 4.5rem); }
   .game-dialog-close { top: .7rem; right: .7rem; }
