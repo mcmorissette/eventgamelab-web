@@ -291,6 +291,18 @@ h1 em, h2 em { color: var(--red); font-style: normal; }
 .choice-grid input:checked::before { transform: scale(1); }
 .choice-grid span { display: block; padding: 0; text-align: left; }
 .choice-grid input:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.multi-game-choice { grid-column: 1 / -1; }
+.game-count-options { max-width: 440px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.game-count-options input { border-radius: 50%; }
+.additional-games { display: grid; gap: .8rem; }
+.additional-games[hidden] { display: none; }
+.additional-game-list { display: grid; gap: .8rem; }
+.additional-game-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; align-items: end; }
+.remove-game-button, .add-game-button { border: 0; background: transparent; color: white; font: inherit; text-transform: uppercase; letter-spacing: .1em; font-size: .64rem; font-weight: 900; cursor: pointer; }
+.remove-game-button { min-height: 52px; padding: .8rem; border: 1px solid #424242; }
+.remove-game-button:hover, .remove-game-button:focus-visible, .add-game-button:hover, .add-game-button:focus-visible { color: var(--red); }
+.add-game-button { width: max-content; padding: .45rem 0; text-align: left; }
+.additional-games > p { margin: -.25rem 0 0; color: #8b8b8b; font-size: .78rem; }
 .form-next, .form-submit, .form-back { border: 0; font: inherit; text-transform: uppercase; letter-spacing: .13em; font-size: .68rem; font-weight: 900; cursor: pointer; }
 .form-next, .form-submit { display: inline-flex; align-items: center; justify-content: center; gap: 2rem; min-height: 54px; padding: .9rem 1.4rem; background: var(--red); color: white; }
 .form-next { margin-top: 1.5rem; }
@@ -510,6 +522,8 @@ a:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
   .form-step-actions-end { align-items: stretch; }
   .form-step-actions .form-next, .form-step-actions .form-back { width: 100%; }
   .form-grid, .date-range, .choice-grid { grid-template-columns: 1fr; }
+  .additional-game-row { grid-template-columns: 1fr; }
+  .remove-game-button { width: 100%; }
   .dialog-actions { align-items: stretch; flex-direction: column-reverse; }
   .form-submit, .form-back { width: 100%; }
   .projects-grid-heading, .project-card-grid { grid-template-columns: 1fr; }

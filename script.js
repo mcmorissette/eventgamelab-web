@@ -83,6 +83,7 @@ const translations = {
       stepThreeEyebrow: "Étape 3 sur 4", stepThreeTitle: "Précisons l’expérience.", stepThreeIntro: "Ajoutez les préférences techniques et les détails utiles.",
       projectType: { label: "Point de départ", branded: "Jeu présélectionné à personnaliser", custom: "Création entièrement sur mesure", unsure: "À déterminer ensemble" },
       gameInterest: { label: "Jeu qui vous intéresse", select: "Sélectionner un jeu", unsure: "Aucun jeu précis / À déterminer" },
+      multiGame: { question: "Souhaitez-vous inclure plusieurs jeux?", no: "Non", yes: "Oui", additional: "Jeu supplémentaire", add: "+ Ajouter un autre jeu", remove: "Retirer", hint: "Vous pouvez choisir jusqu’à quatre jeux." },
       eventType: { label: "Type d’événement", tradeShow: "Salon professionnel", productLaunch: "Lancement de produit", corporate: "Événement corporatif", activation: "Activation de marque", festival: "Festival ou événement public", other: "Autre" },
       experienceType: { label: "Type d’expérience", arcade: "Jeu d’adresse ou de réflexe", quiz: "Quiz ou défi de connaissances", product: "Découverte de produits", content: "Contenu interactif", unsure: "À déterminer ensemble" },
       screenFormat: { label: "Format d’écran", landscape: "Horizontal", portrait: "Vertical", unsure: "À déterminer" },
@@ -240,6 +241,7 @@ const translations = {
       stepThreeEyebrow: "Step 3 of 4", stepThreeTitle: "Let’s refine the experience.", stepThreeIntro: "Add any technical preferences and helpful details.",
       projectType: { label: "Starting point", branded: "Preselected game to customize", custom: "Entirely custom creation", unsure: "Let’s determine it together" },
       gameInterest: { label: "Game you are interested in", select: "Select a game", unsure: "No specific game / To be determined" },
+      multiGame: { question: "Would you like to include multiple games?", no: "No", yes: "Yes", additional: "Additional game", add: "+ Add another game", remove: "Remove", hint: "You can choose up to four games." },
       eventType: { label: "Event type", tradeShow: "Trade show", productLaunch: "Product launch", corporate: "Corporate event", activation: "Brand activation", festival: "Festival or public event", other: "Other" },
       experienceType: { label: "Experience type", arcade: "Skill or reflex game", quiz: "Quiz or knowledge challenge", product: "Product discovery", content: "Interactive content", unsure: "Let’s determine it together" },
       screenFormat: { label: "Screen format", landscape: "Landscape", portrait: "Portrait", unsure: "To be determined" },
@@ -393,14 +395,25 @@ function gameCopy(game) {
 }
 
 function populateGameInterest() {
-  const select = document.querySelector("#game-interest");
-  if (!select) return;
-  const currentValue = select.value;
-  select.replaceChildren();
-  select.add(new Option(translate("form.gameInterest.select"), ""));
-  gamesData.forEach((game) => select.add(new Option(gameCopy(game).title, game.slug)));
-  select.add(new Option(translate("form.gameInterest.unsure"), "unsure"));
-  if ([...select.options].some((option) => option.value === currentValue)) select.value = currentValue;
+  document.querySelectorAll("[data-game-interest-select]").forEach((select) => {
+    const currentValue = select.value;
+    select.replaceChildren();
+    select.add(new Option(translate("form.gameInterest.select"), ""));
+    gamesData.forEach((game) => select.add(new Option(gameCopy(game).title, game.slug)));
+    select.add(new Option(translate("form.gameInterest.unsure"), "unsure"));
+    if ([...select.options].some((option) => option.value === currentValue)) select.value = currentValue;
+  });
+  syncGameInterestAvailability();
+}
+
+function syncGameInterestAvailability() {
+  const selects = [...document.querySelectorAll("[data-game-interest-select]")];
+  const selectedValues = new Set(selects.map((select) => select.value).filter((value) => value && value !== "unsure"));
+  selects.forEach((select) => {
+    [...select.options].forEach((option) => {
+      option.disabled = Boolean(option.value && option.value !== "unsure" && option.value !== select.value && selectedValues.has(option.value));
+    });
+  });
 }
 
 function gameImage(game) {
@@ -672,6 +685,11 @@ if (projectForm) {
   const eventStartDate = projectForm.elements.event_start_date;
   const eventEndDate = projectForm.elements.event_end_date;
   const gameInterest = projectForm.elements.game_interest;
+  const multipleGameChoices = [...projectForm.querySelectorAll('input[name="multiple_games"]')];
+  const additionalGames = document.querySelector("#additional-games");
+  const additionalGameList = document.querySelector("#additional-game-list");
+  const addGameButton = document.querySelector("#add-game-button");
+  const maximumGameSelections = 4;
 
   const eventRequiredFields = [projectForm.elements.event_type, eventStartDate];
   const gameRequiredFields = [projectForm.elements.project_type, projectForm.elements.experience_type];
@@ -731,6 +749,58 @@ if (projectForm) {
   syncEndDateMinimum();
   eventStartDate.addEventListener("change", syncEndDateMinimum);
 
+  function createAdditionalGameRow() {
+    if (projectForm.querySelectorAll("[data-game-interest-select]").length >= maximumGameSelections) return;
+
+    const row = document.createElement("div");
+    row.className = "additional-game-row";
+
+    const label = document.createElement("label");
+    const labelText = document.createElement("span");
+    labelText.dataset.i18n = "form.multiGame.additional";
+    labelText.textContent = translate("form.multiGame.additional");
+
+    const select = document.createElement("select");
+    select.name = "game_interest_additional";
+    select.required = true;
+    select.dataset.gameInterestSelect = "";
+    label.append(labelText, select);
+
+    const removeButton = document.createElement("button");
+    removeButton.className = "remove-game-button";
+    removeButton.type = "button";
+    removeButton.dataset.i18n = "form.multiGame.remove";
+    removeButton.textContent = translate("form.multiGame.remove");
+    removeButton.addEventListener("click", () => {
+      row.remove();
+      addGameButton.hidden = false;
+      syncGameInterestAvailability();
+    });
+
+    row.append(label, removeButton);
+    additionalGameList.append(row);
+    populateGameInterest();
+    addGameButton.hidden = projectForm.querySelectorAll("[data-game-interest-select]").length >= maximumGameSelections;
+    select.focus();
+  }
+
+  function toggleMultipleGames() {
+    const wantsMultipleGames = projectForm.elements.multiple_games.value === "yes";
+    additionalGames.hidden = !wantsMultipleGames;
+    if (wantsMultipleGames && !additionalGameList.children.length) createAdditionalGameRow();
+    if (!wantsMultipleGames) {
+      additionalGameList.replaceChildren();
+      addGameButton.hidden = false;
+      syncGameInterestAvailability();
+    }
+  }
+
+  multipleGameChoices.forEach((choice) => choice.addEventListener("change", toggleMultipleGames));
+  addGameButton.addEventListener("click", createAdditionalGameRow);
+  projectForm.addEventListener("change", (event) => {
+    if (event.target.matches("[data-game-interest-select]")) syncGameInterestAvailability();
+  });
+
   gameInterest.addEventListener("change", () => {
     const chosenGame = gamesData.find((game) => game.slug === gameInterest.value);
     if (!chosenGame) return;
@@ -753,7 +823,8 @@ if (projectForm) {
   });
   backToEventStep.addEventListener("click", () => showFormStep(1));
   openTechnicalStep.addEventListener("click", () => {
-    if (validateStep(gameRequiredFields, gameFormError)) showFormStep(3);
+    const additionalGameFields = [...additionalGameList.querySelectorAll("select")];
+    if (validateStep([...gameRequiredFields, ...additionalGameFields], gameFormError)) showFormStep(3);
   });
   backToGameStep.addEventListener("click", () => showFormStep(2));
 
@@ -791,11 +862,15 @@ if (projectForm) {
     contactFormError.hidden = true;
     const data = new FormData(projectForm);
     const controls = data.getAll("controls").map((value) => translate(`form.controls.${value}`)).join(", ") || translate("mail.undecided");
+    const selectedGames = [...projectForm.querySelectorAll("[data-game-interest-select]")]
+      .filter((field) => field.value)
+      .map(selectedText)
+      .join(", ") || translate("mail.undecided");
     const subject = `${translate("mail.subject")} — ${data.get("company") || data.get("full_name")}`;
     const body = [
       translate("mail.heading"), "", translate("mail.gameSection"),
       `${translate("mail.projectType")} : ${selectedText(projectForm.elements.project_type)}`,
-      `${translate("mail.gameInterest")} : ${selectedText(gameInterest)}`,
+      `${translate("mail.gameInterest")} : ${selectedGames}`,
       `${translate("mail.eventType")} : ${selectedText(projectForm.elements.event_type)}`,
       `${translate("mail.experienceType")} : ${selectedText(projectForm.elements.experience_type)}`,
       `${translate("mail.startDate")} : ${data.get("event_start_date") || translate("mail.undecided")}`,
