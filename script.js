@@ -315,67 +315,67 @@ const translations = {
 
 const gamesData = [
   {
-    slug: "defi-reflexe", image: "assets/games/defi-reflexe.png", imageEn: "assets/games/defi-reflexe-en.png", category: "arcade", experienceType: "arcade",
+    slug: "defi-reflexe", image: "assets/games/defi-reflexe.webp", imageEn: "assets/games/defi-reflexe-en.webp", category: "arcade", experienceType: "arcade",
     fr: { title: "Défi Réflexe", type: "Arcade · Réflexes", description: "Touchez rapidement les cibles portant le logo avant qu’elles quittent l’écran et évitez les leurres. Plus vous êtes rapide et précis, plus votre pointage augmente. Obtenez le meilleur score avant la fin du chronomètre!", tagline: "Simple à comprendre. Rapide à jouer. Entièrement personnalisable à votre marque." },
     en: { title: "Reflex Challenge", type: "Arcade · Reflexes", description: "Quickly tap the logo targets before they leave the screen while avoiding decoys. The faster and more accurate you are, the higher your score. Get the best result before time runs out!", tagline: "Easy to understand. Fast to play. Fully customizable to your brand." },
   },
   {
-    slug: "attrape-et-evite", image: "assets/games/attrape-et-evite.png", imageEn: "assets/games/attrape-et-evite-en.png", category: "arcade", experienceType: "arcade",
+    slug: "attrape-et-evite", image: "assets/games/attrape-et-evite.webp", imageEn: "assets/games/attrape-et-evite-en.webp", category: "arcade", experienceType: "arcade",
     fr: { title: "Attrape et évite", type: "Arcade · Adresse", description: "Pilotez votre vaisseau de gauche à droite pour récupérer les bons objets et éviter les obstacles. Chaque objet attrapé augmente votre pointage, mais attention aux dangers qui peuvent vous ralentir ou vous faire perdre des points.", tagline: "Simple à comprendre. Rapide à jouer. Entièrement personnalisable à votre marque." },
     en: { title: "Catch and Dodge", type: "Arcade · Skill", description: "Move your ship from side to side to collect the right objects and dodge obstacles. Every item adds to your score, but hazards can slow you down or cost you points.", tagline: "Easy to understand. Fast to play. Fully customizable to your brand." },
   },
   {
-    slug: "le-moment-parfait", image: "assets/games/le-moment-parfait.png", interactiveImage: "assets/games/le-moment-parfait-interactive.png", interactiveImageEn: "assets/games/le-moment-parfait-interactive-en.png", category: "arcade", experienceType: "arcade",
+    slug: "le-moment-parfait", image: "assets/games/le-moment-parfait.webp", interactiveImage: "assets/games/le-moment-parfait-interactive.webp", interactiveImageEn: "assets/games/le-moment-parfait-interactive-en.webp", category: "arcade", experienceType: "arcade",
     fr: { title: "Le moment parfait", type: "Arcade · Précision", description: "Arrêtez la jauge au bon moment pour placer l’indicateur exactement dans la zone gagnante. Une seule tentative : précision, concentration et réflexes seront essentiels pour réussir!", tagline: "Simple à comprendre. Rapide à jouer. Entièrement personnalisable à votre marque." },
     en: { title: "Perfect Timing", type: "Arcade · Precision", description: "Stop the gauge at exactly the right moment to land the indicator in the winning zone. You get one try, so precision, focus and reflexes are everything.", tagline: "Easy to understand. Fast to play. Fully customizable to your brand." },
   },
   {
-    slug: "tour-de-produits", image: "assets/games/tour-de-produits.png", imageEn: "assets/games/tour-de-produits-en.png", category: "products", experienceType: "product",
+    slug: "tour-de-produits", image: "assets/games/tour-de-produits.webp", imageEn: "assets/games/tour-de-produits-en.webp", category: "products", experienceType: "product",
     fr: { title: "Tour de produits", type: "Produits · Adresse", description: "Alignez et empilez les produits avec précision pour construire la tour la plus haute possible sans la faire tomber. Plus la tour grandit, plus le défi devient difficile!", tagline: "Simple à comprendre. Rapide à jouer. Entièrement personnalisable à votre marque." },
     en: { title: "Product Tower", type: "Products · Skill", description: "Carefully align and stack the products to build the tallest tower possible without knocking it over. The higher it gets, the harder the challenge becomes!", tagline: "Easy to understand. Fast to play. Fully customizable to your brand." },
   },
   {
-    slug: "tri-express", image: "assets/games/tri-express.png", imageEn: "assets/games/tri-express-en.png", category: "products", experienceType: "product",
+    slug: "tri-express", image: "assets/games/tri-express.webp", imageEn: "assets/games/tri-express-en.webp", category: "products", experienceType: "product",
     fr: { title: "Tri express", type: "Produits · Classement", description: "Glissez rapidement chaque élément dans la bonne catégorie avant qu’il ne soit trop tard. Une façon interactive et amusante de découvrir vos services, vos valeurs et les caractéristiques de votre marque!", tagline: "Simple à comprendre. Rapide à jouer. Entièrement personnalisable à votre marque." },
     en: { title: "Quick Sort", type: "Products · Sorting", description: "Quickly drag each item into the right category before time runs out. It is a playful, interactive way to discover your services, values and brand features.", tagline: "Easy to understand. Fast to play. Fully customizable to your brand." },
   },
   {
-    slug: "duel-de-rapidite", image: "assets/games/duel-de-rapidite.png", imageEn: "assets/games/duel-de-rapidite-en.png", category: "arcade", experienceType: "arcade",
+    slug: "duel-de-rapidite", image: "assets/games/duel-de-rapidite.webp", imageEn: "assets/games/duel-de-rapidite-en.webp", category: "arcade", experienceType: "arcade",
     fr: { title: "Duel de rapidité", type: "Arcade · Rapidité", description: "Deux joueurs s’affrontent en simultané. Dès que le signal apparaît, soyez le premier à appuyer sur votre bouton pour remporter le duel!", tagline: "Rapide. Intense. Entièrement personnalisable à votre marque." },
     en: { title: "Speed Duel", type: "Arcade · Speed", description: "Two players compete head to head. As soon as the signal appears, be the first to hit your button and win the duel!", tagline: "Fast. Intense. Fully customizable to your brand." },
   },
   {
-    slug: "tournez-la-roue", image: "assets/games/tournez-la-roue.png", imageEn: "assets/games/tournez-la-roue-en.png", category: "arcade", experienceType: "arcade",
+    slug: "tournez-la-roue", image: "assets/games/tournez-la-roue.webp", imageEn: "assets/games/tournez-la-roue-en.webp", category: "arcade", experienceType: "arcade",
     fr: { title: "Tournez la roue", type: "Arcade · Hasard", description: "Appuyez sur le bouton pour lancer la roue et découvrez le prix ou la surprise qui vous attend!", tagline: "Simple. Captivant. Entièrement personnalisable à votre marque." },
     en: { title: "Spin the Wheel", type: "Arcade · Chance", description: "Press the button to spin the wheel and reveal the prize or surprise waiting for you!", tagline: "Simple. Captivating. Fully customizable to your brand." },
   },
   {
-    slug: "tape-la-marmotte", image: "assets/games/tape-la-marmotte.png", imageEn: "assets/games/tape-la-marmotte-en.png", category: "arcade", experienceType: "arcade",
+    slug: "tape-la-marmotte", image: "assets/games/tape-la-marmotte.webp", imageEn: "assets/games/tape-la-marmotte-en.webp", category: "arcade", experienceType: "arcade",
     fr: { title: "Tape la marmotte", type: "Arcade · Réflexes", description: "Touchez rapidement la marmotte dès qu’elle sort de son trou. Chaque coup réussi augmente votre pointage, mais elle disparaît rapidement! Obtenez le meilleur score avant la fin du chronomètre.", tagline: "Rapide. Amusant. Entièrement personnalisable à votre marque." },
     en: { title: "Whack-a-Mole", type: "Arcade · Reflexes", description: "Whack the mole as soon as it pops out of its hole. Every successful hit adds to your score, but it disappears fast. Get the best score before time runs out.", tagline: "Fast. Fun. Fully customizable to your brand." },
   },
   {
-    slug: "defi-memoire", image: "assets/games/defi-memoire.png", imageEn: "assets/games/defi-memoire-en.png", category: "quiz", experienceType: "quiz",
+    slug: "defi-memoire", image: "assets/games/defi-memoire.webp", imageEn: "assets/games/defi-memoire-en.webp", category: "quiz", experienceType: "quiz",
     fr: { title: "Défi mémoire", type: "Quiz · Mémoire", description: "Retournez deux cartes à la fois et mémorisez leur emplacement pour retrouver toutes les paires. Complétez le jeu avec le moins de coups possible avant la fin du chronomètre!", tagline: "Simple. Amusant. Entièrement personnalisable à votre marque." },
     en: { title: "Memory Challenge", type: "Quiz · Memory", description: "Turn over two cards at a time and remember their locations to find every pair. Complete the game in as few moves as possible before time runs out!", tagline: "Simple. Fun. Fully customizable to your brand." },
   },
   {
-    slug: "le-grand-quiz", image: "assets/games/le-grand-quiz.png", imageEn: "assets/games/le-grand-quiz-en.png", category: "quiz", experienceType: "quiz",
+    slug: "le-grand-quiz", image: "assets/games/le-grand-quiz.webp", imageEn: "assets/games/le-grand-quiz-en.webp", category: "quiz", experienceType: "quiz",
     fr: { title: "Le Grand Quiz", type: "Quiz · Connaissances", description: "Répondez correctement aux questions avant la fin du chronomètre. Enchaînez les bonnes réponses, accumulez des points et tentez d’obtenir le meilleur résultat!", tagline: "Amusant. Dynamique. Entièrement personnalisable à votre marque." },
     en: { title: "The Big Quiz", type: "Quiz · Knowledge", description: "Answer the questions correctly before time runs out. Build a streak of right answers, collect points and aim for the top score!", tagline: "Fun. Dynamic. Fully customizable to your brand." },
   },
   {
-    slug: "cherche-et-compte", image: "assets/games/cherche-et-compte.png", imageEn: "assets/games/cherche-et-compte-en.png", category: "quiz", experienceType: "quiz",
+    slug: "cherche-et-compte", image: "assets/games/cherche-et-compte.webp", imageEn: "assets/games/cherche-et-compte-en.webp", category: "quiz", experienceType: "quiz",
     fr: { title: "Cherche et compte", type: "Quiz · Observation", description: "Repérez l’objet demandé parmi une foule d’éléments similaires, puis indiquez combien de fois il apparaît avant la fin du chronomètre. Soyez rapide, attentif et évitez les pièges visuels!", tagline: "Observez. Comptez. Répondez! Entièrement personnalisable à votre marque." },
     en: { title: "Find and Count", type: "Quiz · Observation", description: "Spot the requested object among a crowd of similar items, then say how many times it appears before time runs out. Stay sharp and avoid the visual traps!", tagline: "Observe. Count. Answer. Fully customizable to your brand." },
   },
   {
-    slug: "explorez-le-produit", image: "assets/games/explorez-le-produit.png", imageEn: "assets/games/explorez-le-produit-en.png", category: "products", experienceType: "product",
+    slug: "explorez-le-produit", image: "assets/games/explorez-le-produit.webp", imageEn: "assets/games/explorez-le-produit-en.webp", category: "products", experienceType: "product",
     fr: { title: "Explorez le produit", type: "Produits · Interactif", description: "Touchez les différents points interactifs pour découvrir les caractéristiques, les matériaux et les avantages du produit en pleine action. Une expérience immersive qui présente chaque détail de manière simple et dynamique.", tagline: "Interactif. Informatif. Entièrement personnalisable à votre marque." },
     en: { title: "Explore the Product", type: "Products · Interactive", description: "Tap the interactive points to discover the product’s features, materials and benefits in action. An immersive experience that presents every detail clearly and dynamically.", tagline: "Interactive. Informative. Fully customizable to your brand." },
   },
   {
-    slug: "parcours-interactif", image: "assets/games/parcours-interactif.png", imageEn: "assets/games/parcours-interactif-en.png", category: "content", experienceType: "content",
+    slug: "parcours-interactif", image: "assets/games/parcours-interactif.webp", imageEn: "assets/games/parcours-interactif-en.webp", category: "content", experienceType: "content",
     fr: { title: "Parcours interactif", type: "Contenu · Découverte", description: "Transformez une présentation traditionnelle en expérience tactile. Le visiteur explore librement l’histoire de l’entreprise, ses solutions, ses réalisations et ses vidéos, puis accède directement à un formulaire de contact.", tagline: "Intuitif. Professionnel. Entièrement personnalisable à votre marque." },
     en: { title: "Interactive Journey", type: "Content · Discovery", description: "Turn a traditional presentation into a touchscreen experience. Visitors freely explore the company story, solutions, work and videos, then access a contact form directly.", tagline: "Intuitive. Professional. Fully customizable to your brand." },
   },
