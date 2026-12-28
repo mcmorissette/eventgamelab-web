@@ -743,6 +743,17 @@ if (projectForm) {
   syncEndDateMinimum();
   eventStartDate.addEventListener("change", syncEndDateMinimum);
 
+  [eventStartDate, eventEndDate].forEach((dateInput) => {
+    dateInput.addEventListener("click", () => {
+      if (typeof dateInput.showPicker !== "function") return;
+      try {
+        dateInput.showPicker();
+      } catch {
+        // The browser refused to open the picker: the field stays usable by keyboard.
+      }
+    });
+  });
+
   function createAdditionalGameRow() {
     if (projectForm.querySelectorAll("[data-game-interest-select]").length >= maximumGameSelections) return;
 

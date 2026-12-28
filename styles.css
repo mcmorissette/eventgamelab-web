@@ -284,7 +284,7 @@ h1 em, h2 em { color: var(--red); font-style: normal; }
 .project-form textarea:-webkit-autofill:hover { -webkit-text-fill-color: white; caret-color: white; -webkit-box-shadow: 0 0 0 1000px #121212 inset; box-shadow: 0 0 0 1000px #121212 inset; }
 .project-form input:-webkit-autofill:focus,
 .project-form textarea:-webkit-autofill:focus { border-color: var(--red); -webkit-text-fill-color: white; caret-color: white; -webkit-box-shadow: 0 0 0 1000px #121212 inset, 0 0 0 1px var(--red); box-shadow: 0 0 0 1000px #121212 inset, 0 0 0 1px var(--red); }
-.project-form input[type="date"] { color-scheme: dark; }
+.project-form input[type="date"] { color-scheme: dark; cursor: pointer; }
 .project-form textarea { resize: vertical; min-height: 130px; }
 .project-form .form-details-field textarea { min-height: 105px; }
 .project-form > label { margin-top: 1.2rem; }
