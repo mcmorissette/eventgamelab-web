@@ -91,7 +91,7 @@ const translations = {
       details: { label: "Parlez-nous du jeu ou de l’expérience souhaitée", placeholder: "Objectif, public, message, idée de jeu ou contraintes particulières…" },
       continue: "Continuer", next: "Suivant", stepOneError: "Choisissez un type d’événement et une date de début.", stepTwoError: "Veuillez remplir tous les champs obligatoires pour continuer.", stepThreeError: "Veuillez remplir les champs obligatoires avant de continuer.", projectError: "Veuillez remplir les champs obligatoires avant de continuer.", close: "Fermer",
       contactTitle: "Étape 3 sur 3 · Vos coordonnées", contactHeading: "À qui devons-nous répondre?", contactIntro: "Laissez-nous vos coordonnées pour que nous puissions vous répondre avec une première orientation.", firstName: "Prénom", lastName: "Nom", company: "Entreprise", email: "Courriel", phone: "Téléphone", optional: "Facultatif",
-      back: "Retour", prepareEmail: "Préparer le courriel", contactError: "Veuillez indiquer votre prénom, votre nom, votre entreprise, votre téléphone et une adresse courriel valide.",
+      back: "Retour", prepareEmail: "Préparer le courriel", send: "Envoyer la demande", sending: "Envoi en cours…", sendError: "L’envoi n’a pas fonctionné. Réessayez, ou envoyez-nous votre demande par courriel :", sentHeading: "Merci, votre demande est envoyée.", sentIntro: "Nous vous répondrons par courriel avec une première orientation.", contactError: "Veuillez indiquer votre prénom, votre nom, votre entreprise, votre téléphone et une adresse courriel valide.",
     },
     footer: { tagline: "Jeux et expériences interactives<br>pour événements et marques.", location: "Montréal, Québec, Canada", specialty: "Expériences interactives sur mesure<br>pour événements et activations de marque.", copyright: "© 2026 Elantive Inc. All rights reserved." },
     games: {
@@ -247,7 +247,7 @@ const translations = {
       details: { label: "Tell us about the game or experience you have in mind", placeholder: "Goals, audience, message, game idea or specific requirements…" },
       continue: "Continue", next: "Next", stepOneError: "Choose an event type and a start date.", stepTwoError: "Please fill in all required fields to continue.", stepThreeError: "Please complete the required fields before continuing.", projectError: "Please complete the required fields before continuing.", close: "Close",
       contactTitle: "Step 3 of 3 · Your contact information", contactHeading: "Who should we reply to?", contactIntro: "Share your contact details so we can reply with an initial recommendation.", firstName: "First name", lastName: "Last name", company: "Company", email: "Email", phone: "Phone", optional: "Optional",
-      back: "Back", prepareEmail: "Prepare email", contactError: "Please enter your first name, last name, company, phone number and a valid email address.",
+      back: "Back", prepareEmail: "Prepare email", send: "Send request", sending: "Sending…", sendError: "Your request could not be sent. Try again, or send it to us by email:", sentHeading: "Thank you, your request has been sent.", sentIntro: "We’ll reply by email with an initial recommendation.", contactError: "Please enter your first name, last name, company, phone number and a valid email address.",
     },
     footer: { tagline: "Games and interactive experiences<br>for events and brands.", location: "Montreal, Quebec, Canada", specialty: "Custom interactive experiences<br>for events and brand activations.", copyright: "© 2026 Elantive Inc. All rights reserved." },
     games: {
@@ -678,6 +678,9 @@ if (projectForm) {
   const eventFormError = document.querySelector("#event-form-error");
   const gameFormError = document.querySelector("#game-form-error");
   const contactFormError = document.querySelector("#contact-form-error");
+  const sendFormError = document.querySelector("#send-form-error");
+  const sendByEmail = document.querySelector("#send-by-email");
+  const submitButton = projectForm.querySelector(".form-submit");
   const eventStartDate = projectForm.elements.event_start_date;
   const eventEndDate = projectForm.elements.event_end_date;
   const gameInterest = projectForm.elements.game_interest;
@@ -691,7 +694,7 @@ if (projectForm) {
   const contactRequiredFields = [projectForm.elements.first_name, projectForm.elements.last_name, projectForm.elements.company, projectForm.elements.email, projectForm.elements.phone];
 
   function updateProgress(stepNumber) {
-    progress.setAttribute("aria-valuenow", String(stepNumber));
+    progress.setAttribute("aria-valuenow", String(Math.min(stepNumber, progressSteps.length)));
     progressSteps.forEach((item) => {
       const itemStep = Number(item.dataset.progressStep);
       item.classList.toggle("is-active", itemStep === stepNumber);
@@ -846,6 +849,7 @@ if (projectForm) {
 
   backToProject.addEventListener("click", () => {
     contactFormError.hidden = true;
+    sendFormError.hidden = true;
     showFormStep(2);
   });
 
@@ -858,8 +862,17 @@ if (projectForm) {
     return projectType ? translate(`form.projectType.${projectType}`) : translate("mail.undecided");
   }
 
-  projectForm.addEventListener("submit", (event) => {
+  function setSending(isSending) {
+    const label = submitButton.querySelector("span");
+    const key = isSending ? "form.sending" : "form.send";
+    submitButton.disabled = isSending;
+    label.dataset.i18n = key;
+    label.textContent = translate(key);
+  }
+
+  projectForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (submitButton.disabled) return;
     const invalidField = firstInvalid(contactRequiredFields);
     if (invalidField) {
       contactFormError.hidden = false;
@@ -869,6 +882,7 @@ if (projectForm) {
     }
 
     contactFormError.hidden = true;
+    sendFormError.hidden = true;
     const data = new FormData(projectForm);
     const selectedGames = [...projectForm.querySelectorAll("[data-game-interest-select]")]
       .filter((field) => gamesData.some((game) => game.slug === field.value))
@@ -893,6 +907,20 @@ if (projectForm) {
       `${translate("mail.phone")} : ${data.get("phone")}`,
     ].join("\n");
 
-    window.location.href = `mailto:mc@keywrd.ca?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setSending(true);
+    try {
+      const response = await fetch("/api/quote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: data.get("email"), subject, message: body, website: data.get("website") }),
+      });
+      if (!response.ok) throw new Error(`Quote request failed: ${response.status}`);
+      showFormStep(4);
+    } catch {
+      sendByEmail.href = `mailto:mc@keywrd.ca?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      sendFormError.hidden = false;
+    } finally {
+      setSending(false);
+    }
   });
 }

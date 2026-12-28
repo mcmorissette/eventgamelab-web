@@ -37,7 +37,7 @@
       ]
     }
   </script>
-  <link rel="stylesheet" href="styles.css?v=108">
+  <link rel="stylesheet" href="styles.css?v=109">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="accessibility.skip">Aller au contenu</a>
@@ -392,9 +392,16 @@
               </div>
               <div class="form-step-actions">
                 <button class="form-back" id="back-to-project" type="button">← <span data-i18n="form.back">Retour</span></button>
-                <button class="form-submit" type="submit"><span data-i18n="form.prepareEmail">Préparer le courriel</span> <span aria-hidden="true">↗</span></button>
+                <button class="form-submit" type="submit"><span data-i18n="form.send">Envoyer la demande</span> <span aria-hidden="true">→</span></button>
               </div>
               <p class="form-error" id="contact-form-error" role="alert" hidden data-i18n="form.contactError">Veuillez indiquer votre prénom, votre nom, votre entreprise, votre téléphone et une adresse courriel valide.</p>
+              <p class="form-error" id="send-form-error" role="alert" hidden><span data-i18n="form.sendError">L’envoi n’a pas fonctionné. Réessayez, ou envoyez-nous votre demande par courriel :</span> <a id="send-by-email" href="#contact" data-i18n="form.prepareEmail">Préparer le courriel</a></p>
+              <div class="form-website-field" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+            </section>
+
+            <section class="form-step" data-form-step="4" aria-labelledby="sent-step-title" hidden>
+              <h3 id="sent-step-title" tabindex="-1" data-i18n="form.sentHeading">Merci, votre demande est envoyée.</h3>
+              <p class="form-step-intro" data-i18n="form.sentIntro">Nous vous répondrons par courriel avec une première orientation.</p>
             </section>
           </div>
         </form>
@@ -426,6 +433,6 @@
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </div>
   </footer>
-  <script src="script.js?v=106"></script>
+  <script src="script.js?v=107"></script>
 </body>
 </html>
