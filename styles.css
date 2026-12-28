@@ -273,7 +273,7 @@ h1 em, h2 em { color: var(--red); font-style: normal; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
 .compact-options-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
 .date-range { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
-.project-form label { display: grid; gap: .55rem; color: #ddd; text-transform: uppercase; letter-spacing: .09em; font-size: .68rem; font-weight: 800; }
+.project-form label { display: grid; align-content: start; gap: .55rem; color: #ddd; text-transform: uppercase; letter-spacing: .09em; font-size: .68rem; font-weight: 800; }
 .project-form label small { color: #8b8b8b; font-size: .9em; }
 .project-form input, .project-form select, .project-form textarea { width: 100%; border: 1px solid #424242; border-radius: 0; padding: .95rem 1rem; background: #121212; color: white; font: inherit; font-size: .95rem; text-transform: none; letter-spacing: 0; outline: none; }
 .project-form select { appearance: none; -webkit-appearance: none; padding-right: 56px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1L5 5L9 1' fill='none' stroke='%23fff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-position: right 21px center; background-repeat: no-repeat; background-size: 10px 6px; cursor: pointer; text-overflow: ellipsis; }
@@ -319,7 +319,6 @@ h1 em, h2 em { color: var(--red); font-style: normal; }
 .form-next, .form-submit { display: inline-flex; align-items: center; justify-content: center; gap: 2rem; min-height: 54px; padding: .9rem 1.4rem; background: var(--red); color: white; }
 .form-next { margin-top: 1.5rem; }
 .form-back { padding: .9rem 0; background: transparent; color: var(--black); }
-.form-error { margin: 1rem 0 0; color: #ff8e96; font-size: .82rem; font-weight: 700; }
 
 .site-footer { background: #030303; color: white; border-top: 1px solid #292929; }
 .footer-main { display: grid; grid-template-columns: minmax(250px, 1.15fr) minmax(320px, 1fr) minmax(250px, .85fr); align-items: center; gap: clamp(3rem, 7vw, 8rem); padding: 2.25rem clamp(1.2rem, 7vw, 7rem); }
@@ -630,4 +629,40 @@ a:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
 }
 @media (max-width: 650px) {
   .about-feature-copy h2 { font-size: min(9.5vw, 3.4rem); }
+}
+
+/* Formulaire : message sous le champ à corriger, apparition des étapes, boutons et ordre sur téléphone */
+.language-pending body { visibility: hidden; }
+.project-form .field-error { color: #ff8e96; font-size: .82rem; font-weight: 700; line-height: 1.4; letter-spacing: 0; text-transform: none; }
+.project-form [aria-invalid="true"] { border-color: #ff8e96; }
+.game-choice-row:has(.field-error), .additional-game-row:has(.field-error) { align-items: start; }
+.form-step.awaits-entrance { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .form-step.is-active:not(.awaits-entrance) { animation: form-step-rise .35s ease; }
+}
+@keyframes form-step-rise { from { opacity: 0; transform: translateY(15px); } }
+
+@media (min-width: 651px) {
+  .additional-game-row:has(.field-error) .remove-game-button { margin-top: 1.75rem; }
+}
+@media (max-width: 680px) {
+  .about-cta .inquiry-heading { gap: 1.5rem; }
+  .about-cta .inquiry-heading .section-kicker { margin-bottom: -.5rem; }
+  .about-cta .project-form { margin-top: 2rem; padding-top: 0; border-top: 0; }
+  .form-step-actions:has(.form-next) { flex-direction: row; align-items: center; }
+  .form-step-actions .form-next { flex: 0 0 160px; width: 160px; padding-inline: .8rem; gap: .75rem; white-space: nowrap; }
+  .form-step-actions:has(.form-next) .form-back { width: auto; white-space: nowrap; }
+}
+@media (max-width: 360px) {
+  .about-cta { padding-inline: .6rem; }
+  .form-wizard { padding-inline: .8rem; }
+  .form-step-actions { gap: .4rem; }
+}
+
+/* Petits téléphones : les titres longs débordaient à droite */
+@media (max-width: 420px) {
+  .service-grid h3 { font-size: min(2.2rem, 6.8vw); }
+  .experience-types-intro { grid-template-columns: minmax(0, 1fr); }
+  .experience-types-intro h3 { font-size: min(2.8rem, 11.5vw); }
+  .about-feature-copy h2 { font-size: 8.1vw; }
 }

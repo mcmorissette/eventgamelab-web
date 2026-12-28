@@ -89,9 +89,15 @@ const translations = {
       equipmentAvailable: { label: "Équipement déjà disponible?", screen: "Écran ou téléviseur", kiosk: "Borne tactile", none: "Aucun équipement pour le moment", unsure: "À déterminer" },
       interactionMethod: { label: "Méthode d’interaction", existing: "Installation existante / Aucun contrôle particulier", touch: "Écran tactile", buttons: "Boutons", joystick: "Joystick", unsure: "À déterminer" },
       details: { label: "Parlez-nous du jeu ou de l’expérience souhaitée", placeholder: "Objectif, public, message, idée de jeu ou contraintes particulières…" },
-      continue: "Continuer", next: "Suivant", stepOneError: "Choisissez un type d’événement et une date de début.", stepTwoError: "Veuillez remplir tous les champs obligatoires pour continuer.", stepThreeError: "Veuillez remplir les champs obligatoires avant de continuer.", projectError: "Veuillez remplir les champs obligatoires avant de continuer.", close: "Fermer",
+      continue: "Continuer", next: "Suivant", stepThreeError: "Veuillez remplir les champs obligatoires avant de continuer.", projectError: "Veuillez remplir les champs obligatoires avant de continuer.", close: "Fermer",
       contactTitle: "Étape 3 sur 3 · Vos coordonnées", contactHeading: "À qui devons-nous répondre?", contactIntro: "Laissez-nous vos coordonnées pour que nous puissions vous répondre avec une première orientation.", firstName: "Prénom", lastName: "Nom", company: "Entreprise", email: "Courriel", phone: "Téléphone", optional: "Facultatif",
-      back: "Retour", prepareEmail: "Préparer le courriel", contactError: "Veuillez indiquer votre prénom, votre nom, votre entreprise, votre téléphone et une adresse courriel valide.",
+      errors: {
+        select: "Choisissez une option.", required: "Remplissez ce champ.",
+        startDate: "Choisissez une date de début.", incompleteDate: "Entrez une date complète.", pastDate: "Choisissez une date à partir d’aujourd’hui.",
+        endBeforeStart: "La date de fin ne peut pas être avant la date de début.",
+        phone: "Entrez un numéro de téléphone avec l’indicatif régional, comme 514 555-0123.", email: "Entrez une adresse courriel complète, comme marie@gmail.com.",
+      },
+      back: "Retour", prepareEmail: "Préparer le courriel",
     },
     footer: { tagline: "Jeux et expériences interactives<br>pour événements et marques.", location: "Montréal, Québec, Canada", specialty: "Expériences interactives sur mesure<br>pour événements et activations de marque.", copyright: "© 2026 Elantive Inc. All rights reserved." },
     games: {
@@ -245,9 +251,15 @@ const translations = {
       equipmentAvailable: { label: "Equipment already available?", screen: "Screen or TV", kiosk: "Touchscreen kiosk", none: "No equipment yet", unsure: "To be determined" },
       interactionMethod: { label: "Interaction method", existing: "Existing setup / No special control", touch: "Touchscreen", buttons: "Buttons", joystick: "Joystick", unsure: "To be determined" },
       details: { label: "Tell us about the game or experience you have in mind", placeholder: "Goals, audience, message, game idea or specific requirements…" },
-      continue: "Continue", next: "Next", stepOneError: "Choose an event type and a start date.", stepTwoError: "Please fill in all required fields to continue.", stepThreeError: "Please complete the required fields before continuing.", projectError: "Please complete the required fields before continuing.", close: "Close",
+      continue: "Continue", next: "Next", stepThreeError: "Please complete the required fields before continuing.", projectError: "Please complete the required fields before continuing.", close: "Close",
       contactTitle: "Step 3 of 3 · Your contact information", contactHeading: "Who should we reply to?", contactIntro: "Share your contact details so we can reply with an initial recommendation.", firstName: "First name", lastName: "Last name", company: "Company", email: "Email", phone: "Phone", optional: "Optional",
-      back: "Back", prepareEmail: "Prepare email", contactError: "Please enter your first name, last name, company, phone number and a valid email address.",
+      errors: {
+        select: "Choose an option.", required: "Fill in this field.",
+        startDate: "Choose a start date.", incompleteDate: "Enter a complete date.", pastDate: "Choose a date from today onward.",
+        endBeforeStart: "The end date cannot be before the start date.",
+        phone: "Enter a phone number with the area code, such as 514 555-0123.", email: "Enter a complete email address, such as marie@gmail.com.",
+      },
+      back: "Back", prepareEmail: "Prepare email",
     },
     footer: { tagline: "Games and interactive experiences<br>for events and brands.", location: "Montreal, Quebec, Canada", specialty: "Custom interactive experiences<br>for events and brand activations.", copyright: "© 2026 Elantive Inc. All rights reserved." },
     games: {
@@ -591,6 +603,7 @@ document.querySelectorAll("[data-language]").forEach((button) => {
 });
 
 applyLanguage(getStoredLanguage() || "fr");
+document.documentElement.classList.remove("language-pending");
 
 const miniGame = document.querySelector("#mini-game");
 if (miniGame) {
@@ -675,9 +688,8 @@ if (projectForm) {
   const backToEventStep = document.querySelector("#back-to-event-step");
   const openContactStep = document.querySelector("#open-contact-step");
   const backToProject = document.querySelector("#back-to-project");
-  const eventFormError = document.querySelector("#event-form-error");
-  const gameFormError = document.querySelector("#game-form-error");
-  const contactFormError = document.querySelector("#contact-form-error");
+  const contactSection = document.querySelector("#contact");
+  const formCard = projectForm.querySelector(".form-wizard");
   const eventStartDate = projectForm.elements.event_start_date;
   const eventEndDate = projectForm.elements.event_end_date;
   const gameInterest = projectForm.elements.game_interest;
@@ -686,9 +698,12 @@ if (projectForm) {
   const additionalGameList = document.querySelector("#additional-game-list");
   const addGameButton = document.querySelector("#add-game-button");
   const maximumGameSelections = 4;
+  // Space kept above a step that is too tall to be centered.
+  const stepTopGap = 28;
+  let currentStep = 1;
 
-  const eventRequiredFields = [projectForm.elements.event_type, eventStartDate];
-  const contactRequiredFields = [projectForm.elements.first_name, projectForm.elements.last_name, projectForm.elements.company, projectForm.elements.email, projectForm.elements.phone];
+  const eventFields = [projectForm.elements.event_type, eventStartDate, eventEndDate];
+  const contactFields = ["first_name", "last_name", "phone", "email", "company"].map((name) => projectForm.elements[name]);
 
   function updateProgress(stepNumber) {
     progress.setAttribute("aria-valuenow", String(stepNumber));
@@ -699,31 +714,98 @@ if (projectForm) {
     });
   }
 
-  function showFormStep(stepNumber, focusHeading = true) {
+  // The page scrolls smoothly by default, but a new step must appear in place at once.
+  function scrollInstantly(top) {
+    const root = document.documentElement;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, top);
+    root.style.scrollBehavior = "";
+  }
+
+  function contactTop() {
+    // Rounded up, so that no line of the white section above stays visible.
+    return Math.ceil(window.scrollY + contactSection.getBoundingClientRect().top);
+  }
+
+  // Centers the form in the window, or starts at its top when it is too tall to fit.
+  function showFormInView() {
+    const { top, height } = formCard.getBoundingClientRect();
+    const space = Math.max(stepTopGap, (window.innerHeight - height) / 2);
+    scrollInstantly(Math.max(contactTop(), Math.round(window.scrollY + top - space)));
+  }
+
+  function showFormStep(stepNumber) {
+    clearFieldError();
+    currentStep = stepNumber;
     formSteps.forEach((step) => {
       const isCurrent = Number(step.dataset.formStep) === stepNumber;
       step.hidden = !isCurrent;
       step.classList.toggle("is-active", isCurrent);
-      if (isCurrent && focusHeading) step.querySelector("h3")?.focus();
+      if (isCurrent) step.querySelector("h3")?.focus({ preventScroll: true });
     });
     updateProgress(stepNumber);
+    showFormInView();
   }
 
-  function firstInvalid(fields) {
-    return fields.find((field) => !field.checkValidity());
+  // One @, no spaces, and a domain with an ending of at least two characters (same rule as SimFX).
+  function isValidEmail(value) {
+    return value.length <= 254 && /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/.test(value);
   }
 
-  function validateStep(fields, errorElement) {
-    const invalidField = firstInvalid(fields);
-    if (!invalidField) {
-      errorElement.hidden = true;
-      return true;
+  // 10 to 15 digits with the usual separators, then an optional extension (same rule as SimFX).
+  function isValidPhone(value) {
+    const number = value.trim().replace(/[\s,;]*(?:extension|poste|ext\.?|x|#)\s*\d{1,6}$/i, "");
+    if (!/^\+?[\d\s().\-‐‑–/]+$/.test(number)) return false;
+    const digits = number.replace(/\D/g, "").length;
+    return digits >= 10 && digits <= 15;
+  }
+
+  // Our own messages, because the browser's follow its language and not the site's.
+  function fieldErrorKey(field) {
+    if (field.validity.badInput) return "incompleteDate";
+    if (field.required && !field.value.trim()) {
+      if (field === eventStartDate) return "startDate";
+      return field instanceof HTMLSelectElement ? "select" : "required";
     }
-    errorElement.hidden = false;
-    invalidField.reportValidity();
-    invalidField.focus();
+    if (field.validity.rangeUnderflow) return field === eventEndDate && eventEndDate.min > today ? "endBeforeStart" : "pastDate";
+    if (field.name === "email" && !isValidEmail(field.value.trim())) return "email";
+    if (field.name === "phone" && !isValidPhone(field.value)) return "phone";
+    return field.validity.valid ? "" : "required";
+  }
+
+  function clearFieldError() {
+    projectForm.querySelector(".field-error")?.remove();
+    const field = projectForm.querySelector('[aria-invalid="true"]');
+    field?.removeAttribute("aria-invalid");
+    field?.removeAttribute("aria-describedby");
+  }
+
+  // Fields are given in reading order: only the first one to correct shows a message.
+  function validateFields(fields) {
+    clearFieldError();
+    const field = fields.find(fieldErrorKey);
+    if (!field) return true;
+    const key = `form.errors.${fieldErrorKey(field)}`;
+    const message = document.createElement("small");
+    message.className = "field-error";
+    message.id = "field-error";
+    message.setAttribute("role", "alert");
+    message.dataset.i18n = key;
+    message.textContent = translate(key);
+    field.closest("label").append(message);
+    field.setAttribute("aria-invalid", "true");
+    field.setAttribute("aria-describedby", message.id);
+    field.focus({ preventScroll: true });
+    const { top, bottom } = field.closest("label").getBoundingClientRect();
+    if (top < 0 || bottom > window.innerHeight) field.closest("label").scrollIntoView({ block: "center" });
     return false;
   }
+
+  function clearEditedFieldError(event) {
+    if (event.target.getAttribute("aria-invalid") === "true") clearFieldError();
+  }
+  projectForm.addEventListener("input", clearEditedFieldError);
+  projectForm.addEventListener("change", clearEditedFieldError);
 
   function localDateValue(date) {
     const year = date.getFullYear();
@@ -827,27 +909,26 @@ if (projectForm) {
   }
   syncPrimaryGameSelection();
 
-  openGameStep.addEventListener("click", () => {
-    if (validateStep(eventRequiredFields, eventFormError)) showFormStep(2);
-  });
-  backToEventStep.addEventListener("click", () => showFormStep(1));
-  openContactStep.addEventListener("click", () => {
-    const additionalGameFields = [...additionalGameList.querySelectorAll("select")];
+  function continueToGameStep() {
+    if (validateFields(eventFields)) showFormStep(2);
+  }
+
+  function continueToContactStep() {
     const fieldsInVisualOrder = [
       gameInterest,
-      ...additionalGameFields,
+      ...additionalGameList.querySelectorAll("select"),
       projectForm.elements.participant_count,
       projectForm.elements.screen_format,
       projectForm.elements.equipment_available,
       projectForm.elements.interaction_method,
     ];
-    if (validateStep(fieldsInVisualOrder, gameFormError)) showFormStep(3);
-  });
+    if (validateFields(fieldsInVisualOrder)) showFormStep(3);
+  }
 
-  backToProject.addEventListener("click", () => {
-    contactFormError.hidden = true;
-    showFormStep(2);
-  });
+  openGameStep.addEventListener("click", continueToGameStep);
+  backToEventStep.addEventListener("click", () => showFormStep(1));
+  openContactStep.addEventListener("click", continueToContactStep);
+  backToProject.addEventListener("click", () => showFormStep(2));
 
   function selectedText(field) {
     return field.value ? field.selectedOptions[0]?.textContent.trim() : translate("mail.undecided");
@@ -860,15 +941,11 @@ if (projectForm) {
 
   projectForm.addEventListener("submit", (event) => {
     event.preventDefault();
-    const invalidField = firstInvalid(contactRequiredFields);
-    if (invalidField) {
-      contactFormError.hidden = false;
-      invalidField.reportValidity();
-      invalidField.focus();
-      return;
-    }
+    // The Enter key submits the form from any step.
+    if (currentStep === 1) return continueToGameStep();
+    if (currentStep === 2) return continueToContactStep();
+    if (!validateFields(contactFields)) return;
 
-    contactFormError.hidden = true;
     const data = new FormData(projectForm);
     const selectedGames = [...projectForm.querySelectorAll("[data-game-interest-select]")]
       .filter((field) => gamesData.some((game) => game.slug === field.value))
@@ -894,5 +971,36 @@ if (projectForm) {
     ].join("\n");
 
     window.location.href = `mailto:mc@keywrd.ca?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+
+  // The first step fades in once it can be seen.
+  if ("IntersectionObserver" in window) {
+    const firstStep = formSteps[0];
+    firstStep.classList.add("awaits-entrance");
+    const entranceObserver = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      firstStep.classList.remove("awaits-entrance");
+      entranceObserver.disconnect();
+    }, { rootMargin: "0px 0px -15% 0px" });
+    entranceObserver.observe(firstStep);
+  }
+
+  // Opening or refreshing the page on the form starts exactly at the top of its section.
+  // Elsewhere on the page, the browser keeps restoring the visitor's position.
+  const isReturning = ["reload", "back_forward"].includes(performance.getEntriesByType("navigation")[0]?.type);
+  if (isReturning ? history.scrollRestoration === "manual" : window.location.hash === "#contact") {
+    let hasMoved = false;
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach((type) => window.addEventListener(type, () => { hasMoved = true; }, { once: true, passive: true }));
+    const showContact = () => { if (!hasMoved) scrollInstantly(contactTop()); };
+    showContact();
+    window.addEventListener("load", () => {
+      showContact();
+      requestAnimationFrame(showContact);
+    });
+  }
+  window.addEventListener("pagehide", () => {
+    const { top, bottom } = contactSection.getBoundingClientRect();
+    const middle = window.innerHeight / 2;
+    history.scrollRestoration = top < middle && bottom > middle ? "manual" : "auto";
   });
 }
