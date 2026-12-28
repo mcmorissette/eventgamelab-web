@@ -89,9 +89,9 @@ const translations = {
       equipmentAvailable: { label: "Équipement déjà disponible?", screen: "Écran ou téléviseur", kiosk: "Borne tactile", none: "Aucun équipement pour le moment", unsure: "À déterminer" },
       interactionMethod: { label: "Méthode d’interaction", existing: "Installation existante / Aucun contrôle particulier", touch: "Écran tactile", buttons: "Boutons", joystick: "Joystick", unsure: "À déterminer" },
       details: { label: "Parlez-nous du jeu ou de l’expérience souhaitée", placeholder: "Objectif, public, message, idée de jeu ou contraintes particulières…" },
-      continue: "Continuer", next: "Suivant", stepOneError: "Choisissez un type d’événement et une date de début.", stepTwoError: "Veuillez remplir tous les champs obligatoires pour continuer.", stepThreeError: "Veuillez remplir les champs obligatoires avant de continuer.", projectError: "Veuillez remplir les champs obligatoires avant de continuer.", close: "Fermer",
+      continue: "Continuer", next: "Suivant", stepThreeError: "Veuillez remplir les champs obligatoires avant de continuer.", projectError: "Veuillez remplir les champs obligatoires avant de continuer.", close: "Fermer",
       contactTitle: "Étape 3 sur 3 · Vos coordonnées", contactHeading: "À qui devons-nous répondre?", contactIntro: "Laissez-nous vos coordonnées pour que nous puissions vous répondre avec une première orientation.", firstName: "Prénom", lastName: "Nom", company: "Entreprise", email: "Courriel", phone: "Téléphone", optional: "Facultatif",
-      back: "Retour", prepareEmail: "Préparer le courriel", contactError: "Veuillez indiquer votre prénom, votre nom, votre entreprise, votre téléphone et une adresse courriel valide.",
+      back: "Retour", prepareEmail: "Préparer le courriel",
     },
     footer: { tagline: "Jeux et expériences interactives<br>pour événements et marques.", location: "Montréal, Québec, Canada", specialty: "Expériences interactives sur mesure<br>pour événements et activations de marque.", copyright: "© 2026 Elantive Inc. All rights reserved." },
     games: {
@@ -245,9 +245,9 @@ const translations = {
       equipmentAvailable: { label: "Equipment already available?", screen: "Screen or TV", kiosk: "Touchscreen kiosk", none: "No equipment yet", unsure: "To be determined" },
       interactionMethod: { label: "Interaction method", existing: "Existing setup / No special control", touch: "Touchscreen", buttons: "Buttons", joystick: "Joystick", unsure: "To be determined" },
       details: { label: "Tell us about the game or experience you have in mind", placeholder: "Goals, audience, message, game idea or specific requirements…" },
-      continue: "Continue", next: "Next", stepOneError: "Choose an event type and a start date.", stepTwoError: "Please fill in all required fields to continue.", stepThreeError: "Please complete the required fields before continuing.", projectError: "Please complete the required fields before continuing.", close: "Close",
+      continue: "Continue", next: "Next", stepThreeError: "Please complete the required fields before continuing.", projectError: "Please complete the required fields before continuing.", close: "Close",
       contactTitle: "Step 3 of 3 · Your contact information", contactHeading: "Who should we reply to?", contactIntro: "Share your contact details so we can reply with an initial recommendation.", firstName: "First name", lastName: "Last name", company: "Company", email: "Email", phone: "Phone", optional: "Optional",
-      back: "Back", prepareEmail: "Prepare email", contactError: "Please enter your first name, last name, company, phone number and a valid email address.",
+      back: "Back", prepareEmail: "Prepare email",
     },
     footer: { tagline: "Games and interactive experiences<br>for events and brands.", location: "Montreal, Quebec, Canada", specialty: "Custom interactive experiences<br>for events and brand activations.", copyright: "© 2026 Elantive Inc. All rights reserved." },
     games: {
@@ -675,9 +675,6 @@ if (projectForm) {
   const backToEventStep = document.querySelector("#back-to-event-step");
   const openContactStep = document.querySelector("#open-contact-step");
   const backToProject = document.querySelector("#back-to-project");
-  const eventFormError = document.querySelector("#event-form-error");
-  const gameFormError = document.querySelector("#game-form-error");
-  const contactFormError = document.querySelector("#contact-form-error");
   const eventStartDate = projectForm.elements.event_start_date;
   const eventEndDate = projectForm.elements.event_end_date;
   const gameInterest = projectForm.elements.game_interest;
@@ -713,13 +710,9 @@ if (projectForm) {
     return fields.find((field) => !field.checkValidity());
   }
 
-  function validateStep(fields, errorElement) {
+  function validateStep(fields) {
     const invalidField = firstInvalid(fields);
-    if (!invalidField) {
-      errorElement.hidden = true;
-      return true;
-    }
-    errorElement.hidden = false;
+    if (!invalidField) return true;
     invalidField.reportValidity();
     invalidField.focus();
     return false;
@@ -828,7 +821,7 @@ if (projectForm) {
   syncPrimaryGameSelection();
 
   openGameStep.addEventListener("click", () => {
-    if (validateStep(eventRequiredFields, eventFormError)) showFormStep(2);
+    if (validateStep(eventRequiredFields)) showFormStep(2);
   });
   backToEventStep.addEventListener("click", () => showFormStep(1));
   openContactStep.addEventListener("click", () => {
@@ -841,13 +834,10 @@ if (projectForm) {
       projectForm.elements.equipment_available,
       projectForm.elements.interaction_method,
     ];
-    if (validateStep(fieldsInVisualOrder, gameFormError)) showFormStep(3);
+    if (validateStep(fieldsInVisualOrder)) showFormStep(3);
   });
 
-  backToProject.addEventListener("click", () => {
-    contactFormError.hidden = true;
-    showFormStep(2);
-  });
+  backToProject.addEventListener("click", () => showFormStep(2));
 
   function selectedText(field) {
     return field.value ? field.selectedOptions[0]?.textContent.trim() : translate("mail.undecided");
@@ -862,13 +852,11 @@ if (projectForm) {
     event.preventDefault();
     const invalidField = firstInvalid(contactRequiredFields);
     if (invalidField) {
-      contactFormError.hidden = false;
       invalidField.reportValidity();
       invalidField.focus();
       return;
     }
 
-    contactFormError.hidden = true;
     const data = new FormData(projectForm);
     const selectedGames = [...projectForm.querySelectorAll("[data-game-interest-select]")]
       .filter((field) => gamesData.some((game) => game.slug === field.value))
