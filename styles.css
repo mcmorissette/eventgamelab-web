@@ -312,7 +312,9 @@ h1 em, h2 em { color: var(--red); font-style: normal; }
 .remove-game-button { min-height: 52px; padding: .8rem; border: 1px solid #424242; }
 .remove-game-button:hover, .remove-game-button:focus-visible, .add-game-button:hover, .add-game-button:focus-visible { color: var(--red); }
 .add-game-button { width: max-content; padding: .45rem 0; text-align: left; }
-.additional-games > p { margin: -.25rem 0 0; color: #8b8b8b; font-size: .78rem; }
+.add-game-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .6rem; }
+.add-game-row:has(.add-game-button[hidden]) { display: none; }
+.add-game-row > span { color: #8b8b8b; font-size: .78rem; font-weight: 400; }
 .form-next, .form-submit, .form-back { border: 0; font: inherit; text-transform: uppercase; letter-spacing: .13em; font-size: .68rem; font-weight: 900; cursor: pointer; }
 .form-next, .form-submit { display: inline-flex; align-items: center; justify-content: center; gap: 2rem; min-height: 54px; padding: .9rem 1.4rem; background: var(--red); color: white; }
 .form-next { margin-top: 1.5rem; }

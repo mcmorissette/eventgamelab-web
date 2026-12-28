@@ -37,7 +37,7 @@
       ]
     }
   </script>
-  <link rel="stylesheet" href="styles.css?v=107">
+  <link rel="stylesheet" href="styles.css?v=108">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="accessibility.skip">Aller au contenu</a>
@@ -312,8 +312,10 @@
                 </div>
                 <div class="additional-games form-field-wide" id="additional-games" hidden>
                   <div class="additional-game-list" id="additional-game-list"></div>
-                  <button class="add-game-button" id="add-game-button" type="button" data-i18n="form.multiGame.add">+ Ajouter un autre jeu</button>
-                  <p data-i18n="form.multiGame.hint">Vous pouvez choisir jusqu’à quatre jeux.</p>
+                  <div class="add-game-row">
+                    <button class="add-game-button" id="add-game-button" type="button" aria-describedby="add-game-limit" data-i18n="form.multiGame.add">+ Ajouter un autre jeu</button>
+                    <span id="add-game-limit" data-i18n="form.multiGame.hint">(jusqu’à 4 au total)</span>
+                  </div>
                 </div>
                 <div class="compact-options-grid form-field-wide">
                   <label><span data-i18n="form.experienceType.label">Type d’expérience</span>
@@ -424,6 +426,6 @@
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </div>
   </footer>
-  <script src="script.js?v=104"></script>
+  <script src="script.js?v=105"></script>
 </body>
 </html>
