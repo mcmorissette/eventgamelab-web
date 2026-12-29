@@ -700,8 +700,8 @@ if (projectForm) {
   const additionalGameList = document.querySelector("#additional-game-list");
   const addGameButton = document.querySelector("#add-game-button");
   const maximumGameSelections = 4;
-  // Space kept above a step that is too tall to be centered.
-  const stepTopGap = 28;
+  // Space kept above the form when it sits under the heading.
+  const formTopGap = 28;
   let currentStep = 1;
 
   const eventFields = [projectForm.elements.event_type, projectForm.elements.event_location, eventStartDate, eventEndDate];
@@ -729,11 +729,11 @@ if (projectForm) {
     return Math.ceil(window.scrollY + contactSection.getBoundingClientRect().top);
   }
 
-  // Centers the form in the window, or starts at its top when it is too tall to fit.
+  // Every step starts at the same height, so the form does not move from one step to the next.
   function showFormInView() {
-    const { top, height } = formCard.getBoundingClientRect();
-    const space = Math.max(stepTopGap, (window.innerHeight - height) / 2);
-    scrollInstantly(Math.max(contactTop(), Math.round(window.scrollY + top - space)));
+    const isBesideHeading = window.matchMedia("(min-width: 981px)").matches;
+    const formTop = Math.round(window.scrollY + formCard.getBoundingClientRect().top - formTopGap);
+    scrollInstantly(isBesideHeading ? contactTop() : formTop);
   }
 
   function showFormStep(stepNumber) {

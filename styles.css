@@ -222,10 +222,11 @@ h1 em, h2 em { color: var(--red); font-style: normal; }
     margin-left: calc(50% - 50vw);
     grid-template-columns: minmax(360px, .78fr) minmax(620px, 1.22fr);
     gap: clamp(3rem, 6vw, 8rem);
-    align-items: center;
+    align-items: start;
     padding: clamp(3rem, 5vh, 5rem) clamp(2.5rem, 7vw, 8rem);
   }
-  .about-cta .inquiry-heading { position: static; display: block; }
+  /* Same top padding as the form card, so the first lines sit level. */
+  .about-cta .inquiry-heading { position: static; display: block; padding-top: clamp(2rem, 3vw, 3rem); }
   .about-cta .inquiry-heading .section-kicker { margin: 0 0 clamp(2rem, 3vw, 3.5rem); }
   .about-cta .inquiry-heading h2 { max-width: 9.5ch; font-size: clamp(3.8rem, 5.2vw, 6.4rem); }
   .about-cta .inquiry-heading > p:last-child { max-width: 34ch; margin-top: clamp(2rem, 3vw, 3.5rem); }
@@ -243,6 +244,7 @@ h1 em, h2 em { color: var(--red); font-style: normal; }
   .about-cta .inquiry-heading .section-kicker { margin-bottom: 1.5rem; }
   .about-cta .inquiry-heading h2 { font-size: clamp(3.2rem, 4.7vw, 5.5rem); }
   .about-cta .inquiry-heading > p:last-child { margin-top: 1.5rem; }
+  .about-cta .inquiry-heading { padding-top: 1.5rem; }
   .about-cta .form-wizard { padding: 1.5rem 2rem; }
   .about-cta .wizard-header { margin-bottom: 1.5rem; }
   .about-cta .wizard-header .form-title { margin-bottom: 1rem; padding-bottom: .75rem; }
@@ -665,4 +667,9 @@ a:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
   .experience-types-intro { grid-template-columns: minmax(0, 1fr); }
   .experience-types-intro h3 { font-size: min(2.8rem, 11.5vw); }
   .about-feature-copy h2 { font-size: 8.1vw; }
+}
+
+/* Écrans d'ordinateur peu hauts : garder le bouton Suivant de l'étape 2 visible */
+@media (min-width: 981px) and (max-height: 800px) {
+  .project-form .form-details-field textarea { min-height: 80px; height: 80px; }
 }
