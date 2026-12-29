@@ -77,11 +77,12 @@ const translations = {
     },
     form: {
       projectTitle: "Votre projet", planner: "Planificateur de projet", progressLabel: "Progression du formulaire", select: "Sélectionner",
-      stepOneEyebrow: "Étape 1 sur 3", stepOneTitle: "Quand et dans quel contexte?", stepOneIntro: "Commençons par votre événement et ses dates.",
+      stepOneEyebrow: "Étape 1 sur 3", stepOneTitle: "Quand et dans quel contexte?", stepOneIntro: "Commençons par votre événement, son lieu et ses dates.",
       stepTwoEyebrow: "Étape 2 sur 3", stepTwoTitle: "Parlez-nous de l’expérience recherchée.", stepTwoIntro: "Choisissez un jeu précis, une création sur mesure ou laissez-nous vous orienter.",
       projectType: { label: "Point de départ", branded: "Jeu personnalisable", custom: "Création entièrement sur mesure", unsure: "À déterminer ensemble" },
       gameInterest: { label: "Que souhaitez-vous créer?", select: "Sélectionner un jeu ou une approche", unsure: "Aucun jeu précis / À déterminer ensemble" },
       multiGame: { question: "Plusieurs jeux?", no: "Non", yes: "Oui", additional: "Jeu supplémentaire", add: "+ Ajouter un autre jeu", remove: "Retirer", hint: "(jusqu’à 4 au total)" },
+      location: { label: "Ville / lieu de l’événement", placeholder: "Ville, adresse ou lieu" },
       eventType: { label: "Type d’événement", tradeShow: "Salon professionnel", productLaunch: "Lancement de produit", corporate: "Événement corporatif", activation: "Activation de marque", festival: "Festival ou événement public", other: "Autre" },
       participantCount: { label: "Nombre de participants attendu", under100: "Moins de 100", from100to500: "100 à 500", from500to2000: "500 à 2 000", over2000: "Plus de 2 000", unsure: "À déterminer" },
       screenFormat: { label: "Format d’écran", landscape: "Horizontal", portrait: "Vertical", unsure: "À déterminer" },
@@ -89,9 +90,15 @@ const translations = {
       equipmentAvailable: { label: "Équipement déjà disponible?", screen: "Écran ou téléviseur", kiosk: "Borne tactile", none: "Aucun équipement pour le moment", unsure: "À déterminer" },
       interactionMethod: { label: "Méthode d’interaction", existing: "Installation existante / Aucun contrôle particulier", touch: "Écran tactile", buttons: "Boutons", joystick: "Joystick", unsure: "À déterminer" },
       details: { label: "Parlez-nous du jeu ou de l’expérience souhaitée", placeholder: "Objectif, public, message, idée de jeu ou contraintes particulières…" },
-      continue: "Continuer", next: "Suivant", stepOneError: "Choisissez un type d’événement et une date de début.", stepTwoError: "Veuillez remplir tous les champs obligatoires pour continuer.", stepThreeError: "Veuillez remplir les champs obligatoires avant de continuer.", projectError: "Veuillez remplir les champs obligatoires avant de continuer.", close: "Fermer",
+      continue: "Continuer", next: "Suivant", stepThreeError: "Veuillez remplir les champs obligatoires avant de continuer.", projectError: "Veuillez remplir les champs obligatoires avant de continuer.", close: "Fermer",
       contactTitle: "Étape 3 sur 3 · Vos coordonnées", contactHeading: "À qui devons-nous répondre?", contactIntro: "Laissez-nous vos coordonnées pour que nous puissions vous répondre avec une première orientation.", firstName: "Prénom", lastName: "Nom", company: "Entreprise", email: "Courriel", phone: "Téléphone", optional: "Facultatif",
-      back: "Retour", prepareEmail: "Préparer le courriel", send: "Envoyer la demande", sending: "Envoi en cours…", sendError: "L’envoi n’a pas fonctionné. Réessayez, ou envoyez-nous votre demande par courriel :", sentHeading: "Merci, votre demande est envoyée.", sentIntro: "Nous vous répondrons par courriel avec une première orientation.", contactError: "Veuillez indiquer votre prénom, votre nom, votre entreprise, votre téléphone et une adresse courriel valide.",
+      errors: {
+        select: "Choisissez une option.", required: "Remplissez ce champ.",
+        location: "Entrez une ville ou un lieu.", startDate: "Choisissez une date de début.", incompleteDate: "Entrez une date complète.", pastDate: "Choisissez une date à partir d’aujourd’hui.",
+        endBeforeStart: "La date de fin ne peut pas être avant la date de début.",
+        phone: "Entrez un numéro de téléphone avec l’indicatif régional, comme 514 555-0123.", email: "Entrez une adresse courriel complète, comme marie@gmail.com.",
+      },
+      back: "Retour", prepareEmail: "Préparer le courriel", send: "Envoyer la demande", sending: "Envoi en cours…", sendError: "L’envoi n’a pas fonctionné. Réessayez, ou envoyez-nous votre demande par courriel :", sentHeading: "Merci, votre demande est envoyée.", sentIntro: "Nous vous répondrons par courriel avec une première orientation.",
     },
     footer: { tagline: "Jeux et expériences interactives<br>pour événements et marques.", location: "Montréal, Québec, Canada", specialty: "Expériences interactives sur mesure<br>pour événements et activations de marque.", copyright: "© 2026 Elantive Inc. All rights reserved." },
     games: {
@@ -150,7 +157,7 @@ const translations = {
     },
     mail: {
       subject: "Nouvelle demande de projet", heading: "NOUVELLE DEMANDE DE PROJET", gameSection: "INFORMATIONS SUR LE JEU",
-      projectType: "Point de départ", gameInterest: "Jeu d’intérêt", eventType: "Type d’événement", participantCount: "Nombre de participants attendu", startDate: "Date de début", endDate: "Date de fin", screenFormat: "Format d’écran", equipmentAvailable: "Équipement disponible", interactionMethod: "Méthode d’interaction",
+      projectType: "Point de départ", gameInterest: "Jeu d’intérêt", eventType: "Type d’événement", location: "Ville / lieu de l’événement", participantCount: "Nombre de participants attendu", startDate: "Date de début", endDate: "Date de fin", screenFormat: "Format d’écran", equipmentAvailable: "Équipement disponible", interactionMethod: "Méthode d’interaction",
       description: "DESCRIPTION", contactSection: "COORDONNÉES", name: "Nom", company: "Entreprise", email: "Courriel", phone: "Téléphone",
       undecided: "À déterminer", sameDay: "Même journée ou à déterminer", notProvidedFeminine: "Non précisée", notProvidedMasculine: "Non précisé",
     },
@@ -233,11 +240,12 @@ const translations = {
     },
     form: {
       projectTitle: "Your project", planner: "Project planner", progressLabel: "Form progress", select: "Select",
-      stepOneEyebrow: "Step 1 of 3", stepOneTitle: "When and in what context?", stepOneIntro: "Let’s start with your event and its dates.",
+      stepOneEyebrow: "Step 1 of 3", stepOneTitle: "When and in what context?", stepOneIntro: "Let’s start with your event, its location and its dates.",
       stepTwoEyebrow: "Step 2 of 3", stepTwoTitle: "Tell us about the experience you need.", stepTwoIntro: "Choose a specific game, an entirely custom creation or let us guide you.",
       projectType: { label: "Starting point", branded: "Customizable game", custom: "Entirely custom creation", unsure: "Let’s determine it together" },
       gameInterest: { label: "What would you like to create?", select: "Select a game or an approach", unsure: "No specific game / Let’s determine it together" },
       multiGame: { question: "Multiple games?", no: "No", yes: "Yes", additional: "Additional game", add: "+ Add another game", remove: "Remove", hint: "(up to 4 in total)" },
+      location: { label: "City / event location", placeholder: "City, address or venue" },
       eventType: { label: "Event type", tradeShow: "Trade show", productLaunch: "Product launch", corporate: "Corporate event", activation: "Brand activation", festival: "Festival or public event", other: "Other" },
       participantCount: { label: "Expected number of participants", under100: "Fewer than 100", from100to500: "100 to 500", from500to2000: "500 to 2,000", over2000: "More than 2,000", unsure: "To be determined" },
       screenFormat: { label: "Screen format", landscape: "Landscape", portrait: "Portrait", unsure: "To be determined" },
@@ -245,9 +253,15 @@ const translations = {
       equipmentAvailable: { label: "Equipment already available?", screen: "Screen or TV", kiosk: "Touchscreen kiosk", none: "No equipment yet", unsure: "To be determined" },
       interactionMethod: { label: "Interaction method", existing: "Existing setup / No special control", touch: "Touchscreen", buttons: "Buttons", joystick: "Joystick", unsure: "To be determined" },
       details: { label: "Tell us about the game or experience you have in mind", placeholder: "Goals, audience, message, game idea or specific requirements…" },
-      continue: "Continue", next: "Next", stepOneError: "Choose an event type and a start date.", stepTwoError: "Please fill in all required fields to continue.", stepThreeError: "Please complete the required fields before continuing.", projectError: "Please complete the required fields before continuing.", close: "Close",
+      continue: "Continue", next: "Next", stepThreeError: "Please complete the required fields before continuing.", projectError: "Please complete the required fields before continuing.", close: "Close",
       contactTitle: "Step 3 of 3 · Your contact information", contactHeading: "Who should we reply to?", contactIntro: "Share your contact details so we can reply with an initial recommendation.", firstName: "First name", lastName: "Last name", company: "Company", email: "Email", phone: "Phone", optional: "Optional",
-      back: "Back", prepareEmail: "Prepare email", send: "Send request", sending: "Sending…", sendError: "Your request could not be sent. Try again, or send it to us by email:", sentHeading: "Thank you, your request has been sent.", sentIntro: "We’ll reply by email with an initial recommendation.", contactError: "Please enter your first name, last name, company, phone number and a valid email address.",
+      errors: {
+        select: "Choose an option.", required: "Fill in this field.",
+        location: "Enter a city or venue.", startDate: "Choose a start date.", incompleteDate: "Enter a complete date.", pastDate: "Choose a date from today onward.",
+        endBeforeStart: "The end date cannot be before the start date.",
+        phone: "Enter a phone number with the area code, such as 514 555-0123.", email: "Enter a complete email address, such as marie@gmail.com.",
+      },
+      back: "Back", prepareEmail: "Prepare email", send: "Send request", sending: "Sending…", sendError: "Your request could not be sent. Try again, or send it to us by email:", sentHeading: "Thank you, your request has been sent.", sentIntro: "We’ll reply by email with an initial recommendation.",
     },
     footer: { tagline: "Games and interactive experiences<br>for events and brands.", location: "Montreal, Quebec, Canada", specialty: "Custom interactive experiences<br>for events and brand activations.", copyright: "© 2026 Elantive Inc. All rights reserved." },
     games: {
@@ -306,7 +320,7 @@ const translations = {
     },
     mail: {
       subject: "New project inquiry", heading: "NEW PROJECT INQUIRY", gameSection: "GAME INFORMATION",
-      projectType: "Starting point", gameInterest: "Game of interest", eventType: "Event type", participantCount: "Expected number of participants", startDate: "Start date", endDate: "End date", screenFormat: "Screen format", equipmentAvailable: "Available equipment", interactionMethod: "Interaction method",
+      projectType: "Starting point", gameInterest: "Game of interest", eventType: "Event type", location: "City / event location", participantCount: "Expected number of participants", startDate: "Start date", endDate: "End date", screenFormat: "Screen format", equipmentAvailable: "Available equipment", interactionMethod: "Interaction method",
       description: "DESCRIPTION", contactSection: "CONTACT INFORMATION", name: "Name", company: "Company", email: "Email", phone: "Phone",
       undecided: "To be determined", sameDay: "Same day or to be determined", notProvidedFeminine: "Not provided", notProvidedMasculine: "Not provided",
     },
@@ -592,6 +606,29 @@ document.querySelectorAll("[data-language]").forEach((button) => {
 
 applyLanguage(getStoredLanguage() || "fr");
 
+const menuToggle = document.querySelector(".menu-toggle");
+if (menuToggle) {
+  const menu = document.querySelector("#main-nav");
+  const setMenuOpen = (isOpen) => {
+    menu.classList.toggle("is-open", isOpen);
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  };
+  const isMenuOpen = () => menu.classList.contains("is-open");
+
+  menuToggle.addEventListener("click", () => setMenuOpen(!isMenuOpen()));
+  menu.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setMenuOpen(false);
+  });
+  document.addEventListener("click", (event) => {
+    if (isMenuOpen() && !event.target.closest(".site-header")) setMenuOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !isMenuOpen()) return;
+    setMenuOpen(false);
+    menuToggle.focus();
+  });
+}
+
 const miniGame = document.querySelector("#mini-game");
 if (miniGame) {
   const actionButton = miniGame.querySelector("#mini-game-action");
@@ -675,9 +712,8 @@ if (projectForm) {
   const backToEventStep = document.querySelector("#back-to-event-step");
   const openContactStep = document.querySelector("#open-contact-step");
   const backToProject = document.querySelector("#back-to-project");
-  const eventFormError = document.querySelector("#event-form-error");
-  const gameFormError = document.querySelector("#game-form-error");
-  const contactFormError = document.querySelector("#contact-form-error");
+  const contactSection = document.querySelector("#contact");
+  const formCard = projectForm.querySelector(".form-wizard");
   const sendFormError = document.querySelector("#send-form-error");
   const sendByEmail = document.querySelector("#send-by-email");
   const submitButton = projectForm.querySelector(".form-submit");
@@ -689,9 +725,12 @@ if (projectForm) {
   const additionalGameList = document.querySelector("#additional-game-list");
   const addGameButton = document.querySelector("#add-game-button");
   const maximumGameSelections = 4;
+  // Space kept above the form when it sits under the heading.
+  const formTopGap = 28;
+  let currentStep = 1;
 
-  const eventRequiredFields = [projectForm.elements.event_type, eventStartDate];
-  const contactRequiredFields = [projectForm.elements.first_name, projectForm.elements.last_name, projectForm.elements.company, projectForm.elements.email, projectForm.elements.phone];
+  const eventFields = [projectForm.elements.event_type, projectForm.elements.event_location, eventStartDate, eventEndDate];
+  const contactFields = ["first_name", "last_name", "phone", "email", "company"].map((name) => projectForm.elements[name]);
 
   function updateProgress(stepNumber) {
     progress.setAttribute("aria-valuenow", String(Math.min(stepNumber, progressSteps.length)));
@@ -702,31 +741,99 @@ if (projectForm) {
     });
   }
 
-  function showFormStep(stepNumber, focusHeading = true) {
+  // The page scrolls smoothly by default, but a new step must appear in place at once.
+  function scrollInstantly(top) {
+    const root = document.documentElement;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, top);
+    root.style.scrollBehavior = "";
+  }
+
+  function contactTop() {
+    // Rounded up, so that no line of the white section above stays visible.
+    return Math.ceil(window.scrollY + contactSection.getBoundingClientRect().top);
+  }
+
+  // Every step starts at the same height, so the form does not move from one step to the next.
+  function showFormInView() {
+    const isBesideHeading = window.matchMedia("(min-width: 981px)").matches;
+    const formTop = Math.round(window.scrollY + formCard.getBoundingClientRect().top - formTopGap);
+    scrollInstantly(isBesideHeading ? contactTop() : formTop);
+  }
+
+  function showFormStep(stepNumber) {
+    clearFieldError();
+    currentStep = stepNumber;
     formSteps.forEach((step) => {
       const isCurrent = Number(step.dataset.formStep) === stepNumber;
       step.hidden = !isCurrent;
       step.classList.toggle("is-active", isCurrent);
-      if (isCurrent && focusHeading) step.querySelector("h3")?.focus();
+      if (isCurrent) step.querySelector("h3")?.focus({ preventScroll: true });
     });
     updateProgress(stepNumber);
+    showFormInView();
   }
 
-  function firstInvalid(fields) {
-    return fields.find((field) => !field.checkValidity());
+  // One @, no spaces, and a domain with an ending of at least two characters (same rule as SimFX).
+  function isValidEmail(value) {
+    return value.length <= 254 && /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/.test(value);
   }
 
-  function validateStep(fields, errorElement) {
-    const invalidField = firstInvalid(fields);
-    if (!invalidField) {
-      errorElement.hidden = true;
-      return true;
+  // 10 to 15 digits with the usual separators, then an optional extension (same rule as SimFX).
+  function isValidPhone(value) {
+    const number = value.trim().replace(/[\s,;]*(?:extension|poste|ext\.?|x|#)\s*\d{1,6}$/i, "");
+    if (!/^\+?[\d\s().\-‐‑–/]+$/.test(number)) return false;
+    const digits = number.replace(/\D/g, "").length;
+    return digits >= 10 && digits <= 15;
+  }
+
+  // Our own messages, because the browser's follow its language and not the site's.
+  function fieldErrorKey(field) {
+    if (field.validity.badInput) return "incompleteDate";
+    if (field.required && !field.value.trim()) {
+      if (field === eventStartDate) return "startDate";
+      if (field.name === "event_location") return "location";
+      return field instanceof HTMLSelectElement ? "select" : "required";
     }
-    errorElement.hidden = false;
-    invalidField.reportValidity();
-    invalidField.focus();
+    if (field.validity.rangeUnderflow) return field === eventEndDate && eventEndDate.min > today ? "endBeforeStart" : "pastDate";
+    if (field.name === "email" && !isValidEmail(field.value.trim())) return "email";
+    if (field.name === "phone" && !isValidPhone(field.value)) return "phone";
+    return field.validity.valid ? "" : "required";
+  }
+
+  function clearFieldError() {
+    projectForm.querySelector(".field-error")?.remove();
+    const field = projectForm.querySelector('[aria-invalid="true"]');
+    field?.removeAttribute("aria-invalid");
+    field?.removeAttribute("aria-describedby");
+  }
+
+  // Fields are given in reading order: only the first one to correct shows a message.
+  function validateFields(fields) {
+    clearFieldError();
+    const field = fields.find(fieldErrorKey);
+    if (!field) return true;
+    const key = `form.errors.${fieldErrorKey(field)}`;
+    const message = document.createElement("small");
+    message.className = "field-error";
+    message.id = "field-error";
+    message.setAttribute("role", "alert");
+    message.dataset.i18n = key;
+    message.textContent = translate(key);
+    field.closest("label").append(message);
+    field.setAttribute("aria-invalid", "true");
+    field.setAttribute("aria-describedby", message.id);
+    field.focus({ preventScroll: true });
+    const { top, bottom } = field.closest("label").getBoundingClientRect();
+    if (top < 0 || bottom > window.innerHeight) field.closest("label").scrollIntoView({ block: "center" });
     return false;
   }
+
+  function clearEditedFieldError(event) {
+    if (event.target.getAttribute("aria-invalid") === "true") clearFieldError();
+  }
+  projectForm.addEventListener("input", clearEditedFieldError);
+  projectForm.addEventListener("change", clearEditedFieldError);
 
   function localDateValue(date) {
     const year = date.getFullYear();
@@ -830,25 +937,26 @@ if (projectForm) {
   }
   syncPrimaryGameSelection();
 
-  openGameStep.addEventListener("click", () => {
-    if (validateStep(eventRequiredFields, eventFormError)) showFormStep(2);
-  });
-  backToEventStep.addEventListener("click", () => showFormStep(1));
-  openContactStep.addEventListener("click", () => {
-    const additionalGameFields = [...additionalGameList.querySelectorAll("select")];
+  function continueToGameStep() {
+    if (validateFields(eventFields)) showFormStep(2);
+  }
+
+  function continueToContactStep() {
     const fieldsInVisualOrder = [
       gameInterest,
-      ...additionalGameFields,
+      ...additionalGameList.querySelectorAll("select"),
       projectForm.elements.participant_count,
       projectForm.elements.screen_format,
       projectForm.elements.equipment_available,
       projectForm.elements.interaction_method,
     ];
-    if (validateStep(fieldsInVisualOrder, gameFormError)) showFormStep(3);
-  });
+    if (validateFields(fieldsInVisualOrder)) showFormStep(3);
+  }
 
+  openGameStep.addEventListener("click", continueToGameStep);
+  backToEventStep.addEventListener("click", () => showFormStep(1));
+  openContactStep.addEventListener("click", continueToContactStep);
   backToProject.addEventListener("click", () => {
-    contactFormError.hidden = true;
     sendFormError.hidden = true;
     showFormStep(2);
   });
@@ -872,17 +980,13 @@ if (projectForm) {
 
   projectForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (submitButton.disabled) return;
-    const invalidField = firstInvalid(contactRequiredFields);
-    if (invalidField) {
-      contactFormError.hidden = false;
-      invalidField.reportValidity();
-      invalidField.focus();
-      return;
-    }
-
-    contactFormError.hidden = true;
+    if (submitButton.disabled || currentStep === 4) return;
+    // The Enter key submits the form from any step.
+    if (currentStep === 1) return continueToGameStep();
+    if (currentStep === 2) return continueToContactStep();
+    if (!validateFields(contactFields)) return;
     sendFormError.hidden = true;
+
     const data = new FormData(projectForm);
     const selectedGames = [...projectForm.querySelectorAll("[data-game-interest-select]")]
       .filter((field) => gamesData.some((game) => game.slug === field.value))
@@ -895,6 +999,7 @@ if (projectForm) {
       `${translate("mail.projectType")} : ${projectTypeText()}`,
       `${translate("mail.gameInterest")} : ${selectedGames}`,
       `${translate("mail.eventType")} : ${selectedText(projectForm.elements.event_type)}`,
+      `${translate("mail.location")} : ${data.get("event_location").trim()}`,
       `${translate("mail.participantCount")} : ${selectedText(projectForm.elements.participant_count)}`,
       `${translate("mail.startDate")} : ${data.get("event_start_date") || translate("mail.undecided")}`,
       `${translate("mail.endDate")} : ${data.get("event_end_date") || translate("mail.sameDay")}`,
@@ -923,4 +1028,38 @@ if (projectForm) {
       setSending(false);
     }
   });
+
+  // The first step fades in once it can be seen.
+  if ("IntersectionObserver" in window) {
+    const firstStep = formSteps[0];
+    firstStep.classList.add("awaits-entrance");
+    const entranceObserver = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      firstStep.classList.remove("awaits-entrance");
+      entranceObserver.disconnect();
+    }, { rootMargin: "0px 0px -15% 0px" });
+    entranceObserver.observe(firstStep);
+  }
+
+  // Opening or refreshing the page on the form starts exactly at the top of its section.
+  // Elsewhere on the page, the browser keeps restoring the visitor's position.
+  const isReturning = ["reload", "back_forward"].includes(performance.getEntriesByType("navigation")[0]?.type);
+  if (isReturning ? history.scrollRestoration === "manual" : window.location.hash === "#contact") {
+    let hasMoved = false;
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach((type) => window.addEventListener(type, () => { hasMoved = true; }, { once: true, passive: true }));
+    const showContact = () => { if (!hasMoved) scrollInstantly(contactTop()); };
+    showContact();
+    window.addEventListener("load", () => {
+      showContact();
+      requestAnimationFrame(showContact);
+    });
+  }
+  window.addEventListener("pagehide", () => {
+    const { top, bottom } = contactSection.getBoundingClientRect();
+    const middle = window.innerHeight / 2;
+    history.scrollRestoration = top < middle && bottom > middle ? "manual" : "auto";
+  });
 }
+
+// The texts and the position are final: show the page.
+document.documentElement.classList.remove("page-pending", "contact-pending");

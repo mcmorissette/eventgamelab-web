@@ -37,20 +37,32 @@
       ]
     }
   </script>
-  <link rel="stylesheet" href="styles.css?v=109">
+  <script>
+    // Texts are French in the page: wait for the visitor's language instead of showing one, then the other.
+    try {
+      if ((localStorage.getItem("eventgamelab-language") || "fr") !== "fr") document.documentElement.classList.add("page-pending");
+    } catch { /* Without storage, the page stays in French. */ }
+    // Opening on the form: wait for its position instead of showing the top of the page first.
+    if (history.scrollRestoration === "manual" || location.hash === "#contact") document.documentElement.classList.add("page-pending", "contact-pending");
+    setTimeout(() => document.documentElement.classList.remove("page-pending", "contact-pending"), 3000);
+  </script>
+  <link rel="preload" href="script.js?v=112" as="script">
+  <link rel="stylesheet" href="styles.css?v=115">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="accessibility.skip">Aller au contenu</a>
 
   <header class="site-header" id="top">
     <a class="brand" href="#top" aria-label="Event Game Lab — accueil" data-i18n-aria-label="accessibility.home"><img class="brand-logo" src="assets/brand/logo-event-game-lab-horizontal.webp" alt="" width="720" height="240"></a>
-    <nav aria-label="Navigation principale" data-i18n-aria-label="accessibility.mainNav">
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav"><span aria-hidden="true"></span></button>
+    <nav id="main-nav" aria-label="Navigation principale" data-i18n-aria-label="accessibility.mainNav">
       <a href="#services" data-i18n="navShort.services">Expériences</a>
       <a href="games.html" data-i18n="navShort.games">Jeux</a>
       <a href="projects.html" data-i18n="navShort.projects">Réalisations</a>
       <a href="#processus" data-i18n="navShort.process">Approche</a>
       <a href="#apropos" data-i18n="navShort.about">À propos</a>
       <a href="#contact" data-i18n="navShort.contact">Contact</a>
+      <a class="nav-cta" href="#contact"><span data-i18n="nav.project">Obtenir un devis</span> <span aria-hidden="true">↗</span></a>
     </nav>
     <div class="header-actions">
       <div class="language-switcher" role="group" aria-label="Choix de la langue" data-i18n-aria-label="accessibility.language">
@@ -263,9 +275,9 @@
             <section class="form-step is-active" data-form-step="1" aria-labelledby="event-step-title">
               <p class="form-step-eyebrow" data-i18n="form.stepOneEyebrow">Étape 1 sur 3</p>
               <h3 id="event-step-title" tabindex="-1" data-i18n="form.stepOneTitle">Quand et dans quel contexte?</h3>
-              <p class="form-step-intro" data-i18n="form.stepOneIntro">Commençons par votre événement et ses dates.</p>
+              <p class="form-step-intro" data-i18n="form.stepOneIntro">Commençons par votre événement, son lieu et ses dates.</p>
               <div class="form-grid">
-                <label class="form-field-wide"><span data-i18n="form.eventType.label">Type d’événement</span>
+                <label><span data-i18n="form.eventType.label">Type d’événement</span>
                   <select name="event_type" required>
                     <option value="" data-i18n="form.select">Sélectionner</option>
                     <option value="trade-show" data-i18n="form.eventType.tradeShow">Salon professionnel</option>
@@ -275,6 +287,9 @@
                     <option value="festival" data-i18n="form.eventType.festival">Festival ou événement public</option>
                     <option value="other" data-i18n="form.eventType.other">Autre</option>
                   </select>
+                </label>
+                <label><span data-i18n="form.location.label">Ville / lieu de l’événement</span>
+                  <input name="event_location" type="text" autocomplete="off" maxlength="200" placeholder="Ville, adresse ou lieu" data-i18n-placeholder="form.location.placeholder" required>
                 </label>
                 <div class="date-range">
                   <label><span data-i18n="form.startDate">Date de début de l’événement</span>
@@ -288,7 +303,6 @@
               <div class="form-step-actions form-step-actions-end">
                 <button class="form-next" id="open-game-step" type="button"><span data-i18n="form.continue">Continuer</span> <span aria-hidden="true">→</span></button>
               </div>
-              <p class="form-error" id="event-form-error" role="alert" hidden data-i18n="form.stepOneError">Choisissez un type d’événement et une date de début.</p>
             </section>
 
             <section class="form-step" data-form-step="2" aria-labelledby="game-step-title" hidden>
@@ -366,7 +380,6 @@
                 <button class="form-back form-step-back" id="back-to-event-step" type="button">← <span data-i18n="form.back">Retour</span></button>
                 <button class="form-next" id="open-contact-step" type="button"><span data-i18n="form.next">Suivant</span> <span aria-hidden="true">→</span></button>
               </div>
-              <p class="form-error" id="game-form-error" role="alert" hidden data-i18n="form.stepTwoError">Veuillez remplir tous les champs obligatoires pour continuer.</p>
             </section>
 
             <section class="form-step contact-step" data-form-step="3" aria-labelledby="contact-step-title" hidden>
@@ -380,21 +393,20 @@
                 <label><span data-i18n="form.lastName">Nom</span>
                   <input name="last_name" type="text" autocomplete="family-name" required>
                 </label>
-                <label><span data-i18n="form.company">Entreprise</span>
-                  <input name="company" type="text" autocomplete="organization" required>
+                <label><span data-i18n="form.phone">Téléphone</span>
+                  <input name="phone" type="tel" autocomplete="tel" required>
                 </label>
                 <label><span data-i18n="form.email">Courriel</span>
                   <input name="email" type="email" autocomplete="email" required>
                 </label>
-                <label><span data-i18n="form.phone">Téléphone</span>
-                  <input name="phone" type="tel" autocomplete="tel" required>
+                <label><span data-i18n="form.company">Entreprise</span>
+                  <input name="company" type="text" autocomplete="organization" required>
                 </label>
               </div>
               <div class="form-step-actions">
                 <button class="form-back" id="back-to-project" type="button">← <span data-i18n="form.back">Retour</span></button>
                 <button class="form-submit" type="submit"><span data-i18n="form.send">Envoyer la demande</span> <span aria-hidden="true">→</span></button>
               </div>
-              <p class="form-error" id="contact-form-error" role="alert" hidden data-i18n="form.contactError">Veuillez indiquer votre prénom, votre nom, votre entreprise, votre téléphone et une adresse courriel valide.</p>
               <p class="form-error" id="send-form-error" role="alert" hidden><span data-i18n="form.sendError">L’envoi n’a pas fonctionné. Réessayez, ou envoyez-nous votre demande par courriel :</span> <a id="send-by-email" href="#contact" data-i18n="form.prepareEmail">Préparer le courriel</a></p>
               <div class="form-website-field" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
             </section>
@@ -433,6 +445,6 @@
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </div>
   </footer>
-  <script src="script.js?v=107"></script>
+  <script src="script.js?v=112"></script>
 </body>
 </html>
