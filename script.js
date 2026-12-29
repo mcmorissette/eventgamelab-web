@@ -607,6 +607,29 @@ document.querySelectorAll("[data-language]").forEach((button) => {
 applyLanguage(getStoredLanguage() || "fr");
 document.documentElement.classList.remove("language-pending");
 
+const menuToggle = document.querySelector(".menu-toggle");
+if (menuToggle) {
+  const menu = document.querySelector("#main-nav");
+  const setMenuOpen = (isOpen) => {
+    menu.classList.toggle("is-open", isOpen);
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  };
+  const isMenuOpen = () => menu.classList.contains("is-open");
+
+  menuToggle.addEventListener("click", () => setMenuOpen(!isMenuOpen()));
+  menu.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setMenuOpen(false);
+  });
+  document.addEventListener("click", (event) => {
+    if (isMenuOpen() && !event.target.closest(".site-header")) setMenuOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !isMenuOpen()) return;
+    setMenuOpen(false);
+    menuToggle.focus();
+  });
+}
+
 const miniGame = document.querySelector("#mini-game");
 if (miniGame) {
   const actionButton = miniGame.querySelector("#mini-game-action");
