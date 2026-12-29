@@ -11,7 +11,8 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+/* Reserve the scrollbar, so the page does not slide sideways when it appears during loading. */
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }
 body { margin: 0; background: var(--paper); color: var(--black); font-family: var(--sans); line-height: 1.5; overflow-x: hidden; }
 a { color: inherit; }
 .skip-link { position: fixed; top: -5rem; left: 1rem; z-index: 99; padding: .75rem 1rem; background: var(--red); color: white; }
@@ -699,7 +700,8 @@ a:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
 }
 
 /* Formulaire : message sous le champ à corriger, apparition des étapes, boutons et ordre sur téléphone */
-.language-pending body { visibility: hidden; }
+.page-pending body { visibility: hidden; }
+.contact-pending body { background: var(--black); }
 .project-form .field-error { color: #ff8e96; font-size: .82rem; font-weight: 700; line-height: 1.4; letter-spacing: 0; text-transform: none; }
 .project-form [aria-invalid="true"] { border-color: #ff8e96; }
 .game-choice-row:has(.field-error), .additional-game-row:has(.field-error) { align-items: start; }

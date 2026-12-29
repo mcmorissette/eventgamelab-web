@@ -40,14 +40,14 @@
   <script>
     // Texts are French in the page: wait for the visitor's language instead of showing one, then the other.
     try {
-      if ((localStorage.getItem("eventgamelab-language") || "fr") !== "fr") {
-        document.documentElement.classList.add("language-pending");
-        setTimeout(() => document.documentElement.classList.remove("language-pending"), 3000);
-      }
+      if ((localStorage.getItem("eventgamelab-language") || "fr") !== "fr") document.documentElement.classList.add("page-pending");
     } catch { /* Without storage, the page stays in French. */ }
+    // Opening on the form: wait for its position instead of showing the top of the page first.
+    if (history.scrollRestoration === "manual" || location.hash === "#contact") document.documentElement.classList.add("page-pending", "contact-pending");
+    setTimeout(() => document.documentElement.classList.remove("page-pending", "contact-pending"), 3000);
   </script>
-  <link rel="preload" href="script.js?v=110" as="script">
-  <link rel="stylesheet" href="styles.css?v=112">
+  <link rel="preload" href="script.js?v=111" as="script">
+  <link rel="stylesheet" href="styles.css?v=113">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="accessibility.skip">Aller au contenu</a>
@@ -438,6 +438,6 @@
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </div>
   </footer>
-  <script src="script.js?v=110"></script>
+  <script src="script.js?v=111"></script>
 </body>
 </html>

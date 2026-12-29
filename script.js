@@ -605,7 +605,6 @@ document.querySelectorAll("[data-language]").forEach((button) => {
 });
 
 applyLanguage(getStoredLanguage() || "fr");
-document.documentElement.classList.remove("language-pending");
 
 const menuToggle = document.querySelector(".menu-toggle");
 if (menuToggle) {
@@ -1031,3 +1030,6 @@ if (projectForm) {
     history.scrollRestoration = top < middle && bottom > middle ? "manual" : "auto";
   });
 }
+
+// The texts and the position are final: show the page.
+document.documentElement.classList.remove("page-pending", "contact-pending");

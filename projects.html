@@ -11,7 +11,15 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/brand/favicon-192.png?v=5">
   <link rel="apple-touch-icon" href="assets/brand/favicon-192.png?v=5">
   <title>Jeux interactifs événementiels | Event Game Lab</title>
-  <link rel="stylesheet" href="styles.css?v=110">
+  <script>
+    // Texts are French in the page: wait for the visitor's language instead of showing one, then the other.
+    try {
+      if ((localStorage.getItem("eventgamelab-language") || "fr") !== "fr") document.documentElement.classList.add("page-pending");
+    } catch { /* Without storage, the page stays in French. */ }
+    setTimeout(() => document.documentElement.classList.remove("page-pending", "contact-pending"), 3000);
+  </script>
+  <link rel="preload" href="script.js?v=111" as="script">
+  <link rel="stylesheet" href="styles.css?v=113">
 </head>
 <body class="projects-page" data-page-title="projects.meta.title">
   <a class="skip-link" href="#main" data-i18n="accessibility.skip">Aller au contenu</a>
@@ -120,6 +128,6 @@
       <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
     </div>
   </footer>
-  <script src="script.js?v=108"></script>
+  <script src="script.js?v=111"></script>
 </body>
 </html>
