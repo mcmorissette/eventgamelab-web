@@ -46,8 +46,8 @@
     if (history.scrollRestoration === "manual" || location.hash === "#contact") document.documentElement.classList.add("page-pending", "contact-pending");
     setTimeout(() => document.documentElement.classList.remove("page-pending", "contact-pending"), 3000);
   </script>
-  <link rel="preload" href="script.js?v=112" as="script">
-  <link rel="stylesheet" href="styles.css?v=115">
+  <link rel="preload" href="script.js?v=113" as="script">
+  <link rel="stylesheet" href="styles.css?v=116">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="accessibility.skip">Aller au contenu</a>
@@ -307,7 +307,7 @@
 
             <section class="form-step" data-form-step="2" aria-labelledby="game-step-title" hidden>
               <p class="form-step-eyebrow" data-i18n="form.stepTwoEyebrow">Étape 2 sur 3</p>
-              <h3 id="game-step-title" tabindex="-1" data-i18n="form.stepTwoTitle">Parlez-nous de l’expérience recherchée.</h3>
+              <h3 id="game-step-title" tabindex="-1" data-i18n="form.stepTwoTitle">Quel jeu avez-vous en tête?</h3>
               <p class="form-step-intro" data-i18n="form.stepTwoIntro">Choisissez un jeu précis, une création sur mesure ou laissez-nous vous orienter.</p>
               <div class="form-grid">
                 <input name="project_type" type="hidden">
@@ -384,7 +384,7 @@
 
             <section class="form-step contact-step" data-form-step="3" aria-labelledby="contact-step-title" hidden>
               <p class="form-step-eyebrow" data-i18n="form.contactTitle">Vos coordonnées</p>
-              <h3 id="contact-step-title" tabindex="-1" data-i18n="form.contactHeading">À qui devons-nous répondre?</h3>
+              <h3 id="contact-step-title" tabindex="-1" data-i18n="form.contactHeading">À qui répondre?</h3>
               <p class="form-step-intro" data-i18n="form.contactIntro">Laissez-nous vos coordonnées pour que nous puissions vous répondre avec une première orientation.</p>
               <div class="form-grid">
                 <label><span data-i18n="form.firstName">Prénom</span>
@@ -439,6 +439,6 @@
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </div>
   </footer>
-  <script src="script.js?v=112"></script>
+  <script src="script.js?v=113"></script>
 </body>
 </html>

@@ -264,7 +264,7 @@ h1 em, h2 em { color: var(--red); font-style: normal; }
 .wizard-progress span.is-active, .wizard-progress span.is-complete { background: var(--red); }
 .form-step[hidden] { display: none; }
 .form-step-eyebrow { margin: 0 0 .9rem; color: var(--red); text-transform: uppercase; letter-spacing: .15em; font-size: .68rem; font-weight: 900; }
-.form-step h3 { max-width: 800px; margin: 0; color: white; font-family: var(--sans); font-size: clamp(1.9rem, 3vw, 3.25rem); font-weight: 800; line-height: 1.08; letter-spacing: -.025em; text-transform: none; }
+.form-step h3 { max-width: 800px; margin: 0; color: white; font-family: var(--sans); font-size: clamp(1.9rem, 3vw, 3.25rem); font-weight: 800; line-height: 1.08; letter-spacing: -.025em; text-transform: none; text-wrap: balance; }
 .form-step-intro { max-width: 680px; margin: 1.2rem 0 0; color: #aeb2b5; font-size: 1rem; line-height: 1.55; }
 .form-step .form-grid { margin-top: 2.2rem; }
 .form-field-wide { grid-column: 1 / -1; }

@@ -78,7 +78,7 @@ const translations = {
     form: {
       projectTitle: "Votre projet", planner: "Planificateur de projet", progressLabel: "Progression du formulaire", select: "Sélectionner",
       stepOneEyebrow: "Étape 1 sur 3", stepOneTitle: "Quand et dans quel contexte?", stepOneIntro: "Commençons par votre événement, son lieu et ses dates.",
-      stepTwoEyebrow: "Étape 2 sur 3", stepTwoTitle: "Parlez-nous de l’expérience recherchée.", stepTwoIntro: "Choisissez un jeu précis, une création sur mesure ou laissez-nous vous orienter.",
+      stepTwoEyebrow: "Étape 2 sur 3", stepTwoTitle: "Quel jeu avez-vous en tête?", stepTwoIntro: "Choisissez un jeu précis, une création sur mesure ou laissez-nous vous orienter.",
       projectType: { label: "Point de départ", branded: "Jeu personnalisable", custom: "Création entièrement sur mesure", unsure: "À déterminer ensemble" },
       gameInterest: { label: "Que souhaitez-vous créer?", select: "Sélectionner un jeu ou une approche", unsure: "Aucun jeu précis / À déterminer ensemble" },
       multiGame: { question: "Plusieurs jeux?", no: "Non", yes: "Oui", additional: "Jeu supplémentaire", add: "+ Ajouter un autre jeu", remove: "Retirer", hint: "(jusqu’à 4 au total)" },
@@ -91,7 +91,7 @@ const translations = {
       interactionMethod: { label: "Méthode d’interaction", existing: "Installation existante / Aucun contrôle particulier", touch: "Écran tactile", buttons: "Boutons", joystick: "Joystick", unsure: "À déterminer" },
       details: { label: "Parlez-nous du jeu ou de l’expérience souhaitée", placeholder: "Objectif, public, message, idée de jeu ou contraintes particulières…" },
       continue: "Continuer", next: "Suivant", stepThreeError: "Veuillez remplir les champs obligatoires avant de continuer.", projectError: "Veuillez remplir les champs obligatoires avant de continuer.", close: "Fermer",
-      contactTitle: "Étape 3 sur 3 · Vos coordonnées", contactHeading: "À qui devons-nous répondre?", contactIntro: "Laissez-nous vos coordonnées pour que nous puissions vous répondre avec une première orientation.", firstName: "Prénom", lastName: "Nom", company: "Entreprise", email: "Courriel", phone: "Téléphone", optional: "Facultatif",
+      contactTitle: "Étape 3 sur 3 · Vos coordonnées", contactHeading: "À qui répondre?", contactIntro: "Laissez-nous vos coordonnées pour que nous puissions vous répondre avec une première orientation.", firstName: "Prénom", lastName: "Nom", company: "Entreprise", email: "Courriel", phone: "Téléphone", optional: "Facultatif",
       errors: {
         select: "Choisissez une option.", required: "Remplissez ce champ.",
         location: "Entrez une ville ou un lieu.", startDate: "Choisissez une date de début.", incompleteDate: "Entrez une date complète.", pastDate: "Choisissez une date à partir d’aujourd’hui.",
@@ -241,7 +241,7 @@ const translations = {
     form: {
       projectTitle: "Your project", planner: "Project planner", progressLabel: "Form progress", select: "Select",
       stepOneEyebrow: "Step 1 of 3", stepOneTitle: "When and in what context?", stepOneIntro: "Let’s start with your event, its location and its dates.",
-      stepTwoEyebrow: "Step 2 of 3", stepTwoTitle: "Tell us about the experience you need.", stepTwoIntro: "Choose a specific game, an entirely custom creation or let us guide you.",
+      stepTwoEyebrow: "Step 2 of 3", stepTwoTitle: "What experience do you need?", stepTwoIntro: "Choose a specific game, an entirely custom creation or let us guide you.",
       projectType: { label: "Starting point", branded: "Customizable game", custom: "Entirely custom creation", unsure: "Let’s determine it together" },
       gameInterest: { label: "What would you like to create?", select: "Select a game or an approach", unsure: "No specific game / Let’s determine it together" },
       multiGame: { question: "Multiple games?", no: "No", yes: "Yes", additional: "Additional game", add: "+ Add another game", remove: "Remove", hint: "(up to 4 in total)" },
