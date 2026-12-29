@@ -77,7 +77,7 @@ const translations = {
     },
     form: {
       projectTitle: "Votre projet", planner: "Planificateur de projet", progressLabel: "Progression du formulaire", select: "Sélectionner",
-      stepOneEyebrow: "Étape 1 sur 3", stepOneTitle: "Que préparez-vous?", stepOneIntro: "Commençons par votre événement, son lieu et ses dates.",
+      stepOneEyebrow: "Étape 1 sur 3", stepOneTitle: "Parlez-nous de votre événement", stepOneIntro: "Commençons par votre événement, son lieu et ses dates.",
       stepTwoEyebrow: "Étape 2 sur 3", stepTwoTitle: "Quel jeu avez-vous en tête?", stepTwoIntro: "Choisissez un jeu précis, une création sur mesure ou laissez-nous vous orienter.",
       projectType: { label: "Point de départ", branded: "Jeu personnalisable", custom: "Création entièrement sur mesure", unsure: "À déterminer ensemble" },
       gameInterest: { label: "Que souhaitez-vous créer?", select: "Sélectionner un jeu ou une approche", unsure: "Aucun jeu précis / À déterminer ensemble" },
