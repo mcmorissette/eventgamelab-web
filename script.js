@@ -77,7 +77,7 @@ const translations = {
     },
     form: {
       projectTitle: "Votre projet", planner: "Planificateur de projet", progressLabel: "Progression du formulaire", select: "Sélectionner",
-      stepOneEyebrow: "Étape 1 sur 3", stepOneTitle: "Quand et dans quel contexte?", stepOneIntro: "Commençons par votre événement, son lieu et ses dates.",
+      stepOneEyebrow: "Étape 1 sur 3", stepOneTitle: "Que préparez-vous?", stepOneIntro: "Commençons par votre événement, son lieu et ses dates.",
       stepTwoEyebrow: "Étape 2 sur 3", stepTwoTitle: "Quel jeu avez-vous en tête?", stepTwoIntro: "Choisissez un jeu précis, une création sur mesure ou laissez-nous vous orienter.",
       projectType: { label: "Point de départ", branded: "Jeu personnalisable", custom: "Création entièrement sur mesure", unsure: "À déterminer ensemble" },
       gameInterest: { label: "Que souhaitez-vous créer?", select: "Sélectionner un jeu ou une approche", unsure: "Aucun jeu précis / À déterminer ensemble" },
@@ -240,7 +240,7 @@ const translations = {
     },
     form: {
       projectTitle: "Your project", planner: "Project planner", progressLabel: "Form progress", select: "Select",
-      stepOneEyebrow: "Step 1 of 3", stepOneTitle: "When and in what context?", stepOneIntro: "Let’s start with your event, its location and its dates.",
+      stepOneEyebrow: "Step 1 of 3", stepOneTitle: "What are you planning?", stepOneIntro: "Let’s start with your event, its location and its dates.",
       stepTwoEyebrow: "Step 2 of 3", stepTwoTitle: "What experience do you need?", stepTwoIntro: "Choose a specific game, an entirely custom creation or let us guide you.",
       projectType: { label: "Starting point", branded: "Customizable game", custom: "Entirely custom creation", unsure: "Let’s determine it together" },
       gameInterest: { label: "What would you like to create?", select: "Select a game or an approach", unsure: "No specific game / Let’s determine it together" },
