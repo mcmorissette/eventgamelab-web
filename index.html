@@ -46,8 +46,8 @@
       }
     } catch { /* Without storage, the page stays in French. */ }
   </script>
-  <link rel="preload" href="script.js?v=107" as="script">
-  <link rel="stylesheet" href="styles.css?v=109">
+  <link rel="preload" href="script.js?v=108" as="script">
+  <link rel="stylesheet" href="styles.css?v=110">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="accessibility.skip">Aller au contenu</a>
@@ -273,9 +273,9 @@
             <section class="form-step is-active" data-form-step="1" aria-labelledby="event-step-title">
               <p class="form-step-eyebrow" data-i18n="form.stepOneEyebrow">Étape 1 sur 3</p>
               <h3 id="event-step-title" tabindex="-1" data-i18n="form.stepOneTitle">Quand et dans quel contexte?</h3>
-              <p class="form-step-intro" data-i18n="form.stepOneIntro">Commençons par votre événement et ses dates.</p>
+              <p class="form-step-intro" data-i18n="form.stepOneIntro">Commençons par votre événement, son lieu et ses dates.</p>
               <div class="form-grid">
-                <label class="form-field-wide"><span data-i18n="form.eventType.label">Type d’événement</span>
+                <label><span data-i18n="form.eventType.label">Type d’événement</span>
                   <select name="event_type" required>
                     <option value="" data-i18n="form.select">Sélectionner</option>
                     <option value="trade-show" data-i18n="form.eventType.tradeShow">Salon professionnel</option>
@@ -285,6 +285,9 @@
                     <option value="festival" data-i18n="form.eventType.festival">Festival ou événement public</option>
                     <option value="other" data-i18n="form.eventType.other">Autre</option>
                   </select>
+                </label>
+                <label><span data-i18n="form.location.label">Ville / lieu de l’événement</span>
+                  <input name="event_location" type="text" autocomplete="off" maxlength="200" placeholder="Ville, adresse ou lieu" data-i18n-placeholder="form.location.placeholder" required>
                 </label>
                 <div class="date-range">
                   <label><span data-i18n="form.startDate">Date de début de l’événement</span>
@@ -433,6 +436,6 @@
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </div>
   </footer>
-  <script src="script.js?v=107"></script>
+  <script src="script.js?v=108"></script>
 </body>
 </html>

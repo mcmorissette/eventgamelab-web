@@ -77,11 +77,12 @@ const translations = {
     },
     form: {
       projectTitle: "Votre projet", planner: "Planificateur de projet", progressLabel: "Progression du formulaire", select: "Sélectionner",
-      stepOneEyebrow: "Étape 1 sur 3", stepOneTitle: "Quand et dans quel contexte?", stepOneIntro: "Commençons par votre événement et ses dates.",
+      stepOneEyebrow: "Étape 1 sur 3", stepOneTitle: "Quand et dans quel contexte?", stepOneIntro: "Commençons par votre événement, son lieu et ses dates.",
       stepTwoEyebrow: "Étape 2 sur 3", stepTwoTitle: "Parlez-nous de l’expérience recherchée.", stepTwoIntro: "Choisissez un jeu précis, une création sur mesure ou laissez-nous vous orienter.",
       projectType: { label: "Point de départ", branded: "Jeu personnalisable", custom: "Création entièrement sur mesure", unsure: "À déterminer ensemble" },
       gameInterest: { label: "Que souhaitez-vous créer?", select: "Sélectionner un jeu ou une approche", unsure: "Aucun jeu précis / À déterminer ensemble" },
       multiGame: { question: "Plusieurs jeux?", no: "Non", yes: "Oui", additional: "Jeu supplémentaire", add: "+ Ajouter un autre jeu", remove: "Retirer", hint: "(jusqu’à 4 au total)" },
+      location: { label: "Ville / lieu de l’événement", placeholder: "Ville, adresse ou lieu" },
       eventType: { label: "Type d’événement", tradeShow: "Salon professionnel", productLaunch: "Lancement de produit", corporate: "Événement corporatif", activation: "Activation de marque", festival: "Festival ou événement public", other: "Autre" },
       participantCount: { label: "Nombre de participants attendu", under100: "Moins de 100", from100to500: "100 à 500", from500to2000: "500 à 2 000", over2000: "Plus de 2 000", unsure: "À déterminer" },
       screenFormat: { label: "Format d’écran", landscape: "Horizontal", portrait: "Vertical", unsure: "À déterminer" },
@@ -93,7 +94,7 @@ const translations = {
       contactTitle: "Étape 3 sur 3 · Vos coordonnées", contactHeading: "À qui devons-nous répondre?", contactIntro: "Laissez-nous vos coordonnées pour que nous puissions vous répondre avec une première orientation.", firstName: "Prénom", lastName: "Nom", company: "Entreprise", email: "Courriel", phone: "Téléphone", optional: "Facultatif",
       errors: {
         select: "Choisissez une option.", required: "Remplissez ce champ.",
-        startDate: "Choisissez une date de début.", incompleteDate: "Entrez une date complète.", pastDate: "Choisissez une date à partir d’aujourd’hui.",
+        location: "Entrez une ville ou un lieu.", startDate: "Choisissez une date de début.", incompleteDate: "Entrez une date complète.", pastDate: "Choisissez une date à partir d’aujourd’hui.",
         endBeforeStart: "La date de fin ne peut pas être avant la date de début.",
         phone: "Entrez un numéro de téléphone avec l’indicatif régional, comme 514 555-0123.", email: "Entrez une adresse courriel complète, comme marie@gmail.com.",
       },
@@ -156,7 +157,7 @@ const translations = {
     },
     mail: {
       subject: "Nouvelle demande de projet", heading: "NOUVELLE DEMANDE DE PROJET", gameSection: "INFORMATIONS SUR LE JEU",
-      projectType: "Point de départ", gameInterest: "Jeu d’intérêt", eventType: "Type d’événement", participantCount: "Nombre de participants attendu", startDate: "Date de début", endDate: "Date de fin", screenFormat: "Format d’écran", equipmentAvailable: "Équipement disponible", interactionMethod: "Méthode d’interaction",
+      projectType: "Point de départ", gameInterest: "Jeu d’intérêt", eventType: "Type d’événement", location: "Ville / lieu de l’événement", participantCount: "Nombre de participants attendu", startDate: "Date de début", endDate: "Date de fin", screenFormat: "Format d’écran", equipmentAvailable: "Équipement disponible", interactionMethod: "Méthode d’interaction",
       description: "DESCRIPTION", contactSection: "COORDONNÉES", name: "Nom", company: "Entreprise", email: "Courriel", phone: "Téléphone",
       undecided: "À déterminer", sameDay: "Même journée ou à déterminer", notProvidedFeminine: "Non précisée", notProvidedMasculine: "Non précisé",
     },
@@ -239,11 +240,12 @@ const translations = {
     },
     form: {
       projectTitle: "Your project", planner: "Project planner", progressLabel: "Form progress", select: "Select",
-      stepOneEyebrow: "Step 1 of 3", stepOneTitle: "When and in what context?", stepOneIntro: "Let’s start with your event and its dates.",
+      stepOneEyebrow: "Step 1 of 3", stepOneTitle: "When and in what context?", stepOneIntro: "Let’s start with your event, its location and its dates.",
       stepTwoEyebrow: "Step 2 of 3", stepTwoTitle: "Tell us about the experience you need.", stepTwoIntro: "Choose a specific game, an entirely custom creation or let us guide you.",
       projectType: { label: "Starting point", branded: "Customizable game", custom: "Entirely custom creation", unsure: "Let’s determine it together" },
       gameInterest: { label: "What would you like to create?", select: "Select a game or an approach", unsure: "No specific game / Let’s determine it together" },
       multiGame: { question: "Multiple games?", no: "No", yes: "Yes", additional: "Additional game", add: "+ Add another game", remove: "Remove", hint: "(up to 4 in total)" },
+      location: { label: "City / event location", placeholder: "City, address or venue" },
       eventType: { label: "Event type", tradeShow: "Trade show", productLaunch: "Product launch", corporate: "Corporate event", activation: "Brand activation", festival: "Festival or public event", other: "Other" },
       participantCount: { label: "Expected number of participants", under100: "Fewer than 100", from100to500: "100 to 500", from500to2000: "500 to 2,000", over2000: "More than 2,000", unsure: "To be determined" },
       screenFormat: { label: "Screen format", landscape: "Landscape", portrait: "Portrait", unsure: "To be determined" },
@@ -255,7 +257,7 @@ const translations = {
       contactTitle: "Step 3 of 3 · Your contact information", contactHeading: "Who should we reply to?", contactIntro: "Share your contact details so we can reply with an initial recommendation.", firstName: "First name", lastName: "Last name", company: "Company", email: "Email", phone: "Phone", optional: "Optional",
       errors: {
         select: "Choose an option.", required: "Fill in this field.",
-        startDate: "Choose a start date.", incompleteDate: "Enter a complete date.", pastDate: "Choose a date from today onward.",
+        location: "Enter a city or venue.", startDate: "Choose a start date.", incompleteDate: "Enter a complete date.", pastDate: "Choose a date from today onward.",
         endBeforeStart: "The end date cannot be before the start date.",
         phone: "Enter a phone number with the area code, such as 514 555-0123.", email: "Enter a complete email address, such as marie@gmail.com.",
       },
@@ -318,7 +320,7 @@ const translations = {
     },
     mail: {
       subject: "New project inquiry", heading: "NEW PROJECT INQUIRY", gameSection: "GAME INFORMATION",
-      projectType: "Starting point", gameInterest: "Game of interest", eventType: "Event type", participantCount: "Expected number of participants", startDate: "Start date", endDate: "End date", screenFormat: "Screen format", equipmentAvailable: "Available equipment", interactionMethod: "Interaction method",
+      projectType: "Starting point", gameInterest: "Game of interest", eventType: "Event type", location: "City / event location", participantCount: "Expected number of participants", startDate: "Start date", endDate: "End date", screenFormat: "Screen format", equipmentAvailable: "Available equipment", interactionMethod: "Interaction method",
       description: "DESCRIPTION", contactSection: "CONTACT INFORMATION", name: "Name", company: "Company", email: "Email", phone: "Phone",
       undecided: "To be determined", sameDay: "Same day or to be determined", notProvidedFeminine: "Not provided", notProvidedMasculine: "Not provided",
     },
@@ -702,7 +704,7 @@ if (projectForm) {
   const stepTopGap = 28;
   let currentStep = 1;
 
-  const eventFields = [projectForm.elements.event_type, eventStartDate, eventEndDate];
+  const eventFields = [projectForm.elements.event_type, projectForm.elements.event_location, eventStartDate, eventEndDate];
   const contactFields = ["first_name", "last_name", "phone", "email", "company"].map((name) => projectForm.elements[name]);
 
   function updateProgress(stepNumber) {
@@ -765,6 +767,7 @@ if (projectForm) {
     if (field.validity.badInput) return "incompleteDate";
     if (field.required && !field.value.trim()) {
       if (field === eventStartDate) return "startDate";
+      if (field.name === "event_location") return "location";
       return field instanceof HTMLSelectElement ? "select" : "required";
     }
     if (field.validity.rangeUnderflow) return field === eventEndDate && eventEndDate.min > today ? "endBeforeStart" : "pastDate";
@@ -958,6 +961,7 @@ if (projectForm) {
       `${translate("mail.projectType")} : ${projectTypeText()}`,
       `${translate("mail.gameInterest")} : ${selectedGames}`,
       `${translate("mail.eventType")} : ${selectedText(projectForm.elements.event_type)}`,
+      `${translate("mail.location")} : ${data.get("event_location").trim()}`,
       `${translate("mail.participantCount")} : ${selectedText(projectForm.elements.participant_count)}`,
       `${translate("mail.startDate")} : ${data.get("event_start_date") || translate("mail.undecided")}`,
       `${translate("mail.endDate")} : ${data.get("event_end_date") || translate("mail.sameDay")}`,
